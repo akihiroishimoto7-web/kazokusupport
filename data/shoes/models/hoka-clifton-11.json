@@ -1,0 +1,89 @@
+{
+  "id": "hoka-clifton-11",
+  "series": "hoka-clifton",
+  "brand": "hoka",
+  "name": "CLIFTON 11",
+  "nameJa": "クリフトン 11",
+  "generation": 11,
+  "lifecycle": "current",
+  "officialUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+  "pageTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+  "styleCode": "1176572（レギュラー D）",
+  "checkedAt": "2026-11-28",
+  "specs": {
+    "weightG": {
+      "value": 282,
+      "evidence": "Men’s（25.0cm – 29.0cm,30cm・282g/28cm）",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+      "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+      "sourceType": "official",
+      "size": "28cm"
+    },
+    "dropMm": {
+      "value": 8,
+      "evidence": "オフセット：8mm",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+      "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+      "sourceType": "official"
+    },
+    "stackHeelMm": {
+      "value": 42,
+      "evidence": "スタックハイトはどちらも、かかと42mm、前足部34mm で、ドロップも8mm",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://mg.runtrip.jp/archives/116643",
+      "sourceTitle": "ラントリップマガジン（CLIFTON 11）",
+      "sourceType": "media"
+    },
+    "stackForefootMm": {
+      "value": 34,
+      "evidence": "スタックハイトはどちらも、かかと42mm、前足部34mm で、ドロップも8mm",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://mg.runtrip.jp/archives/116643",
+      "sourceTitle": "ラントリップマガジン（CLIFTON 11）",
+      "sourceType": "media"
+    }
+  },
+  "officialPrice": {
+    "priceJpy": 19800,
+    "regularPriceJpy": 19800,
+    "onSale": false,
+    "kind": "msrp",
+    "evidence": "CLIFTON 11（クリフトン 11）   ￥19,800 (税込み)",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+    "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+    "sourceType": "official",
+    "checkedAt": "2026-11-28"
+  },
+  "releaseJp": {
+    "value": "2026年7月1日",
+    "evidence": "発売日：2026年7月1日（水）",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+    "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+    "checkedAt": "2026-11-28"
+  },
+  "changes": [
+    {
+      "text": "アッパーには、贅沢で上質な肌触りを実現するプレミアムなエンジニアード・ジャカード編みのニットを採用。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+      "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+      "checkedAt": "2026-11-28",
+      "sourceType": "official"
+    },
+    {
+      "text": "また、暗い場所での視認性を高めるリフレクターや、タンの動きを抑えるダブルレースロックも装備しました。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+      "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+      "checkedAt": "2026-11-28",
+      "sourceType": "official"
+    },
+    {
+      "text": "ソールユニットには、前作で絶大な信頼を得たボトムユニットを踏襲。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+      "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+      "checkedAt": "2026-11-28",
+      "sourceType": "official"
+    }
+  ]
+}

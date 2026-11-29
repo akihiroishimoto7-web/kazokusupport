@@ -382,6 +382,214 @@ export const db: ShoeDb = {
       }
     },
     {
+      "id": "hoka-arahi-9",
+      "series": "hoka-arahi",
+      "brand": "hoka",
+      "name": "ARAHI 9",
+      "nameJa": "アラヒ 9",
+      "generation": 9,
+      "lifecycle": "current",
+      "officialUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+      "pageTitle": "アルペン（楽天市場店）商品ページ",
+      "styleCode": "1176531（D）",
+      "checkedAt": "2026-11-28",
+      "specs": {
+        "weightG": {
+          "value": 283,
+          "evidence": "■片足重量:283g／■片足重量代表サイズ:28",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+          "sourceTitle": "アルペン（楽天市場店）商品ページ",
+          "sourceType": "retailer",
+          "size": "28cm"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 19800,
+        "regularPriceJpy": null,
+        "onSale": false,
+        "kind": "store",
+        "evidence": "19,800",
+        "sourceUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+        "sourceTitle": "アルペン（楽天市場店）商品ページ",
+        "sourceType": "retailer",
+        "checkedAt": "2026-11-28"
+      },
+      "changes": [
+        {
+          "text": "さらに、よりタイトなメッシュを採用したエンジニアードメッシュアッパーを内側に搭載し、サポート性を高めました。",
+          "sourceUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+          "sourceTitle": "アルペン（楽天市場店）商品ページ",
+          "checkedAt": "2026-11-28",
+          "sourceType": "retailer"
+        }
+      ]
+    },
+    {
+      "id": "hoka-bondi-9",
+      "series": "hoka-bondi",
+      "brand": "hoka",
+      "name": "BONDI 9",
+      "nameJa": "ボンダイ 9",
+      "generation": 9,
+      "lifecycle": "current",
+      "officialUrl": "https://item.rakuten.co.jp/step-sports/1162011-bnny/",
+      "pageTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "styleCode": "1162011（レギュラー D）",
+      "checkedAt": "2026-11-28",
+      "specs": {
+        "weightG": {
+          "value": 297,
+          "evidence": "重さ（片足）：メンズ / 約297g（27.0cm）",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+          "sourceTitle": "ラントリップストア（BONDI 9）",
+          "sourceType": "media",
+          "size": "27.0cm"
+        },
+        "dropMm": {
+          "value": 5,
+          "evidence": "オフセット（ドロップ）：5.0mm（メンズ：かかと 43mm / つま先 38mm）",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+          "sourceTitle": "ラントリップストア（BONDI 9）",
+          "sourceType": "media"
+        },
+        "stackHeelMm": {
+          "value": 43,
+          "evidence": "オフセット（ドロップ）：5.0mm（メンズ：かかと 43mm / つま先 38mm）",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+          "sourceTitle": "ラントリップストア（BONDI 9）",
+          "sourceType": "media"
+        },
+        "stackForefootMm": {
+          "value": 38,
+          "evidence": "オフセット（ドロップ）：5.0mm（メンズ：かかと 43mm / つま先 38mm）",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+          "sourceTitle": "ラントリップストア（BONDI 9）",
+          "sourceType": "media"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 24200,
+        "regularPriceJpy": 24200,
+        "onSale": false,
+        "kind": "msrp",
+        "evidence": "メーカー希望小売価格24,200円",
+        "sourceUrl": "https://item.rakuten.co.jp/step-sports/1162011-bnny/",
+        "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+        "sourceType": "retailer",
+        "checkedAt": "2026-11-28"
+      },
+      "releaseJp": {
+        "value": "2025年1月15日",
+        "evidence": "発売日：2025年1月15日（水）",
+        "sourceUrl": "https://mg.runtrip.jp/archives/96855",
+        "sourceTitle": "ラントリップマガジン（BONDI 9）",
+        "checkedAt": "2026-11-28"
+      },
+      "changes": [
+        {
+          "text": "スーパークリティカルフォームを採用したことにより、クッション性能が更に向上し、スタックハイトが2mm追加され、履き口回りの形状が一新されました。",
+          "sourceUrl": "https://item.rakuten.co.jp/step-sports/1162011-bnny/",
+          "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+          "checkedAt": "2026-11-28",
+          "sourceType": "retailer"
+        }
+      ]
+    },
+    {
+      "id": "hoka-clifton-11",
+      "series": "hoka-clifton",
+      "brand": "hoka",
+      "name": "CLIFTON 11",
+      "nameJa": "クリフトン 11",
+      "generation": 11,
+      "lifecycle": "current",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+      "pageTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+      "styleCode": "1176572（レギュラー D）",
+      "checkedAt": "2026-11-28",
+      "specs": {
+        "weightG": {
+          "value": 282,
+          "evidence": "Men’s（25.0cm – 29.0cm,30cm・282g/28cm）",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+          "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+          "sourceType": "official",
+          "size": "28cm"
+        },
+        "dropMm": {
+          "value": 8,
+          "evidence": "オフセット：8mm",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+          "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+          "sourceType": "official"
+        },
+        "stackHeelMm": {
+          "value": 42,
+          "evidence": "スタックハイトはどちらも、かかと42mm、前足部34mm で、ドロップも8mm",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://mg.runtrip.jp/archives/116643",
+          "sourceTitle": "ラントリップマガジン（CLIFTON 11）",
+          "sourceType": "media"
+        },
+        "stackForefootMm": {
+          "value": 34,
+          "evidence": "スタックハイトはどちらも、かかと42mm、前足部34mm で、ドロップも8mm",
+          "checkedAt": "2026-11-28",
+          "sourceUrl": "https://mg.runtrip.jp/archives/116643",
+          "sourceTitle": "ラントリップマガジン（CLIFTON 11）",
+          "sourceType": "media"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 19800,
+        "regularPriceJpy": 19800,
+        "onSale": false,
+        "kind": "msrp",
+        "evidence": "CLIFTON 11（クリフトン 11）   ￥19,800 (税込み)",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+        "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+        "sourceType": "official",
+        "checkedAt": "2026-11-28"
+      },
+      "releaseJp": {
+        "value": "2026年7月1日",
+        "evidence": "発売日：2026年7月1日（水）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+        "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+        "checkedAt": "2026-11-28"
+      },
+      "changes": [
+        {
+          "text": "アッパーには、贅沢で上質な肌触りを実現するプレミアムなエンジニアード・ジャカード編みのニットを採用。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+          "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-28",
+          "sourceType": "official"
+        },
+        {
+          "text": "また、暗い場所での視認性を高めるリフレクターや、タンの動きを抑えるダブルレースロックも装備しました。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+          "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-28",
+          "sourceType": "official"
+        },
+        {
+          "text": "ソールユニットには、前作で絶大な信頼を得たボトムユニットを踏襲。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html",
+          "sourceTitle": "デッカーズジャパン プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-28",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
       "id": "hoka-clifton-10",
       "series": "hoka-clifton",
       "brand": "hoka",
