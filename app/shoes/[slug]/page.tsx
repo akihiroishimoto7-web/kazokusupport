@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Params) {
         ? `${fullName(s)} レビュー`
         : hasVerifiedSpecs(s)
           ? `${fullName(s)}の重量・ドロップ・価格と向いている人`
-          : `${fullName(s)}シリーズの特徴と向いている人`,
+          : `${getBrand(s.brand).name} ${s.series}シリーズの特徴と向いている人`,
     description: `${s.catch}。${s.positioning}`,
     path: `/shoes/${s.slug}`,
     photo: s.photo,

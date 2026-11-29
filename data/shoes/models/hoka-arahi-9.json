@@ -1,0 +1,44 @@
+{
+  "id": "hoka-arahi-9",
+  "series": "hoka-arahi",
+  "brand": "hoka",
+  "name": "ARAHI 9",
+  "nameJa": "アラヒ 9",
+  "generation": 9,
+  "lifecycle": "current",
+  "officialUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+  "pageTitle": "アルペン（楽天市場店）商品ページ",
+  "styleCode": "1176531（D）",
+  "checkedAt": "2026-11-28",
+  "specs": {
+    "weightG": {
+      "value": 283,
+      "evidence": "■片足重量:283g／■片足重量代表サイズ:28",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+      "sourceTitle": "アルペン（楽天市場店）商品ページ",
+      "sourceType": "retailer",
+      "size": "28cm"
+    }
+  },
+  "officialPrice": {
+    "priceJpy": 19800,
+    "regularPriceJpy": null,
+    "onSale": false,
+    "kind": "store",
+    "evidence": "19,800",
+    "sourceUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+    "sourceTitle": "アルペン（楽天市場店）商品ページ",
+    "sourceType": "retailer",
+    "checkedAt": "2026-11-28"
+  },
+  "changes": [
+    {
+      "text": "さらに、よりタイトなメッシュを採用したエンジニアードメッシュアッパーを内側に搭載し、サポート性を高めました。",
+      "sourceUrl": "https://item.rakuten.co.jp/alpen/4304235216/",
+      "sourceTitle": "アルペン（楽天市場店）商品ページ",
+      "checkedAt": "2026-11-28",
+      "sourceType": "retailer"
+    }
+  ]
+}

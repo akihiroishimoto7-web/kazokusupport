@@ -18,6 +18,8 @@
 
 | 日付 | 内容 | 状態 |
 | --- | --- | --- |
+| 2026-11-29 | 映像・写真の制作方針 `docs/creative/direction.md` を新設し、CLAUDE.md に要点を記録（運営者の指示）。参考作品「Into The Dark」は映像が届いておらず未視聴 | 文書のみ |
+| 2026-11-29 | HOKA CLIFTON 11（公式プレスリリース＋ラントリップ）・BONDI 9（ステップスポーツ・ラントリップ）・ARAHI 9（アルペン）を追加。CLIFTON 10 と 11 の世代比較が自動で追加 | 本番公開 |
 | 2026-11-28 | 運営者の指示で、承認済みの情報源（ステップスポーツ・アルペン・ヒマラヤ・ラントリップ、`lib/trusted-sources.ts`）を使えるように。画面では「販売店／メディアの記載」と公式を区別。HOKA CLIFTON 10（前の世代。後継の CLIFTON 11 をアルペン・ヒマラヤで確認）・adidas ADIZERO EVO SL を追加。KAYANO 32/33・1080 v14/v15・Rebel v5 の重量・厚さ・ドロップを補完。比較「CLIFTON 10 vs Cloudmonster 3」「EVO SL vs Rebel v5」を公開（優先比較7本すべて完了） | 本番公開 |
 | 2026-11-28 | 全体監査（Lighthouse・SEO・計測）。**GA がCSPで止まっていた問題を修正**。favicon.ico・コントラスト・アクセシブル名を修正。モデルDBを拡張（発売日・品番・前作からの変更の原文・項目ごとの出典、手作業確認モデル）。ASICS GEL-KAYANO 32/33、NB 1080 v14/v15・Rebel v5 をプレスリリースで確認、Pegasus 41 を追加。世代比較ページ（/shoes/models、9組）。記事「CW-X vs 2XU」「アミノサウルス vs アミノバイタル」。診断結果に価格帯・注意点・比較導線・計測イベント。SEO点検・週次レポート・GitHub Actions（check / weekly-data）。運営文書（strategy・status・backlog・docs/ops） | 本番公開 |
 | 2026-11-25 | 特集「GYAKUSOU｜走る服に、なぜこんなに惹かれるのか」（/features/gyakusou）と特集一覧（/features）。第1弾 Nike × Gyakusou ズーム フライ SP。写真は0枚で成立、掲載条件を確認した実物写真を content/features/gyakusou.ts と public/features/gyakusou/ に追加できる | 本番公開（PR #17） |
@@ -40,7 +42,8 @@
 
 1. 週1回：`npm run shoes:collect` → `npm run shoes:audit -- --write` → `npm run seo:audit -- --write` → `npm run ameblo:drafts` → `npm run weekly:report` → 確認 → PR → マージ → 本番確認（GitHub Actions が動けば自動）
 2. 前の世代の追加：Nike Vomero 17、On Cloudmonster 2、ミズノ WAVE RIDER 29・WAVE INSPIRE 21 が公式ストアに残っていれば targets.json に previous で追加 → 世代比較が自動で増える
-3. HOKA CLIFTON 11 の仕様を承認済み情報源で確認して登録 → CLIFTON 10 と 11 の世代比較が自動でできる
+3. 数値のない残りのシリーズ（ASICS NOVABLAST・GEL-NIMBUS・GT-2000・JOLT、NB 880、adidas BOSTON・DURAMO）を承認済み情報源で登録。2026-11-29 の調査はサブエージェントの利用上限で中断（再開すること）。ARAHI 9 は情報源がアルペン1件のみ（ドロップ・厚さ・定価は未確認）
+4. 「Into The Dark」の映像かリンクを受け取ったら分析し、`docs/creative/direction.md` の参考作品ノートに追記
 4. GA4 の数字が共有されたら、週次レポートの「改善の提案」を書き、`docs/backlog.md` を並べ替える
 5. SEO 点検の P3（title の長さなど）を少しずつ
 

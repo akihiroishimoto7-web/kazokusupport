@@ -286,6 +286,39 @@
       "lifecycle": "current",
       "adapter": "manual",
       "url": "https://mg.runtrip.jp/archives/94259"
+    },
+    {
+      "id": "hoka-clifton-11",
+      "series": "hoka-clifton",
+      "brand": "hoka",
+      "name": "CLIFTON 11",
+      "nameJa": "クリフトン 11",
+      "generation": 11,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://prtimes.jp/main/html/rd/p/000000767.000003434.html"
+    },
+    {
+      "id": "hoka-bondi-9",
+      "series": "hoka-bondi",
+      "brand": "hoka",
+      "name": "BONDI 9",
+      "nameJa": "ボンダイ 9",
+      "generation": 9,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://item.rakuten.co.jp/step-sports/1162011-bnny/"
+    },
+    {
+      "id": "hoka-arahi-9",
+      "series": "hoka-arahi",
+      "brand": "hoka",
+      "name": "ARAHI 9",
+      "nameJa": "アラヒ 9",
+      "generation": 9,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://item.rakuten.co.jp/alpen/4304235216/"
     }
   ],
   "blocked": {

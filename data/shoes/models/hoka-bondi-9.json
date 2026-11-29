@@ -1,0 +1,75 @@
+{
+  "id": "hoka-bondi-9",
+  "series": "hoka-bondi",
+  "brand": "hoka",
+  "name": "BONDI 9",
+  "nameJa": "ボンダイ 9",
+  "generation": 9,
+  "lifecycle": "current",
+  "officialUrl": "https://item.rakuten.co.jp/step-sports/1162011-bnny/",
+  "pageTitle": "ステップスポーツ（楽天市場店）商品ページ",
+  "styleCode": "1162011（レギュラー D）",
+  "checkedAt": "2026-11-28",
+  "specs": {
+    "weightG": {
+      "value": 297,
+      "evidence": "重さ（片足）：メンズ / 約297g（27.0cm）",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+      "sourceTitle": "ラントリップストア（BONDI 9）",
+      "sourceType": "media",
+      "size": "27.0cm"
+    },
+    "dropMm": {
+      "value": 5,
+      "evidence": "オフセット（ドロップ）：5.0mm（メンズ：かかと 43mm / つま先 38mm）",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+      "sourceTitle": "ラントリップストア（BONDI 9）",
+      "sourceType": "media"
+    },
+    "stackHeelMm": {
+      "value": 43,
+      "evidence": "オフセット（ドロップ）：5.0mm（メンズ：かかと 43mm / つま先 38mm）",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+      "sourceTitle": "ラントリップストア（BONDI 9）",
+      "sourceType": "media"
+    },
+    "stackForefootMm": {
+      "value": 38,
+      "evidence": "オフセット（ドロップ）：5.0mm（メンズ：かかと 43mm / つま先 38mm）",
+      "checkedAt": "2026-11-28",
+      "sourceUrl": "https://store.runtrip.jp/products/hoka-bondi-9-mens-black-black",
+      "sourceTitle": "ラントリップストア（BONDI 9）",
+      "sourceType": "media"
+    }
+  },
+  "officialPrice": {
+    "priceJpy": 24200,
+    "regularPriceJpy": 24200,
+    "onSale": false,
+    "kind": "msrp",
+    "evidence": "メーカー希望小売価格24,200円",
+    "sourceUrl": "https://item.rakuten.co.jp/step-sports/1162011-bnny/",
+    "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+    "sourceType": "retailer",
+    "checkedAt": "2026-11-28"
+  },
+  "releaseJp": {
+    "value": "2025年1月15日",
+    "evidence": "発売日：2025年1月15日（水）",
+    "sourceUrl": "https://mg.runtrip.jp/archives/96855",
+    "sourceTitle": "ラントリップマガジン（BONDI 9）",
+    "checkedAt": "2026-11-28"
+  },
+  "changes": [
+    {
+      "text": "スーパークリティカルフォームを採用したことにより、クッション性能が更に向上し、スタックハイトが2mm追加され、履き口回りの形状が一新されました。",
+      "sourceUrl": "https://item.rakuten.co.jp/step-sports/1162011-bnny/",
+      "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "checkedAt": "2026-11-28",
+      "sourceType": "retailer"
+    }
+  ]
+}
