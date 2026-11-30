@@ -4,6 +4,74 @@ import type { ShoeDb } from "../../lib/shoe-db-types.ts";
 export const db: ShoeDb = {
   "models": [
     {
+      "id": "adidas-adizero-boston-13",
+      "series": "adidas-adizero-boston",
+      "brand": "adidas",
+      "name": "ADIZERO BOSTON 13",
+      "nameJa": "アディゼロ ボストン 13",
+      "generation": 13,
+      "lifecycle": "current",
+      "officialUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+      "pageTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "styleCode": "KH8859",
+      "checkedAt": "2026-11-30",
+      "specs": {
+        "weightG": {
+          "value": 255,
+          "evidence": "・重量：255 g（27 cm片足重量）",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+          "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+          "sourceType": "retailer",
+          "size": "27cm"
+        },
+        "dropMm": {
+          "value": 6,
+          "evidence": "・ミッドソールドロップ：6mm（ヒール：36 mm / 前足部：30 mm）",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+          "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+          "sourceType": "retailer"
+        },
+        "stackHeelMm": {
+          "value": 36,
+          "evidence": "・ミッドソールドロップ：6mm（ヒール：36 mm / 前足部：30 mm）",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+          "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+          "sourceType": "retailer"
+        },
+        "stackForefootMm": {
+          "value": 30,
+          "evidence": "・ミッドソールドロップ：6mm（ヒール：36 mm / 前足部：30 mm）",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+          "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+          "sourceType": "retailer"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 18700,
+        "regularPriceJpy": 18700,
+        "onSale": false,
+        "kind": "msrp",
+        "evidence": "メーカー希望小売価格18,700円",
+        "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+        "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+        "sourceType": "retailer",
+        "checkedAt": "2026-11-30"
+      },
+      "changes": [
+        {
+          "text": "さらに、低密度高反発素材「LIGHTSTRIKE PRO」を前モデル比13.8%増量しながら、全体で15gの軽量化に成功（27.0cm）。",
+          "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+          "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+          "checkedAt": "2026-11-30",
+          "sourceType": "retailer"
+        }
+      ]
+    },
+    {
       "id": "adidas-adizero-evo-sl",
       "series": "adidas-adizero-evo-sl",
       "brand": "adidas",
@@ -66,6 +134,31 @@ export const db: ShoeDb = {
         "sourceUrl": "https://mg.runtrip.jp/archives/94259",
         "sourceTitle": "ラントリップマガジン「ADIZERO EVO SL」発売記事",
         "checkedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "adidas-adizero-duramo-sl-2",
+      "series": "adidas-duramo",
+      "brand": "adidas",
+      "name": "ADIZERO DURAMO SL 2",
+      "nameJa": "アディゼロ デュラモ SL 2",
+      "generation": 2,
+      "lifecycle": "current",
+      "officialUrl": "https://item.rakuten.co.jp/adidas/ih8221/",
+      "pageTitle": "アディダス公式 楽天市場店（アディゼロ デュラモ SL 2）",
+      "styleCode": "IH8221",
+      "checkedAt": "2026-11-30",
+      "specs": {},
+      "officialPrice": {
+        "priceJpy": 8250,
+        "regularPriceJpy": 8250,
+        "onSale": false,
+        "kind": "store",
+        "evidence": "当店通常価格8,250円",
+        "sourceUrl": "https://item.rakuten.co.jp/adidas/ih8221/",
+        "sourceTitle": "アディダス公式 楽天市場店（アディゼロ デュラモ SL 2）",
+        "sourceType": "official",
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -192,6 +285,197 @@ export const db: ShoeDb = {
           "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000256.000020802.html",
           "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
           "checkedAt": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "asics-gel-nimbus-28",
+      "series": "asics-gel-nimbus",
+      "brand": "asics",
+      "name": "GEL-NIMBUS 28",
+      "nameJa": "ゲルニンバス28",
+      "generation": 28,
+      "lifecycle": "current",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+      "pageTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+      "styleCode": "1011C127（スタンダード）",
+      "checkedAt": "2026-11-30",
+      "specs": {
+        "weightG": {
+          "value": 281,
+          "evidence": "■片足重量:281g／■片足重量代表サイズ:27.0",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/alpen/4304615116/",
+          "sourceTitle": "アルペン（楽天市場店）商品ページ",
+          "sourceType": "retailer",
+          "size": "27.0cm"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 22000,
+        "regularPriceJpy": 22000,
+        "onSale": false,
+        "kind": "msrp",
+        "evidence": "メーカー希望小売価格は、すべて22,000円（税込）です。",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+        "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+        "sourceType": "official",
+        "checkedAt": "2026-11-30"
+      },
+      "releaseJp": {
+        "value": "2026年1月9日（アシックスオンラインストア先行）",
+        "evidence": "1月9日からアシックスオンラインストアで先行発売し、1月22日からアシックス直営店各店（ファクトリーアウトレットを除く）、全国のスポーツ用品店などで順次発売します。",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+        "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+        "checkedAt": "2026-11-30"
+      },
+      "changes": [
+        {
+          "text": "今回発売する商品は、靴底の必要な箇所にのみラバーを配置することで、グリップ性と耐久性は前モデルと同様のまま、約20g※の軽量化を実現しました。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+          "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-30",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "id": "asics-gt-2000-15",
+      "series": "asics-gt-2000",
+      "brand": "asics",
+      "name": "GT-2000 15",
+      "nameJa": "GT-2000 15",
+      "generation": 15,
+      "lifecycle": "current",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+      "pageTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+      "styleCode": "1011C235（スタンダード）",
+      "checkedAt": "2026-11-30",
+      "specs": {
+        "weightG": {
+          "value": 252,
+          "evidence": "■片足重量:252g／■片足重量代表サイズ:27.0",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/alpen/4303616416/",
+          "sourceTitle": "アルペン（楽天市場店）商品ページ",
+          "sourceType": "retailer",
+          "size": "27.0cm"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 16500,
+        "regularPriceJpy": 16500,
+        "onSale": false,
+        "kind": "msrp",
+        "evidence": "メーカー希望小売価格は、すべて16,500円（税込）です。",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+        "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+        "sourceType": "official",
+        "checkedAt": "2026-11-30"
+      },
+      "releaseJp": {
+        "value": "2026年8月6日",
+        "evidence": "8月6日からアシックスオンラインストア、アシックス直営店各店（ファクトリーアウトレットを除く）、全国のスポーツ用品店などで順次発売します。",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+        "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+        "checkedAt": "2026-11-30"
+      },
+      "changes": [
+        {
+          "text": "前作よりもミッドソール（甲被と靴底の間の中間クッション材）全体の厚みを約2mm増しながら、重量は約20g※軽量化したのが特徴です。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+          "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-30",
+          "sourceType": "official"
+        },
+        {
+          "text": "ミッドソールには、前作から継続してクッションフォーム材「FF BLAST MAX（エフエフブラストマックス）」を採用し、フォーム硬度を前作よりもやわらかく調整することで、よりソフトな接地感と弾むような反発性を追求しています。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+          "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-30",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "id": "asics-novablast-6",
+      "series": "asics-novablast",
+      "brand": "asics",
+      "name": "NOVABLAST 6",
+      "nameJa": "ノヴァブラスト6",
+      "generation": 6,
+      "lifecycle": "current",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000315.000020802.html",
+      "pageTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+      "styleCode": "1011C243（スタンダード）",
+      "checkedAt": "2026-11-30",
+      "specs": {
+        "weightG": {
+          "value": 253,
+          "evidence": "■片足重量:253g／■片足重量代表サイズ:27.0",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://item.rakuten.co.jp/alpen/4303617516/",
+          "sourceTitle": "アルペン（楽天市場店）商品ページ",
+          "sourceType": "retailer",
+          "size": "27.0cm"
+        },
+        "stackHeelMm": {
+          "value": 41.5,
+          "evidence": "・スタックハイト：かかと41.5mm／前足部33.5mm",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://mg.runtrip.jp/archives/117711",
+          "sourceTitle": "ラントリップマガジン（NOVABLAST 6）",
+          "sourceType": "media"
+        },
+        "stackForefootMm": {
+          "value": 33.5,
+          "evidence": "・スタックハイト：かかと41.5mm／前足部33.5mm",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://mg.runtrip.jp/archives/117711",
+          "sourceTitle": "ラントリップマガジン（NOVABLAST 6）",
+          "sourceType": "media"
+        },
+        "dropMm": {
+          "value": 8,
+          "evidence": "・ドロップ：8mm",
+          "checkedAt": "2026-11-30",
+          "sourceUrl": "https://mg.runtrip.jp/archives/117711",
+          "sourceTitle": "ラントリップマガジン（NOVABLAST 6）",
+          "sourceType": "media"
+        }
+      },
+      "officialPrice": {
+        "priceJpy": 17600,
+        "regularPriceJpy": 17600,
+        "onSale": false,
+        "kind": "msrp",
+        "evidence": "メーカー希望小売価格は、17,600円（税込）です。",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000315.000020802.html",
+        "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+        "sourceType": "official",
+        "checkedAt": "2026-11-30"
+      },
+      "releaseJp": {
+        "value": "2026年7月10日",
+        "evidence": "7月10日からアシックスオンラインストア、アシックス直営店各店（ファクトリーアウトレットを除く）、全国のスポーツ用品店などで順次発売します。",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000315.000020802.html",
+        "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+        "checkedAt": "2026-11-30"
+      },
+      "changes": [
+        {
+          "text": "従来搭載のAHAR LOに加えて、ASICSGRIPを前足部に追加することで、グリップ力が向上。",
+          "sourceUrl": "https://www.asics.com/jp/ja-jp/running/novablast/",
+          "sourceTitle": "アシックス公式サイト（NOVABLAST）",
+          "checkedAt": "2026-11-30",
+          "sourceType": "official"
+        },
+        {
+          "text": "ミッドソールには、「FF BLAST MAX（エフエフブラストマックス）」を、さらに前部には「FF TURBO SQUARED（エフエフターボスクエアード）」を採用しています。",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000315.000020802.html",
+          "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+          "checkedAt": "2026-11-30",
+          "sourceType": "official"
         }
       ]
     },

@@ -1,0 +1,25 @@
+{
+  "id": "adidas-adizero-duramo-sl-2",
+  "series": "adidas-duramo",
+  "brand": "adidas",
+  "name": "ADIZERO DURAMO SL 2",
+  "nameJa": "アディゼロ デュラモ SL 2",
+  "generation": 2,
+  "lifecycle": "current",
+  "officialUrl": "https://item.rakuten.co.jp/adidas/ih8221/",
+  "pageTitle": "アディダス公式 楽天市場店（アディゼロ デュラモ SL 2）",
+  "styleCode": "IH8221",
+  "checkedAt": "2026-11-30",
+  "specs": {},
+  "officialPrice": {
+    "priceJpy": 8250,
+    "regularPriceJpy": 8250,
+    "onSale": false,
+    "kind": "store",
+    "evidence": "当店通常価格8,250円",
+    "sourceUrl": "https://item.rakuten.co.jp/adidas/ih8221/",
+    "sourceTitle": "アディダス公式 楽天市場店（アディゼロ デュラモ SL 2）",
+    "sourceType": "official",
+    "checkedAt": "2026-11-30"
+  }
+}
