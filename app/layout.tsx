@@ -20,6 +20,7 @@ import "@/styles/refresh.css";
 import "@/styles/magazine.css";
 import "@/styles/interactive.css";
 import "@/styles/feature.css";
+import "@/styles/atelier.css";
 
 // 見出し用の明朝体。日本語の字形はGoogle Fontsの分割配信で必要な文字だけ読み込まれます
 const shippori = Shippori_Mincho({
