@@ -13,11 +13,6 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap site-footer__inner">
         <div className="site-footer__brand">
-          <p className="site-footer__mark latin">
-            RUN LIFE
-            <br />
-            HIROSHIMA
-          </p>
           <p className="site-footer__message serif">{site.message}</p>
           <p className="site-footer__about">
             広島在住の市民ランナーが運営する、個人のランニングメディアです。
@@ -48,6 +43,9 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
+      <p className="site-footer__giant latin" aria-hidden="true">
+        RUN LIFE HIROSHIMA
+      </p>
       <div className="wrap site-footer__base">
         <p className="num">© 2026 {site.name}</p>
         <p>速さより、続けること。</p>

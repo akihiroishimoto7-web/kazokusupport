@@ -1,5 +1,6 @@
 import type { BrandId, Fact, Rating, Shoe, ShoePurposeId, ShoeTrait, ShopLinks } from "@/lib/types";
 import { currentModel, usesNonOfficial, withModelData } from "../lib/shoe-db.ts";
+import { brands } from "./brands.ts";
 
 /**
  * シューズ台帳
@@ -523,7 +524,7 @@ export const modelsInResearch: { name: string; shoe: string; status: "confirmed"
   .filter((s) => s.status !== "draft")
   .map((s) => {
     const m = currentModel(s.slug);
-    const brandName = s.brand === "newbalance" ? "New Balance" : s.brand === "on" ? "On" : s.brand.charAt(0).toUpperCase() + s.brand.slice(1);
+    const brandName = brands.find((b) => b.id === s.brand)?.name ?? s.brand;
     if (m) {
       const missing = (["weightG", "dropMm"] as const).filter((k) => !m.specs[k]).map((k) => (k === "weightG" ? "重量" : "ドロップ"));
       return {

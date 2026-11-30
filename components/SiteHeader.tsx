@@ -54,7 +54,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header" data-scrolled={scrolled || undefined}>
+      <header className="site-header" data-scrolled={scrolled || undefined} data-over={pathname === "/" && !scrolled ? "" : undefined}>
         <div className="site-header__inner">
           <Link href="/" className="site-header__home" aria-label="RUN LIFE HIROSHIMA">
             <Wordmark />

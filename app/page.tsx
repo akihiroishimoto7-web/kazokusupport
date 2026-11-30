@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { Photo, creditText } from "@/components/Photo";
+import { Plate } from "@/components/Plate";
 import { Arrow } from "@/components/Arrow";
 import { courses } from "@/content/courses";
 import { shoePurposes } from "@/content/brands";
 import { gearCategories, gearScenes } from "@/content/gear";
 import { modelsInResearch, getShoe } from "@/content/shoes";
 import { sales } from "@/content/sales";
-import { getPhoto } from "@/content/photos";
 import { categories } from "@/content/categories";
 import { featuredEssay } from "@/content/home";
 import { features } from "@/content/features";
@@ -14,7 +13,6 @@ import { getArticle, getArticles } from "@/lib/articles";
 import { courseStats, ROUTE_KIND_LABEL } from "@/lib/course-stats";
 import { formatDate, formatYen } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
-import type { Photo as PhotoT } from "@/lib/types";
 import { InstagramGallery, AmebloList } from "@/components/SocialSections";
 import { getInstagramPosts } from "@/lib/instagram";
 import { getAmebloEntries } from "@/lib/ameblo";
@@ -25,410 +23,406 @@ export const metadata = buildMetadata({ path: "/" });
 // Instagram・アメブロの新着を反映するため、1時間ごとにつくり直します
 export const revalidate = 3600;
 
-function Credit({ p, className = "" }: { p?: PhotoT; className?: string }) {
-  if (!p) return null;
-  if (p.credit.kind === "self") return <p className={`credit ${className}`}>{p.caption}　写真：運営者撮影</p>;
-  return (
-    <p className={`credit ${className}`}>
-      {p.isHiroshima ? p.caption : p.place.replace("（広島ではありません）", "")}
-      {p.isHiroshima ? null : "（イメージ写真）"}
-      <a href={p.credit.sourceUrl} target="_blank" rel="noopener noreferrer">
-        {creditText(p)}
-      </a>
-    </p>
-  );
-}
-
+/**
+ * トップページ：広島で走る、ある一日。
+ * 写真の光（日なた → 夕暮れ → 夜）に合わせて、背景の色が生成りから墨へ移っていく。
+ * 時刻は写真に記録がないため書かない。光のようすだけで章を分ける。
+ * 設計の考え方は docs/design/system.md
+ */
 export default async function HomePage() {
   const [igPosts, amebloEntries] = await Promise.all([getInstagramPosts(), getAmebloEntries()]);
   const today = new Date().toISOString().slice(0, 10);
-  const cover = getPhoto("own-seto-dusk");
-  const story = getPhoto("own-river-sunlight");
-  const city = getPhoto("own-dome-night");
-  const everyday = getPhoto("own-seaside-path");
   const essay = getArticle(featuredEssay);
-  const latest = getArticles().slice(0, 5);
+  const latest = getArticles().slice(0, 6);
   const routed = courses.filter((c) => c.route);
-  const [bigCourse, ...restCourses] = routed;
+  // 夜の章の大きな写真（原爆ドーム）と重ならないよう、別の写真のコースを大きく見せる
+  const bigCourse = routed.find((c) => c.photo !== "own-dome-night") ?? routed[0];
+  const restCourses = routed.filter((c) => c !== bigCourse);
   const activeSales = sales.filter((s) => s.endsAt >= today);
-  const confirmed = modelsInResearch.filter((m) => m.status === "confirmed").slice(0, 4);
+  const confirmed = modelsInResearch.filter((m) => m.status === "confirmed").slice(0, 8);
   const knee = getArticle("care-knee-pain");
   const firstWeek = getArticle("start-first-week");
   const habit = getArticle("start-make-it-habit");
-  // コラム枠：先頭を大きく、残りは小さな見出しで並べる
   const columns = ["column-osako-style", "column-kipchoge-form"]
     .map((slug) => getArticle(slug))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
-  const [column, ...moreColumns] = columns;
+  const feature = features[0];
 
   return (
-    <div className="mag">
-      {/* ================================================ 表紙 */}
-      <section className="m-cover" aria-labelledby="cover-title">
-        <Photo id="own-seto-dusk" ratio="4/5" sizes="100vw" priority caption={false} className="m-cover__photo" />
-        <div className="m-cover__text">
-          <h1 className="m-cover__title" id="cover-title">
-            ただ、走る。
-          </h1>
-          <p className="m-cover__sub">広島の、いつもの道で。</p>
-        </div>
-      </section>
-      <Credit p={cover} className="wrap" />
-
-      {/* ================================================ 宣言 */}
-      <section className="m-manifesto wrap" aria-label="このメディアについて" data-reveal>
-        <p className="m-manifesto__lead">
-          <span className="wb">飾らない。</span>
-          <span className="wb">気取らない。</span>
-          <span className="wb">力まない。</span>
+    <div className="at">
+      {/* ============================================================ 表紙 */}
+      <section className="at-cover" aria-labelledby="cover-title">
+        <Plate id="own-seto-dusk" className="at-cover__plate" sizes="100vw" priority caption={false} />
+        <div className="at-cover__veil" aria-hidden="true" />
+        <h1 className="at-cover__title" id="cover-title">
+          <span>ただ、</span>
+          <span>走る。</span>
+        </h1>
+        <p className="at-cover__line">
+          <span className="latin">The beauty of ordinary days.</span>
+          <span>日常の中にある美しさ。</span>
         </p>
-        <p className="m-manifesto__body">
-          高価なウェアも、最新のシューズも、速いタイムも、なくていい。普通の街、いつもの道、使い慣れたシューズ。そこにある美しさを、走りながら見つけにいく。
-        </p>
-        <p className="m-manifesto__links">
-          <Link href="/start" className="m-link">
-            はじめてのランニング <Arrow />
-          </Link>
-          <Link href="/tools/shoe-finder" className="m-link">
-            合う一足を探す <Arrow />
-          </Link>
-        </p>
+        <p className="at-cover__cap">瀬戸内の海と島影　写真：運営者撮影</p>
+        <span className="at-cover__cue" aria-hidden="true" />
       </section>
 
-      {/* ================================================ 走るということ */}
-      <section className="m-stories" aria-labelledby="stories-title">
-        <div className="wrap">
-          <p className="m-kicker" id="stories-title">
-            走るということ
+      {/* ============================================================ はじめに */}
+      <section className="at-prologue at-grid" aria-label="このメディアについて">
+        <p className="at-label at-prologue__label">RUN LIFE HIROSHIMA</p>
+        <p className="at-prologue__lead" data-reveal>
+          <span>飾らない。</span>
+          <span>気取らない。</span>
+          <span>力まない。</span>
+        </p>
+        <div className="at-prologue__body" data-reveal>
+          <p>
+            走ることは、速さや記録を競うことだけではない。自分自身と向き合う時間であり、街や自然とのつながりであり、日常を少し豊かにする行為でもある。
+          </p>
+          <p>
+            高価なウェアも、最新のシューズも、速いタイムも、なくていい。普通の街、いつもの道、使い慣れたシューズ。そこにある美しさを、走りながら見つけにいく。
+          </p>
+          <p className="at-links">
+            <Link href="/start" className="at-link">
+              はじめてのランニング <Arrow />
+            </Link>
+            <Link href="/about" className="at-link">
+              つくっている人 <Arrow />
+            </Link>
           </p>
         </div>
-        <Link href={essay ? `/articles/${essay.slug}` : "/essays"} className="m-feature" data-reveal>
-          <Photo id="own-river-sunlight" ratio="3/2" sizes="100vw" caption={false} className="m-feature__photo" />
-          <span className="m-feature__text wrap">
-            <span className="m-feature__title">{essay?.title ?? "走ること、生きること"}</span>
-            <span className="m-feature__lede">{essay?.description}</span>
-          </span>
-        </Link>
-        <Credit p={story} className="wrap" />
-        <div className="wrap m-pair" data-reveal>
-          {[firstWeek, habit].filter(Boolean).map((a) => (
-            <Link key={a!.slug} href={`/articles/${a!.slug}`} className="m-story">
-              <span className="m-story__cat">{categories[a!.category].name}</span>
-              <span className="m-story__title">{a!.title}</span>
-              <span className="m-story__desc">{a!.lede ?? a!.description}</span>
+      </section>
+
+      {/* ============================================================ 日なた：読む */}
+      <section className="at-chapter at-tone-sun" aria-labelledby="ch-sun">
+        <ChapterMark id="ch-sun" light="日なた" what="走るということ" />
+
+        <article className="at-spread at-grid">
+          <Plate id="own-river-sunlight" className="at-spread__plate" sizes="(min-width: 1024px) 62vw, 100vw" drift />
+          <div className="at-spread__text">
+            <p className="at-label">{essay ? categories[essay.category].name : "読みもの"}</p>
+            <h2 className="at-h2">
+              <Link href={essay ? `/articles/${essay.slug}` : "/essays"}>{essay?.title ?? "走ること、生きること"}</Link>
+            </h2>
+            {essay?.description ? <p className="at-lede">{essay.description}</p> : null}
+            <Link href={essay ? `/articles/${essay.slug}` : "/essays"} className="at-link">
+              読む <Arrow />
+            </Link>
+          </div>
+        </article>
+
+        <div className="at-duo at-grid">
+          {[firstWeek, habit].filter(Boolean).map((a, i) => (
+            <Link key={a!.slug} href={`/articles/${a!.slug}`} className={`at-story at-story--${i}`} data-reveal>
+              {a!.hero ? <Plate id={a!.hero} className="at-story__plate" sizes="(min-width: 1024px) 34vw, 100vw" caption={false} /> : null}
+              <span className="at-label">{categories[a!.category].name}</span>
+              <span className="at-story__title">{a!.title}</span>
+              <span className="at-story__lede">{a!.lede ?? a!.description}</span>
             </Link>
           ))}
         </div>
-        {column ? (
-          <aside className="wrap" aria-label="コラム" data-reveal>
-            <Link href={`/articles/${column.slug}`} className="m-column">
-              <span className="m-column__label">コラム</span>
-              <span className="m-column__title">{column.title}</span>
-              <span className="m-column__lede">{column.lede}</span>
-              <span className="m-column__more">
-                読む <Arrow />
+      </section>
+
+      {/* ============================================================ 特集とコラム */}
+      <section className="at-chapter at-tone-paper" aria-labelledby="ch-read">
+        <ChapterMark id="ch-read" light="日なた" what="特集とコラム" />
+        {feature ? (
+          <Link href={feature.path} className="at-feature" data-reveal>
+            <span className="at-feature__word latin" aria-hidden="true">
+              {feature.title}
+            </span>
+            <span className="at-feature__meta at-grid">
+              <span className="at-label">特集　第1弾</span>
+              <span className="at-feature__title">
+                <span className="sr-only">{feature.title}｜</span>
+                {feature.subtitle}
               </span>
-            </Link>
-            {moreColumns.length || features.length ? (
-              <ul className="m-column__list">
-                {features.map((x) => (
-                  <li key={x.path}>
-                    <Link href={x.path}>
-                      <span className="m-column__label">特集</span>
-                      <span className="m-column__sub">
-                        <span className="latin">{x.title}</span>｜{x.subtitle}
-                      </span>
-                      <Arrow />
-                    </Link>
-                  </li>
-                ))}
-                {moreColumns.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/articles/${c.slug}`}>
-                      <span className="m-column__label">コラム</span>
-                      <span className="m-column__sub">{c.title}</span>
-                      <Arrow />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </aside>
-        ) : null}
-      </section>
-
-      {/* ================================================ Instagram（写真だけ。売らない） */}
-      <InstagramGallery posts={igPosts} profileUrl={instagramUrl()} username={social.instagram.username} />
-
-      {/* ================================================ 広島 */}
-      <section className="m-city" aria-labelledby="city-title">
-        <div className="m-city__media">
-          <Photo id="own-dome-night" ratio="4/5" sizes="100vw" caption={false} className="m-city__photo" />
-          <div className="m-city__text wrap">
-            <p className="m-kicker m-kicker--light">広島を走る</p>
-            <h2 className="m-city__title" id="city-title">
-              <span className="wb">川の街の、</span>
-              <span className="wb">いつもの道。</span>
-            </h2>
-          </div>
-        </div>
-        <Credit p={city} className="wrap" />
-        <div className="wrap m-courses" data-reveal>
-          {bigCourse ? (
-            <Link href={`/courses/${bigCourse.slug}`} className="m-course m-course--big">
-              <Photo id={bigCourse.photo} ratio="4/3" sizes="(min-width: 960px) 55vw, 100vw" caption={false} />
-              <CourseLine c={bigCourse} />
-            </Link>
-          ) : null}
-          <ul role="list" className="m-course-list">
-            {restCourses.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/courses/${c.slug}`} className="m-course">
-                  <CourseLine c={c} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="wrap m-more">
-          <Link href="/courses" className="m-link">
-            広島ランニングコース図鑑 <Arrow />
+              <span className="at-feature__desc">{feature.description}</span>
+              <span className="at-link">
+                特集を読む <Arrow />
+              </span>
+            </span>
           </Link>
-        </p>
-      </section>
-
-      {/* ================================================ シューズ */}
-      <section className="m-shoes wrap" aria-labelledby="shoes-title" data-reveal>
-        <p className="m-kicker">シューズ</p>
-        <h2 className="m-statement" id="shoes-title">
-          <span className="wb">高い一足より、</span>
-          <span className="wb">合う一足。</span>
-        </h2>
-        <div className="m-shoes__grid">
-          <div className="m-finder">
-            <p className="m-finder__title">6つの質問で、合うタイプがわかる。</p>
-            <p className="m-finder__text">無料・登録なし。おすすめの順番は、あなたの答えだけで決まります。</p>
-            <Link href="/tools/shoe-finder" className="m-button">
-              シューズ診断をはじめる
-            </Link>
-          </div>
-          <ul role="list" className="m-worries">
-            {shoePurposes.slice(0, 6).map((p) => (
-              <li key={p.id}>
-                <Link href={`/shoes/purpose/${p.id}`}>
-                  <span className="m-worries__q">{p.question}</span>
-                  <span className="m-worries__t">{p.title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {confirmed.length ? (
-          <div className="m-models">
-            <p className="m-small-head">公式情報を確認したモデル</p>
-            <ul role="list">
-              {confirmed.map((m) => {
-                const s = getShoe(m.shoe);
-                return (
-                  <li key={m.name}>
-                    <Link href={`/shoes/${m.shoe}`} className="m-model">
-                      <span className="m-model__name latin">{m.name}</span>
-                      <span className="m-model__price">
-                        {s?.specs.priceJpy.value ? `公式価格 ${formatYen(s.specs.priceJpy.value)}` : "価格は確認中"}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
         ) : null}
-        <AmebloList entries={amebloEntries.slice(0, 3)} blogUrl={amebloUrl()} blogTitle={social.ameblo.title} compact />
-        <p className="m-more">
-          <Link href="/shoes" className="m-link">
-            ランニングシューズ研究所 <Arrow />
-          </Link>
-        </p>
+        <div className="at-columns at-grid">
+          {columns.map((c, i) => (
+            <Link key={c.slug} href={`/articles/${c.slug}`} className={`at-col at-col--${i}`} data-reveal>
+              {c.hero ? <Plate id={c.hero} className="at-col__plate" sizes="(min-width: 1024px) 30vw, 100vw" caption={false} /> : null}
+              <span className="at-label">コラム</span>
+              <span className="at-col__title">{c.title}</span>
+              <span className="at-col__lede">{c.lede}</span>
+            </Link>
+          ))}
+        </div>
+        <InstagramGallery posts={igPosts} profileUrl={instagramUrl()} username={social.instagram.username} />
       </section>
 
-      {/* ================================================ さわって発見する */}
-      <section className="m-tools wrap" aria-labelledby="tools-title" data-reveal>
-        <p className="m-kicker">さわってみる</p>
-        <h2 className="m-statement" id="tools-title">
-          <span className="wb">数字で、</span>
-          <span className="wb">走りが見えてくる。</span>
-        </h2>
-        <ul role="list" className="m-tools__list">
+      {/* ============================================================ 選ぶ：シューズ */}
+      <section className="at-chapter at-tone-white at-shoes" aria-labelledby="ch-shoes">
+        <ChapterMark id="ch-shoes" light="日なた" what="ランニングシューズ" />
+        <div className="at-grid">
+          <h2 className="at-statement" data-reveal>
+            <span>高い一足より、</span>
+            <span>合う一足。</span>
+          </h2>
+          <p className="at-shoes__intro">
+            速さのためではなく、痛くならないこと、また履きたくなること。メーカー公式と、信頼できる販売店の記載だけで、数値を確かめています。
+          </p>
+        </div>
+
+        <ol className="at-index at-grid" role="list">
           {[
-            { href: "/shoes/compare", t: "シューズをくらべる", d: "3足まで並べて、用途と公式の数値を" },
-            { href: "/tools/pace", t: "ペース配分を試す", d: "後半上げ・イーブン・前半貯金を、グラフで" },
-            { href: "/courses/ushitayama", t: "コースの坂を、指でなぞる", d: "地図と高低図が連動する、広島のコース" },
-            { href: "/tools/log", t: "走った記録を、グラフに", d: "週ごとの距離とペース。端末にだけ保存" },
+            { href: "/tools/shoe-finder", t: "診断する", d: "走力・用途・予算、6つの質問から。おすすめの順番は、答えだけで決まります" },
+            { href: "/shoes/compare", t: "くらべる", d: "2〜3足を並べて、重量・ドロップ・価格を" },
+            { href: "/shoes", t: "研究所で探す", d: "悩みから、メーカーから、前のモデルとの違いから" },
           ].map((x) => (
             <li key={x.href}>
-              <Link href={x.href} className="m-tool">
-                <span className="m-tool__t">{x.t}</span>
-                <span className="m-tool__d">{x.d}</span>
-                <Arrow className="m-tool__a" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ================================================ セール */}
-      <section className="m-deals wrap" aria-labelledby="deals-title" data-reveal>
-        <div className="m-deals__head">
-          <p className="m-kicker" id="deals-title">
-            セール
-          </p>
-          <p className="m-deals__text">
-            {activeSales.length
-              ? "運営者が確認したセールを、確認日とともに。"
-              : "いま、お知らせできるセールはありません。確認できたものだけを、確認日とともに載せます。"}
-          </p>
-        </div>
-        {activeSales.length ? (
-          <ul role="list" className="reads">
-            {activeSales.slice(0, 3).map((s) => (
-              <li key={s.id}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="read">
-                  <span className="read__cat">
-                    {s.shop}・{formatDate(s.endsAt)}まで
-                  </span>
-                  <span className="read__title">{s.title}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <Link href="/deals" className="m-link">
-          セール情報 <Arrow />
-        </Link>
-      </section>
-
-      {/* ================================================ 補給と道具 */}
-      <section className="m-gear" aria-labelledby="gear-title">
-        <div className="wrap m-gear__grid">
-          <div className="m-gear__media" data-reveal>
-            <Photo id="own-seaside-path" ratio="3/4" sizes="(min-width: 960px) 40vw, 100vw" caption={false} />
-            <Credit p={everyday} />
-          </div>
-          <div data-reveal>
-            <p className="m-kicker">補給と道具</p>
-            <h2 className="m-statement" id="gear-title">
-              <span className="wb">持ち物は、</span>
-              <span className="wb">少なくていい。</span>
-            </h2>
-            <ul role="list" className="m-scenes">
-              {gearScenes.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/gear/scene/${s.slug}`}>
-                    <span className="m-scenes__q">{s.title}</span>
-                    <span className="m-scenes__g">
-                      {s.picks
-                        .map((p) => gearCategories.find((g) => g.slug === p.gear)?.name)
-                        .filter(Boolean)
-                        .join("・")}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="m-more">
-              <Link href="/gear" className="m-link">
-                補給と道具 <Arrow />
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================ 長く走る */}
-      <section className="m-long wrap" aria-labelledby="long-title" data-reveal>
-        <p className="m-kicker">長く走る</p>
-        <h2 className="m-quote" id="long-title">
-          <span className="wb">痛みは、</span>
-          <span className="wb">止まる合図。</span>
-        </h2>
-        <div className="m-long__grid">
-          <p className="m-long__text">
-            VO2max、健康寿命、からだのケア。速くなるためではなく、何年先も走っているための知識です。医学的な根拠と個人の経験を分けて書き、診断や治療の代わりにはしません。
-          </p>
-          <div>
-            {knee ? (
-              <Link href={`/articles/${knee.slug}`} className="m-story">
-                <span className="m-story__cat">からだ</span>
-                <span className="m-story__title">{knee.title}</span>
-                <span className="m-story__desc">{knee.description}</span>
-              </Link>
-            ) : null}
-            <p className="m-long__soon">準備中：VO2max と健康寿命、睡眠、栄養、筋力トレーニング</p>
-          </div>
-        </div>
-        <p className="m-more">
-          <Link href="/care" className="m-link">
-            長く走るための記事 <Arrow />
-          </Link>
-        </p>
-      </section>
-
-      {/* ================================================ 間（写真だけ） */}
-      <section className="m-interlude" aria-label="写真：夜の遊歩道">
-        <Photo id="own-park-night" ratio="4/5" sizes="100vw" caption={false} className="m-interlude__photo" />
-        <Credit p={getPhoto("own-park-night")} className="wrap" />
-      </section>
-
-      {/* ================================================ 新着 */}
-      <section className="m-latest wrap" aria-labelledby="latest-title" data-reveal>
-        <p className="m-kicker" id="latest-title">
-          新しい記事
-        </p>
-        <ol role="list" className="m-latest__list">
-          {latest.map((a) => (
-            <li key={a.slug}>
-              <Link href={`/articles/${a.slug}`} className="m-latest__item">
-                <time dateTime={a.updatedAt} className="m-latest__date num">
-                  {a.updatedAt.slice(5).replace("-", ".")}
-                </time>
-                <span className="m-latest__title">{a.title}</span>
-                <span className="m-latest__cat">{categories[a.category].name}</span>
+              <Link href={x.href} className="at-index__row">
+                <span className="at-index__t">{x.t}</span>
+                <span className="at-index__d">{x.d}</span>
+                <Arrow className="at-index__a" />
               </Link>
             </li>
           ))}
         </ol>
+
+        <div className="at-shoes__grid at-grid">
+          <div className="at-shoes__worries">
+            <p className="at-label">悩みから選ぶ</p>
+            <ul role="list">
+              {shoePurposes.slice(0, 6).map((p) => (
+                <li key={p.id}>
+                  <Link href={`/shoes/purpose/${p.id}`}>
+                    <span className="at-q">{p.question}</span>
+                    <span className="at-q__t">{p.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {confirmed.length ? (
+            <div className="at-shoes__models">
+              <p className="at-label">数値を確認したモデル</p>
+              <table className="at-ledger">
+                <caption className="sr-only">数値を確認したモデルと価格</caption>
+                <tbody>
+                  {confirmed.map((m) => {
+                    const s = getShoe(m.shoe);
+                    return (
+                      <tr key={m.name}>
+                        <th scope="row">
+                          <Link href={`/shoes/${m.shoe}`} className="latin">
+                            {m.name}
+                          </Link>
+                        </th>
+                        <td className="num">{s?.specs.priceJpy.value ? formatYen(s.specs.priceJpy.value) : "—"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p className="at-note">価格は税込の定価。確認日と出典は各ページに。</p>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="at-shoes__foot at-grid">
+          <div className="at-shoes__deals">
+            <p className="at-label at-label--accent">セール</p>
+            {activeSales.length ? (
+              <ul role="list" className="at-deals">
+                {activeSales.slice(0, 3).map((s) => (
+                  <li key={s.id}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      <span>{s.title}</span>
+                      <span className="at-note">
+                        {s.shop}・{formatDate(s.endsAt)}まで
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="at-note">いま、お知らせできるセールはありません。確認できたものだけを、確認日とともに載せます。</p>
+            )}
+            <Link href="/deals" className="at-link">
+              セール情報 <Arrow />
+            </Link>
+          </div>
+          <div className="at-shoes__blog">
+            <AmebloList entries={amebloEntries.slice(0, 3)} blogUrl={amebloUrl()} blogTitle={social.ameblo.title} compact />
+          </div>
+        </div>
       </section>
 
-      {/* ================================================ 運営者 */}
-      <section className="m-about wrap" aria-labelledby="about-title" data-reveal>
-        <p className="m-kicker" id="about-title">
-          つくっている人
-        </p>
-        <p className="m-about__text">
-          広島在住、40代の市民ランナー。トップアスリートではありません。膝の痛みも、続かない時期も、限られた予算も知っています。わからないことは、わからないと書きます。
-        </p>
-        <p className="m-about__links">
-          <Link href="/about" className="m-link">
-            運営者と編集方針 <Arrow />
-          </Link>
-          {instagramUrl() ? (
-            <a href={instagramUrl()!} target="_blank" rel="noopener noreferrer" className="m-link">
-              Instagram @{social.instagram.username}
-            </a>
+      {/* ============================================================ 夕暮れ */}
+      <section className="at-chapter at-tone-dusk" aria-labelledby="ch-dusk">
+        <ChapterMark id="ch-dusk" light="夕暮れ" what="道具と、からだ" />
+        <div className="at-diptych at-grid">
+          <Plate id="own-park-evening" className="at-diptych__a" sizes="(min-width: 1024px) 40vw, 100vw" drift />
+          <Plate id="own-river-evening" className="at-diptych__b" sizes="(min-width: 1024px) 30vw, 100vw" drift />
+        </div>
+
+        <div className="at-gear at-grid">
+          <h2 className="at-h2 at-gear__title" data-reveal>
+            <span>持ち物は、</span>
+            <span>少なくていい。</span>
+          </h2>
+          <ul role="list" className="at-gear__list">
+            {gearScenes.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/gear/scene/${s.slug}`}>
+                  <span className="at-q">{s.title}</span>
+                  <span className="at-q__t">
+                    {s.picks
+                      .map((p) => gearCategories.find((g) => g.slug === p.gear)?.name)
+                      .filter(Boolean)
+                      .join("・")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="at-gear__more">
+            <Link href="/gear" className="at-link">
+              補給と道具 <Arrow />
+            </Link>
+          </p>
+        </div>
+
+        <div className="at-care at-grid">
+          <h2 className="at-quote" data-reveal>
+            <span>痛みは、</span>
+            <span>止まる合図。</span>
+          </h2>
+          <div className="at-care__body">
+            <p>
+              健康寿命、からだのケア。速くなるためではなく、何年先も走っているための知識です。医学的な根拠と個人の経験を分けて書き、診断や治療の代わりにはしません。
+            </p>
+            {knee ? (
+              <Link href={`/articles/${knee.slug}`} className="at-link">
+                {knee.title} <Arrow />
+              </Link>
+            ) : null}
+            <Link href="/care" className="at-link">
+              長く走るための記事 <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ 夜 */}
+      <section className="at-chapter at-tone-night" aria-labelledby="ch-night">
+        <div className="at-night">
+          <Plate id="own-dome-night" className="at-night__plate" sizes="100vw" drift />
+          <div className="at-night__text">
+            <ChapterMark id="ch-night" light="夜" what="広島を走る" />
+            <h2 className="at-statement at-statement--light">
+              <span>川の街の、</span>
+              <span>いつもの道。</span>
+            </h2>
+          </div>
+        </div>
+
+        <div className="at-courses at-grid">
+          {bigCourse ? (
+            <Link href={`/courses/${bigCourse.slug}`} className="at-course-big" data-reveal>
+              <Plate id={bigCourse.photo} className="at-course-big__plate" sizes="(min-width: 1024px) 46vw, 100vw" caption={false} />
+              <span className="at-label">コース図鑑から</span>
+              <CourseLine c={bigCourse} big />
+            </Link>
           ) : null}
-        </p>
+          <ul role="list" className="at-course-list">
+            {restCourses.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/courses/${c.slug}`}>
+                  <CourseLine c={c} />
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/courses" className="at-link">
+                広島ランニングコース図鑑 <Arrow />
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="at-tools at-grid">
+          <p className="at-label">さわってみる</p>
+          <ul role="list" className="at-tools__list">
+            {[
+              { href: "/tools/pace", t: "ペース配分を試す", d: "後半上げ・イーブン・前半貯金を、グラフで" },
+              { href: "/courses/ushitayama", t: "坂を、指でなぞる", d: "地図と高低図が連動する、広島のコース" },
+              { href: "/tools/log", t: "走った記録を、静かに残す", d: "週ごとの距離とペース。端末の中だけに保存" },
+            ].map((x) => (
+              <li key={x.href}>
+                <Link href={x.href}>
+                  <span className="at-q">{x.t}</span>
+                  <span className="at-q__t">{x.d}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Plate id="own-park-night" className="at-interlude" sizes="100vw" drift />
+
+        <div className="at-latest at-grid">
+          <p className="at-label">新しい記事</p>
+          <ol role="list" className="at-latest__list">
+            {latest.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`}>
+                  <time dateTime={a.updatedAt} className="num">
+                    {a.updatedAt.replaceAll("-", ".")}
+                  </time>
+                  <span className="at-latest__title">{a.title}</span>
+                  <span className="at-latest__cat">{categories[a.category].name}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="at-about at-grid">
+          <p className="at-label">つくっている人</p>
+          <p className="at-about__text">
+            広島在住、40代の市民ランナー。トップアスリートではありません。膝の痛みも、続かない時期も、限られた予算も知っています。わからないことは、わからないと書きます。
+          </p>
+          <p className="at-links at-about__links">
+            <Link href="/about" className="at-link">
+              運営者と編集方針 <Arrow />
+            </Link>
+            {instagramUrl() ? (
+              <a href={instagramUrl()!} target="_blank" rel="noopener noreferrer" className="at-link">
+                Instagram @{social.instagram.username}
+              </a>
+            ) : null}
+          </p>
+        </div>
       </section>
     </div>
   );
 }
 
-function CourseLine({ c }: { c: (typeof courses)[number] }) {
+/** 章の印：光のようす（日なた・夕暮れ・夜）と、その章で扱うこと */
+function ChapterMark({ id, light, what }: { id: string; light: string; what: string }) {
+  return (
+    <p className="at-mark" id={id}>
+      <span className="at-mark__light">{light}</span>
+      <span className="at-mark__rule" aria-hidden="true" />
+      <span className="at-mark__what">{what}</span>
+    </p>
+  );
+}
+
+function CourseLine({ c, big }: { c: (typeof courses)[number]; big?: boolean }) {
   const s = courseStats(c);
   return (
-    <span className="m-course__line">
-      <span className="m-course__name">{c.name}</span>
+    <span className={`at-course ${big ? "at-course--big" : ""}`}>
+      <span className="at-course__name">{c.name}</span>
       {s && c.route ? (
-        <span className="m-course__nums">
+        <span className="at-course__nums num">
           {s.distanceKm.toFixed(1)}km・{ROUTE_KIND_LABEL[c.route.kind]}
           {s.elevationGainM ? `・上り${s.elevationGainM}m` : "・ほぼ平ら"}
         </span>
