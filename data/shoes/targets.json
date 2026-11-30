@@ -319,6 +319,61 @@
       "lifecycle": "current",
       "adapter": "manual",
       "url": "https://item.rakuten.co.jp/alpen/4304235216/"
+    },
+    {
+      "id": "asics-novablast-6",
+      "series": "asics-novablast",
+      "brand": "asics",
+      "name": "NOVABLAST 6",
+      "nameJa": "ノヴァブラスト6",
+      "generation": 6,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://prtimes.jp/main/html/rd/p/000000315.000020802.html"
+    },
+    {
+      "id": "asics-gt-2000-15",
+      "series": "asics-gt-2000",
+      "brand": "asics",
+      "name": "GT-2000 15",
+      "nameJa": "GT-2000 15",
+      "generation": 15,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html"
+    },
+    {
+      "id": "asics-gel-nimbus-28",
+      "series": "asics-gel-nimbus",
+      "brand": "asics",
+      "name": "GEL-NIMBUS 28",
+      "nameJa": "ゲルニンバス28",
+      "generation": 28,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html"
+    },
+    {
+      "id": "adidas-adizero-duramo-sl-2",
+      "series": "adidas-duramo",
+      "brand": "adidas",
+      "name": "ADIZERO DURAMO SL 2",
+      "nameJa": "アディゼロ デュラモ SL 2",
+      "generation": 2,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://item.rakuten.co.jp/adidas/ih8221/"
+    },
+    {
+      "id": "adidas-adizero-boston-13",
+      "series": "adidas-adizero-boston",
+      "brand": "adidas",
+      "name": "ADIZERO BOSTON 13",
+      "nameJa": "アディゼロ ボストン 13",
+      "generation": 13,
+      "lifecycle": "current",
+      "adapter": "manual",
+      "url": "https://item.rakuten.co.jp/step-sports/kh8859/"
     }
   ],
   "blocked": {

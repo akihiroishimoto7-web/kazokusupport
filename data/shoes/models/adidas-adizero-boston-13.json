@@ -1,0 +1,68 @@
+{
+  "id": "adidas-adizero-boston-13",
+  "series": "adidas-adizero-boston",
+  "brand": "adidas",
+  "name": "ADIZERO BOSTON 13",
+  "nameJa": "アディゼロ ボストン 13",
+  "generation": 13,
+  "lifecycle": "current",
+  "officialUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+  "pageTitle": "ステップスポーツ（楽天市場店）商品ページ",
+  "styleCode": "KH8859",
+  "checkedAt": "2026-11-30",
+  "specs": {
+    "weightG": {
+      "value": 255,
+      "evidence": "・重量：255 g（27 cm片足重量）",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+      "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "sourceType": "retailer",
+      "size": "27cm"
+    },
+    "dropMm": {
+      "value": 6,
+      "evidence": "・ミッドソールドロップ：6mm（ヒール：36 mm / 前足部：30 mm）",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+      "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "sourceType": "retailer"
+    },
+    "stackHeelMm": {
+      "value": 36,
+      "evidence": "・ミッドソールドロップ：6mm（ヒール：36 mm / 前足部：30 mm）",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+      "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "sourceType": "retailer"
+    },
+    "stackForefootMm": {
+      "value": 30,
+      "evidence": "・ミッドソールドロップ：6mm（ヒール：36 mm / 前足部：30 mm）",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+      "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "sourceType": "retailer"
+    }
+  },
+  "officialPrice": {
+    "priceJpy": 18700,
+    "regularPriceJpy": 18700,
+    "onSale": false,
+    "kind": "msrp",
+    "evidence": "メーカー希望小売価格18,700円",
+    "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+    "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+    "sourceType": "retailer",
+    "checkedAt": "2026-11-30"
+  },
+  "changes": [
+    {
+      "text": "さらに、低密度高反発素材「LIGHTSTRIKE PRO」を前モデル比13.8%増量しながら、全体で15gの軽量化に成功（27.0cm）。",
+      "sourceUrl": "https://item.rakuten.co.jp/step-sports/kh8859/",
+      "sourceTitle": "ステップスポーツ（楽天市場店）商品ページ",
+      "checkedAt": "2026-11-30",
+      "sourceType": "retailer"
+    }
+  ]
+}

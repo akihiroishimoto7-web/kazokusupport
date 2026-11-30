@@ -1,0 +1,51 @@
+{
+  "id": "asics-gel-nimbus-28",
+  "series": "asics-gel-nimbus",
+  "brand": "asics",
+  "name": "GEL-NIMBUS 28",
+  "nameJa": "ゲルニンバス28",
+  "generation": 28,
+  "lifecycle": "current",
+  "officialUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+  "pageTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+  "styleCode": "1011C127（スタンダード）",
+  "checkedAt": "2026-11-30",
+  "specs": {
+    "weightG": {
+      "value": 281,
+      "evidence": "■片足重量:281g／■片足重量代表サイズ:27.0",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://item.rakuten.co.jp/alpen/4304615116/",
+      "sourceTitle": "アルペン（楽天市場店）商品ページ",
+      "sourceType": "retailer",
+      "size": "27.0cm"
+    }
+  },
+  "officialPrice": {
+    "priceJpy": 22000,
+    "regularPriceJpy": 22000,
+    "onSale": false,
+    "kind": "msrp",
+    "evidence": "メーカー希望小売価格は、すべて22,000円（税込）です。",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+    "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+    "sourceType": "official",
+    "checkedAt": "2026-11-30"
+  },
+  "releaseJp": {
+    "value": "2026年1月9日（アシックスオンラインストア先行）",
+    "evidence": "1月9日からアシックスオンラインストアで先行発売し、1月22日からアシックス直営店各店（ファクトリーアウトレットを除く）、全国のスポーツ用品店などで順次発売します。",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+    "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+    "checkedAt": "2026-11-30"
+  },
+  "changes": [
+    {
+      "text": "今回発売する商品は、靴底の必要な箇所にのみラバーを配置することで、グリップ性と耐久性は前モデルと同様のまま、約20g※の軽量化を実現しました。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000281.000020802.html",
+      "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+      "checkedAt": "2026-11-30",
+      "sourceType": "official"
+    }
+  ]
+}

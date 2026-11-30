@@ -18,6 +18,7 @@
 
 | 日付 | 内容 | 状態 |
 | --- | --- | --- |
+| 2026-11-30 | ASICS NOVABLAST 6・GT-2000 15・GEL-NIMBUS 28（価格・発売日・変更点はアシックスジャパンのプレスリリース、重量はアルペン、厚さ・ドロップはラントリップ）、adidas ADIZERO BOSTON 13（ステップスポーツ）、ADIZERO DURAMO SL 2（アディダス公式 楽天市場店の通常価格のみ）を追加。GT-2000 15 の厚さ・ドロップは、出典の文章内で厚さの差（5mm）とドロップ（8mm）が食い違うため未確認のまま | 本番公開 |
 | 2026-11-29 | 映像・写真の制作方針 `docs/creative/direction.md` を新設し、CLAUDE.md に要点を記録（運営者の指示）。参考作品「Into The Dark」は映像が届いておらず未視聴 | 文書のみ |
 | 2026-11-29 | HOKA CLIFTON 11（公式プレスリリース＋ラントリップ）・BONDI 9（ステップスポーツ・ラントリップ）・ARAHI 9（アルペン）を追加。CLIFTON 10 と 11 の世代比較が自動で追加 | 本番公開 |
 | 2026-11-28 | 運営者の指示で、承認済みの情報源（ステップスポーツ・アルペン・ヒマラヤ・ラントリップ、`lib/trusted-sources.ts`）を使えるように。画面では「販売店／メディアの記載」と公式を区別。HOKA CLIFTON 10（前の世代。後継の CLIFTON 11 をアルペン・ヒマラヤで確認）・adidas ADIZERO EVO SL を追加。KAYANO 32/33・1080 v14/v15・Rebel v5 の重量・厚さ・ドロップを補完。比較「CLIFTON 10 vs Cloudmonster 3」「EVO SL vs Rebel v5」を公開（優先比較7本すべて完了） | 本番公開 |
@@ -42,7 +43,7 @@
 
 1. 週1回：`npm run shoes:collect` → `npm run shoes:audit -- --write` → `npm run seo:audit -- --write` → `npm run ameblo:drafts` → `npm run weekly:report` → 確認 → PR → マージ → 本番確認（GitHub Actions が動けば自動）
 2. 前の世代の追加：Nike Vomero 17、On Cloudmonster 2、ミズノ WAVE RIDER 29・WAVE INSPIRE 21 が公式ストアに残っていれば targets.json に previous で追加 → 世代比較が自動で増える
-3. 数値のない残りのシリーズ（ASICS NOVABLAST・GEL-NIMBUS・GT-2000・JOLT、NB 880、adidas BOSTON・DURAMO）を承認済み情報源で登録。2026-11-29 の調査はサブエージェントの利用上限で中断（再開すること）。ARAHI 9 は情報源がアルペン1件のみ（ドロップ・厚さ・定価は未確認）
+3. 数値のない残り：NB 880（承認済みの販売店で現行のランニング用 880 が見つからず）、ASICS JOLT 5（承認済み情報源に記載なし）。GEL-NIMBUS 29 は海外で12月1日発売と報じられているが、日本の発売は未確認（確認できたら current を差し替え）。ARAHI 9・GT-2000 15・NIMBUS 28 のドロップ・厚さ、DURAMO SL 2 の重量も未確認
 4. 「Into The Dark」の映像かリンクを受け取ったら分析し、`docs/creative/direction.md` の参考作品ノートに追記
 4. GA4 の数字が共有されたら、週次レポートの「改善の提案」を書き、`docs/backlog.md` を並べ替える
 5. SEO 点検の P3（title の長さなど）を少しずつ

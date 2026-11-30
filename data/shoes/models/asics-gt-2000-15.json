@@ -1,0 +1,58 @@
+{
+  "id": "asics-gt-2000-15",
+  "series": "asics-gt-2000",
+  "brand": "asics",
+  "name": "GT-2000 15",
+  "nameJa": "GT-2000 15",
+  "generation": 15,
+  "lifecycle": "current",
+  "officialUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+  "pageTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+  "styleCode": "1011C235（スタンダード）",
+  "checkedAt": "2026-11-30",
+  "specs": {
+    "weightG": {
+      "value": 252,
+      "evidence": "■片足重量:252g／■片足重量代表サイズ:27.0",
+      "checkedAt": "2026-11-30",
+      "sourceUrl": "https://item.rakuten.co.jp/alpen/4303616416/",
+      "sourceTitle": "アルペン（楽天市場店）商品ページ",
+      "sourceType": "retailer",
+      "size": "27.0cm"
+    }
+  },
+  "officialPrice": {
+    "priceJpy": 16500,
+    "regularPriceJpy": 16500,
+    "onSale": false,
+    "kind": "msrp",
+    "evidence": "メーカー希望小売価格は、すべて16,500円（税込）です。",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+    "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+    "sourceType": "official",
+    "checkedAt": "2026-11-30"
+  },
+  "releaseJp": {
+    "value": "2026年8月6日",
+    "evidence": "8月6日からアシックスオンラインストア、アシックス直営店各店（ファクトリーアウトレットを除く）、全国のスポーツ用品店などで順次発売します。",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+    "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+    "checkedAt": "2026-11-30"
+  },
+  "changes": [
+    {
+      "text": "前作よりもミッドソール（甲被と靴底の間の中間クッション材）全体の厚みを約2mm増しながら、重量は約20g※軽量化したのが特徴です。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+      "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+      "checkedAt": "2026-11-30",
+      "sourceType": "official"
+    },
+    {
+      "text": "ミッドソールには、前作から継続してクッションフォーム材「FF BLAST MAX（エフエフブラストマックス）」を採用し、フォーム硬度を前作よりもやわらかく調整することで、よりソフトな接地感と弾むような反発性を追求しています。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000318.000020802.html",
+      "sourceTitle": "アシックスジャパン株式会社 プレスリリース（PR TIMES）",
+      "checkedAt": "2026-11-30",
+      "sourceType": "official"
+    }
+  ]
+}
