@@ -1,9 +1,7 @@
-# 週1回：公式サイトから仕様・価格を集め、点検し、データ更新の PR を作ります。
-# - 毎週火曜 6:23（日本時間）。手動実行もできます（Actions → weekly-data → Run workflow）。
-# - PR を作るには、リポジトリの Settings → Actions → General →
-#   「Allow GitHub Actions to create and approve pull requests」を有効にしてください。
-# - 自動マージは、リポジトリ変数 AUTO_MERGE_DATA が "true" のときだけ（初期は無効）。
-#   有効にすると、確認（check・build）が通ったデータ更新は本番へ反映されます。
+# 週1回：公式・承認済み情報源から仕様と価格を集め、点検し、確認が通れば本番へ自動反映（レベル0）
+# - 毎週火曜 6:23（日本時間）。手動実行も可（Actions → weekly-data → Run workflow）
+# - 止めたいとき：リポジトリ変数 AUTOSHIP を "false" に（PR は作るがマージしない）
+# - 戻すとき：docs/autonomy/rollback.md
 name: weekly-data
 on:
   schedule:
@@ -12,13 +10,14 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 concurrency:
-  group: weekly-data
+  group: autoship
   cancel-in-progress: false
 jobs:
   collect:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install Playwright (Chromium)
-        run: npx --yes playwright@1.56.1 install --with-deps chromium && npm i --no-save playwright@1.56.1
+        run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
       - name: Collect official specs and prices
         run: npm run shoes:collect
         continue-on-error: true
@@ -36,20 +35,16 @@ jobs:
         continue-on-error: true
       - run: npm run ameblo:drafts
       - run: npm run weekly:report
+      # 関門：ここを通らなければ反映しない
       - run: npm run check
       - run: npx next build
-      - name: Open pull request
+      - name: Smoke before shipping
+        run: |
+          (npx next start -p 3100 > server.log 2>&1 &) && npx --yes wait-on@8.0.1 http://localhost:3100 --timeout 60000
+          node scripts/qa/crawl.mjs --base=http://localhost:3100
+          node scripts/qa/smoke.mjs --base=http://localhost:3100
+      - name: Ship (PR → merge)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AUTO_MERGE: ${{ vars.AUTO_MERGE_DATA }}
-        run: |
-          if git diff --quiet; then echo "変更なし"; exit 0; fi
-          BR="data/weekly-$(date -u +%Y%m%d)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BR"
-          git add data docs drafts
-          git commit -m "週次データ更新（公式の仕様・価格、点検レポート、アメブロ下書き）"
-          git push -u origin "$BR"
-          gh pr create --title "週次データ更新 $(date -u +%Y-%m-%d)" --body "自動生成。data/shoes/last-run.json と docs/agent/QUEUE.md、docs/seo/report.md を確認してください。"
-          if [ "$AUTO_MERGE" = "true" ]; then gh pr merge --squash --delete-branch; fi
+          AUTOSHIP: ${{ vars.AUTOSHIP }}
+        run: bash scripts/autonomy/ship.sh "週次データ更新 $(date -u +%Y-%m-%d)" "data/weekly-$(date -u +%Y%m%d)" data docs drafts

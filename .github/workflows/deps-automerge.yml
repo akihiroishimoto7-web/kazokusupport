@@ -1,0 +1,35 @@
+# Dependabot のパッチ・マイナー更新は、品質の関門（check）が通れば自動でマージする
+name: deps-automerge
+on:
+  pull_request:
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+jobs:
+  automerge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v2
+      - name: Wait for checks and merge (minor / patch only)
+        if: steps.meta.outputs.update-type != 'version-update:semver-major' && vars.AUTOSHIP != 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.html_url }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          # 品質の関門（check）だけを待つ（このジョブ自身は待たない）
+          for i in $(seq 1 60); do
+            R=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=check" --jq '.check_runs[0] | "\(.status) \(.conclusion)"')
+            echo "check: $R"
+            case "$R" in
+              "completed success") gh pr merge "$PR" --squash --delete-branch; exit 0 ;;
+              completed*) echo "関門を通らなかったためマージしません"; exit 0 ;;
+            esac
+            sleep 30
+          done
+          echo "時間切れ"; exit 1

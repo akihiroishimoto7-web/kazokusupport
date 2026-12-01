@@ -1,0 +1,45 @@
+# 元に戻す：指定したコミット（main 上）を打ち消すコミットを作り、関門を通して本番へ反映する
+# 使い方：Actions → rollback → Run workflow → 戻したいコミットの SHA（または PR のマージコミット）
+# いちばん速いのは Vercel の Instant Rollback（docs/autonomy/rollback.md）。こちらはコードの履歴も戻す方法
+name: rollback
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "打ち消すコミットの SHA（main 上のもの）"
+        required: true
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: autoship
+jobs:
+  revert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Revert
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git revert --no-edit "${{ inputs.sha }}"
+      - run: npm run check
+      - run: npx next build
+      - name: Ship
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BR="rollback/${{ inputs.sha }}"
+          git checkout -b "$BR"
+          git push -u origin "$BR"
+          URL=$(gh pr create --title "元に戻す：${{ inputs.sha }}" --body "rollback ワークフローによる打ち消し。関門（check・build）は通過済み。" --base main --head "$BR")
+          gh pr merge "$URL" --squash --delete-branch
