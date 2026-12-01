@@ -1,0 +1,36 @@
+# 本番の見張り（毎日）：リンク切れと、スマホ・デスクトップの表示を本番で確かめる
+# 問題があれば Issue を作る（同じ Issue が開いていれば、そこに追記）
+name: monitor
+on:
+  schedule:
+    - cron: "17 0 * * *" # 毎日 9:17（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - name: Check production
+        id: qa
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { node scripts/qa/crawl.mjs --base=https://kazokusupport-u8zk.vercel.app && node scripts/qa/smoke.mjs --base=https://kazokusupport-u8zk.vercel.app; } 2>&1 | tee qa.log
+      - name: Report
+        if: steps.qa.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="本番の見張り：問題を検出"
+          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number')
+          BODY=$(printf '自動の見張り（monitor）が本番で問題を見つけました。\n\n```\n%s\n```\n\n直し方・戻し方：docs/autonomy/rollback.md' "$(tail -40 qa.log)")
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+          exit 1

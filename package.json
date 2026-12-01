@@ -17,7 +17,9 @@
     "shoes:audit": "node scripts/shoes/audit.mjs",
     "ameblo:drafts": "node scripts/ameblo/drafts.mjs",
     "seo:audit": "node scripts/seo/audit.mjs",
-    "weekly:report": "node scripts/ops/weekly-report.mjs"
+    "weekly:report": "node scripts/ops/weekly-report.mjs",
+    "qa:smoke": "node scripts/qa/smoke.mjs",
+    "qa:crawl": "node scripts/qa/crawl.mjs"
   },
   "engines": {
     "node": ">=20.9"
