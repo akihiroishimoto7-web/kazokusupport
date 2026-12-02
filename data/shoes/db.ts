@@ -1021,6 +1021,32 @@ export const db: ShoeDb = {
       }
     },
     {
+      "id": "mizuno-wave-rider-29",
+      "series": "mizuno-wave-rider",
+      "brand": "mizuno",
+      "name": "WAVE RIDER 29",
+      "nameJa": "ウエーブライダー29",
+      "generation": 29,
+      "lifecycle": "previous",
+      "officialUrl": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
+      "pageTitle": "ミズノ公式｜ウエーブライダー29(ジョグ／デイリーラン)｜ランニング｜J1GC2505（通販サイト）",
+      "specs": {
+        "weightG": {
+          "value": 265,
+          "size": "27.0cm",
+          "evidence": "質量\t約265g（27.0cm片方）",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "checkedAt": "2026-12-02",
+      "officialPrice": {
+        "priceJpy": 12320,
+        "regularPriceJpy": 12320,
+        "onSale": false,
+        "checkedAt": "2026-12-02"
+      }
+    },
+    {
       "id": "nb-1080-v15",
       "series": "nb-1080",
       "brand": "newbalance",
@@ -1803,6 +1829,16 @@ export const db: ShoeDb = {
         "url": "https://jpn.mizuno.com/ec/g/gJ1GC264401260/",
         "priceJpy": 16500,
         "regularPriceJpy": 16500,
+        "onSale": false
+      }
+    ],
+    "mizuno-wave-rider-29": [
+      {
+        "date": "2026-12-02",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
+        "priceJpy": 12320,
+        "regularPriceJpy": 12320,
         "onSale": false
       }
     ],

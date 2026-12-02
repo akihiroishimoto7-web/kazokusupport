@@ -1,15 +1,38 @@
 {
-  "ranAt": "2026-11-28T05:16:26.475Z",
+  "ranAt": "2026-12-02T21:02:42.660Z",
   "results": [
     {
-      "id": "nike-pegasus-42",
+      "id": "mizuno-wave-rider-30",
       "ok": true,
       "missing": [
+        "dropMm",
         "stackHeelMm",
         "stackForefootMm"
       ],
       "notes": [],
-      "summary": "300g / drop 10mm / ¥17600"
+      "summary": "265g / drop -mm / ¥18700"
+    },
+    {
+      "id": "mizuno-wave-rider-29",
+      "ok": true,
+      "missing": [
+        "dropMm",
+        "stackHeelMm",
+        "stackForefootMm"
+      ],
+      "notes": [],
+      "summary": "265g / drop -mm / ¥12320（セール）"
+    },
+    {
+      "id": "mizuno-wave-inspire-22",
+      "ok": true,
+      "missing": [
+        "dropMm",
+        "stackHeelMm",
+        "stackForefootMm"
+      ],
+      "notes": [],
+      "summary": "293g / drop -mm / ¥16500"
     }
   ]
 }

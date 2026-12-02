@@ -1,0 +1,26 @@
+{
+  "id": "mizuno-wave-rider-29",
+  "series": "mizuno-wave-rider",
+  "brand": "mizuno",
+  "name": "WAVE RIDER 29",
+  "nameJa": "ウエーブライダー29",
+  "generation": 29,
+  "lifecycle": "previous",
+  "officialUrl": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
+  "pageTitle": "ミズノ公式｜ウエーブライダー29(ジョグ／デイリーラン)｜ランニング｜J1GC2505（通販サイト）",
+  "specs": {
+    "weightG": {
+      "value": 265,
+      "size": "27.0cm",
+      "evidence": "質量\t約265g（27.0cm片方）",
+      "checkedAt": "2026-12-02"
+    }
+  },
+  "checkedAt": "2026-12-02",
+  "officialPrice": {
+    "priceJpy": 12320,
+    "regularPriceJpy": 17600,
+    "onSale": true,
+    "checkedAt": "2026-12-02"
+  }
+}

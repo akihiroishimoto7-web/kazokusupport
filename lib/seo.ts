@@ -12,6 +12,8 @@ type MetaInput = {
   type?: "website" | "article";
   publishedAt?: string;
   updatedAt?: string;
+  /** ページごとの共有画像（opengraph-image.tsx）を使うときは true。既定の画像を指定しない */
+  ownImage?: boolean;
 };
 
 export const absUrl = (p: string) => `${site.url}${p.startsWith("/") ? p : `/${p}`}`;
@@ -36,10 +38,10 @@ export function buildMetadata(m: MetaInput): Metadata {
       url: m.path,
       title: m.title ?? site.name,
       description,
-      images,
+      ...(m.ownImage ? {} : { images }),
       ...(m.type === "article" ? { publishedTime: m.publishedAt, modifiedTime: m.updatedAt } : {}),
     },
-    twitter: { card: "summary_large_image", title: m.title ?? site.name, description, images: images.map((i) => i.url) },
+    twitter: { card: "summary_large_image", title: m.title ?? site.name, description, ...(m.ownImage ? {} : { images: images.map((i) => i.url) }) },
   };
 }
 

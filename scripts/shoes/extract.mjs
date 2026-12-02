@@ -130,3 +130,18 @@ export function extractChanges(rawText, prevNames = []) {
   }
   return out.slice(0, 6);
 }
+
+/**
+ * 「通常価格 → セール価格 → ◯%OFF」と並ぶ表示（ミズノ公式など）から、通常価格を読む。
+ * 例: "¥17,600\n¥12,320 （税込）\n30%OFF" → 17600
+ * 見つからなければ null（推測しない）
+ */
+export function regularFromSaleText(rawText, price) {
+  const text = norm(rawText);
+  const p = price.toLocaleString("en-US");
+  const re = new RegExp(`[¥￥]\\s*([\\d,]{4,})[^\\n]*\\n\\s*[¥￥]\\s*${p}[^\\n]*\\n\\s*(\\d{1,2})\\s*%\\s*OFF`, "i");
+  const m = text.match(re);
+  if (!m) return null;
+  const regular = Number(m[1].replaceAll(",", ""));
+  return regular > price ? regular : null;
+}
