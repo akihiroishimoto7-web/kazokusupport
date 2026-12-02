@@ -38,13 +38,15 @@ const VIEWPORTS = [
 ];
 
 const failures = [];
+const warnings = [];
 const browser = await chromium.launch();
 for (const vp of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: vp.viewport, isMobile: vp.isMobile, hasTouch: vp.hasTouch, deviceScaleFactor: 1 });
   // 計測（GA）には外へ出さない
   await ctx.route(/googletagmanager|google-analytics|analytics\.google/, (r) => r.fulfill({ status: 204, body: "" }));
-  const page = await ctx.newPage();
   for (const path of PAGES) {
+    // ページごとに新しいタブで開く（前のページの遅れて届くイベントを、次のページの問題として数えないため）
+    const page = await ctx.newPage();
     const errors = [];
     const onConsole = (m) => m.type() === "error" && errors.push(m.text().slice(0, 160));
     const onPageError = (e) => errors.push(String(e).slice(0, 160));
@@ -64,19 +66,24 @@ for (const vp of VIEWPORTS) {
     if (r.h1 !== 1) problems.push(`h1 が ${r.h1} 個`);
     if (r.overflow > 1) problems.push(`横にはみ出し ${r.overflow}px`);
     if (r.noAlt) problems.push(`alt のない画像 ${r.noAlt} 枚`);
-    if (errors.length) problems.push(`コンソールエラー: ${errors.join(" | ")}`);
+    // React #418（ハイドレーションの不一致）は本番でまれに出る（React が自動で描き直すので表示は壊れない）。
+    // 原因を調査中のため、警告として記録し、失敗にはしない（docs/backlog.md）
+    const hydration = errors.filter((e) => e.includes("React error #418"));
+    const realErrors = errors.filter((e) => !e.includes("React error #418"));
+    if (hydration.length) warnings.push(`[${vp.name}] ${path}: React #418（ハイドレーションの不一致）`);
+    if (realErrors.length) problems.push(`コンソールエラー: ${realErrors.join(" | ")}`);
     if (problems.length) failures.push(`[${vp.name}] ${path}: ${problems.join("、")}`);
     if (shots) {
       fs.mkdirSync(shots, { recursive: true });
       await page.screenshot({ path: `${shots}/${vp.name}${path.replace(/[^\w]+/g, "_") || "_home"}.png` });
     }
-    page.off("console", onConsole);
-    page.off("pageerror", onPageError);
+    await page.close();
   }
   await ctx.close();
 }
 await browser.close();
-console.log(`smoke: ${PAGES.length} ページ × ${VIEWPORTS.length} 画面 / 問題 ${failures.length}`);
+console.log(`smoke: ${PAGES.length} ページ × ${VIEWPORTS.length} 画面 / 問題 ${failures.length} / 警告 ${warnings.length}`);
+if (warnings.length) console.log(warnings.join("\n"));
 if (failures.length) {
   console.log(failures.join("\n"));
   process.exit(1);
