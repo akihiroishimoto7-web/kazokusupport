@@ -21,6 +21,8 @@ export const PAGES = [
   "/shoes/compare",
   "/shoes/models/nike-pegasus-41-vs-nike-pegasus-42",
   "/tools/shoe-finder",
+  "/tools/my-shoes",
+  "/tools/log",
   "/tools/shoe-finder?experience=some&goal=health&concern=none&feel=unknown&width=unknown&budget=low",
   "/articles/column-osako-style",
   "/courses",

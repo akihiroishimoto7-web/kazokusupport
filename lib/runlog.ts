@@ -1,5 +1,5 @@
 /** 手入力のランニング記録の集計（純粋関数） */
-export type Run = { id: string; date: string; km: number; sec: number; hr?: number; vo2?: number };
+export type Run = { id: string; date: string; km: number; sec: number; hr?: number; vo2?: number; /** マイシューズの靴 id（任意） */ shoe?: string };
 
 /** 月曜はじまりの週の開始日（YYYY-MM-DD） */
 export function weekStart(date: string): string {

@@ -37,7 +37,8 @@ export async function generateMetadata({ params }: Params) {
       s.status === "review"
         ? `${fullName(s)} レビュー`
         : hasVerifiedSpecs(s)
-          ? `${fullName(s)}の重量・ドロップ・価格と向いている人`
+          ? // 検索結果で切れないよう、長い名前のときは「と向いている人」を省く
+            `${fullName(s)}の重量・ドロップ・価格${fullName(s).length > 22 ? "" : "と向いている人"}`
           : `${getBrand(s.brand).name} ${s.series}シリーズの特徴と向いている人`,
     description: `${s.catch}。${s.positioning}`,
     path: `/shoes/${s.slug}`,

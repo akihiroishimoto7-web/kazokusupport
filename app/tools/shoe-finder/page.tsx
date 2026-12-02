@@ -39,7 +39,14 @@ export default async function ShoeFinderPage() {
           ]}
         />
       </div>
-      <Suspense fallback={<div className="wrap finder finder--loading">読み込んでいます…</div>}>
+      <Suspense
+        fallback={
+          <div className="wrap finder finder--loading">
+            <h1 className="hub__title">ランニングシューズ診断</h1>
+            <p>読み込んでいます…</p>
+          </div>
+        }
+      >
         <ShoeFinder shoes={shoes} prices={priceIndex()} generationLinks={generationLinks} brandNames={brandNames} ameblo={{ entries: linked, blogUrl: amebloUrl(), title: social.ameblo.title }} />
       </Suspense>
     </div>

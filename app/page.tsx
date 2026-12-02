@@ -351,8 +351,8 @@ export default async function HomePage() {
           <p className="at-label">さわってみる</p>
           <ul role="list" className="at-tools__list">
             {[
+              { href: "/tools/my-shoes", t: "履いている靴を、記録する", d: "距離と用途と、自分で決めた見直しの目安。まだ履ける靴は、まだ履ける" },
               { href: "/tools/pace", t: "ペース配分を試す", d: "後半上げ・イーブン・前半貯金を、グラフで" },
-              { href: "/courses/ushitayama", t: "坂を、指でなぞる", d: "地図と高低図が連動する、広島のコース" },
               { href: "/tools/log", t: "走った記録を、静かに残す", d: "週ごとの距離とペース。端末の中だけに保存" },
             ].map((x) => (
               <li key={x.href}>
