@@ -139,3 +139,9 @@ test("比較: 計測サイズが違う重量は差を計算しない", () => {
   const same = pairNotes(mk("a", 300, "27.0cm"), mk("b", 290, "27cm"), n).find((x) => x.label === "重量");
   assert.match(same.text, /bのほうが10g軽い/);
 });
+
+import { regularFromSaleText } from "../scripts/shoes/extract.mjs";
+test("価格: 通常価格 → セール価格 → %OFF の並びから通常価格を読む（ミズノ公式）", () => {
+  assert.equal(regularFromSaleText("ウエーブライダー29\n¥17,600\n¥12,320 （税込）\n30%OFF\n", 12320), 17600);
+  assert.equal(regularFromSaleText("¥18,700 （税込）\n4.2\n", 18700), null, "セール表示がなければ読まない");
+});

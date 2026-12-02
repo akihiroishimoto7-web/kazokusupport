@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { extractSpecs, extractChanges, priceFromJsonLd, looksOnSale, shopifyYen } from "./extract.mjs";
+import { extractSpecs, extractChanges, priceFromJsonLd, looksOnSale, regularFromSaleText, shopifyYen } from "./extract.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")).map(([k, v]) => [k, v ?? true]));
@@ -93,8 +93,13 @@ async function main() {
         const s = await fetchShopify(t.url);
         price = { priceJpy: s.priceJpy, regularPriceJpy: s.regularPriceJpy, onSale: s.onSale };
       } else {
-        const p = priceFromJsonLd(ld);
-        if (p) {
+        let p = priceFromJsonLd(ld);
+        // JSON-LD に複数の価格（通常とセール）があるときは、ページの表示から「通常 → セール → %OFF」を探す
+        const all = [...new Set([...ld.matchAll(/"price"\s*:\s*"?(\d{4,6})/g)].map((m) => Number(m[1])))];
+        const saleShown = all.map((x) => ({ x, reg: regularFromSaleText(text, x) })).find((o) => o.reg);
+        if (saleShown) {
+          price = { priceJpy: saleShown.x, regularPriceJpy: saleShown.reg, onSale: true };
+        } else if (p) {
           const sale = looksOnSale(text, p);
           // セール表示がなければ、表示価格を通常価格として扱う（Nike/On/ミズノの公式ストア）
           price = { priceJpy: p, regularPriceJpy: sale ? null : p, onSale: sale };

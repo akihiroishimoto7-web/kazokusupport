@@ -969,15 +969,15 @@ export const db: ShoeDb = {
           "value": 293,
           "size": "27.0cm",
           "evidence": "質量\t約293g（27.0cm片方）",
-          "checkedAt": "2026-11-28"
+          "checkedAt": "2026-12-02"
         }
       },
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-02",
       "officialPrice": {
         "priceJpy": 16500,
         "regularPriceJpy": 16500,
         "onSale": false,
-        "checkedAt": "2026-11-28"
+        "checkedAt": "2026-12-02"
       }
     },
     {
@@ -995,29 +995,61 @@ export const db: ShoeDb = {
           "value": 265,
           "size": "27.0cm",
           "evidence": "質量\t約265g（27.0cm片方）",
-          "checkedAt": "2026-11-28"
+          "checkedAt": "2026-12-02"
         }
       },
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-02",
       "changes": [
         {
           "text": "前作と比較し、アウトソールの中側部からかかと部分の幅を広げたうえ、踏み付け部分にラバーを配置することによって安定性をサポート。",
           "sourceUrl": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
           "sourceTitle": "ミズノ公式｜ウエーブライダー30(ジョグ／デイリーラン)｜ランニング｜J1GM2620（通販サイト）",
-          "checkedAt": "2026-11-28"
+          "checkedAt": "2026-12-02"
         },
         {
           "text": "ミッドソールの厚みを増やしたうえにフルプレートを搭載しているにもかかわらず、ラバー領域を最適化することによって重量は前作同等（約265g/27.0cm片足）をキープ。",
           "sourceUrl": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
           "sourceTitle": "ミズノ公式｜ウエーブライダー30(ジョグ／デイリーラン)｜ランニング｜J1GM2620（通販サイト）",
-          "checkedAt": "2026-11-28"
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "text": "室内で履いてみましたが、前作の「29」より更にクッションがきいている感じがします。",
+          "sourceUrl": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
+          "sourceTitle": "ミズノ公式｜ウエーブライダー30(ジョグ／デイリーラン)｜ランニング｜J1GM2620（通販サイト）",
+          "checkedAt": "2026-12-02"
         }
       ],
       "officialPrice": {
         "priceJpy": 18700,
         "regularPriceJpy": 18700,
         "onSale": false,
-        "checkedAt": "2026-11-28"
+        "checkedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "mizuno-wave-rider-29",
+      "series": "mizuno-wave-rider",
+      "brand": "mizuno",
+      "name": "WAVE RIDER 29",
+      "nameJa": "ウエーブライダー29",
+      "generation": 29,
+      "lifecycle": "previous",
+      "officialUrl": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
+      "pageTitle": "ミズノ公式｜ウエーブライダー29(ジョグ／デイリーラン)｜ランニング｜J1GC2505（通販サイト）",
+      "specs": {
+        "weightG": {
+          "value": 265,
+          "size": "27.0cm",
+          "evidence": "質量\t約265g（27.0cm片方）",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "checkedAt": "2026-12-02",
+      "officialPrice": {
+        "priceJpy": 12320,
+        "regularPriceJpy": 17600,
+        "onSale": true,
+        "checkedAt": "2026-12-02"
       }
     },
     {
@@ -1804,6 +1836,24 @@ export const db: ShoeDb = {
         "priceJpy": 16500,
         "regularPriceJpy": 16500,
         "onSale": false
+      },
+      {
+        "date": "2026-12-02",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GC264401260/",
+        "priceJpy": 16500,
+        "regularPriceJpy": 16500,
+        "onSale": false
+      }
+    ],
+    "mizuno-wave-rider-29": [
+      {
+        "date": "2026-12-02",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
+        "priceJpy": 12320,
+        "regularPriceJpy": 17600,
+        "onSale": true
       }
     ],
     "mizuno-wave-rider-30": [
@@ -1817,6 +1867,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-11-28",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
+        "priceJpy": 18700,
+        "regularPriceJpy": 18700,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-02",
         "store": "official",
         "url": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
         "priceJpy": 18700,
