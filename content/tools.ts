@@ -46,6 +46,14 @@ export const tools: ToolInfo[] = [
     meta: "最大3足",
   },
   {
+    id: "my-shoes",
+    title: "マイシューズ",
+    description: "持っている靴の距離、用途のかたより、自分で決めた見直しの目安を一か所に。記録ノートと連動します。端末にだけ保存。",
+    href: "/tools/my-shoes",
+    status: "live",
+    meta: "端末に保存・登録不要",
+  },
+  {
     id: "log",
     title: "ランニング記録ノート",
     description: "距離とタイムを入れるだけで、週ごとの距離・ペース・VO2maxをグラフに。記録はこの端末にだけ保存されます。",

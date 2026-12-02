@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "大会持ち物チェックリスト",
-  description: "はじめてのマラソン大会の前日、当日の朝、ゴールのあとに確認したい持ち物のチェックリスト。",
+  description: "はじめてのマラソン大会の前日、当日の朝、ゴールのあとに確認したい持ち物のチェックリスト。チェックした項目はこの端末にだけ保存されるので、準備の途中で閉じても大丈夫です。",
   path: "/tools/race-checklist",
 });
 

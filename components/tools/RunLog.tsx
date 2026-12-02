@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { formatClock, parseClock } from "@/lib/pace";
 import { loadChange, weekly, type Run } from "@/lib/runlog";
+import { parseLocker, type LockerShoe } from "@/lib/locker";
+import { LOCKER_KEY } from "@/lib/locker";
 
 const KEY = "rlh-runlog-v1";
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -10,7 +12,14 @@ const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
 export function RunLog() {
   const [runs, setRuns] = useState<Run[]>([]);
   const [ready, setReady] = useState(false);
-  const [form, setForm] = useState({ date: "", km: "", time: "", hr: "", vo2: "" });
+  const [form, setForm] = useState({ date: "", km: "", time: "", hr: "", vo2: "", shoe: "" });
+  // マイシューズに登録した靴（あれば、どの靴で走ったかを選べる）
+  const [locker, setLocker] = useState<LockerShoe[]>([]);
+  useEffect(() => {
+    try {
+      setLocker(parseLocker(localStorage.getItem(LOCKER_KEY)).filter((s) => !s.retired));
+    } catch {}
+  }, []);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -41,8 +50,9 @@ export function RunLog() {
     }
     const hr = form.hr ? Number(form.hr) : undefined;
     const vo2 = form.vo2 ? Number(form.vo2) : undefined;
-    setRuns((r) => [...r, { id: crypto.randomUUID(), date: form.date, km, sec, hr, vo2 }].sort((a, b) => (a.date < b.date ? 1 : -1)));
-    setForm({ date: form.date, km: "", time: "", hr: "", vo2: "" });
+    const shoe = form.shoe || undefined;
+    setRuns((r) => [...r, { id: crypto.randomUUID(), date: form.date, km, sec, hr, vo2, shoe }].sort((a, b) => (a.date < b.date ? 1 : -1)));
+    setForm({ date: form.date, km: "", time: "", hr: "", vo2: "", shoe: form.shoe });
     setError("");
   };
 
@@ -72,6 +82,19 @@ export function RunLog() {
             <input className="input num" inputMode="numeric" placeholder="35:00" value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} />
           </label>
         </div>
+        {locker.length ? (
+          <label className="field">
+            <span className="field__label">履いたシューズ（任意）</span>
+            <select className="input" value={form.shoe} onChange={(e) => setForm({ ...form, shoe: e.target.value })}>
+              <option value="">選ばない</option>
+              {locker.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <details className="rl-more">
           <summary>心拍数・VO2maxも記録する（任意）</summary>
           <div className="rl-form__row">

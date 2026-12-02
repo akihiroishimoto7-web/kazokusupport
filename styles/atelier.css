@@ -1283,3 +1283,200 @@ main:has(> .at) + .site-footer {
     font-size: max(1rem, 0.62vw);
   }
 }
+
+/* ---------------------------------------------------------------- マイシューズ（精密に、静かに） */
+.locker {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: 2rem;
+}
+.locker__h {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+}
+.locker__empty {
+  margin: 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.locker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.locker-shoe {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.locker-shoe__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.locker-shoe__name {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.locker-shoe__km {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.locker-shoe__km span {
+  margin-left: 0.2em;
+  font-size: 0.875rem;
+  color: var(--ink-mute);
+}
+.locker-shoe__bar {
+  height: 2px;
+  margin: 0.8rem 0 0.5rem;
+  background: var(--rule);
+}
+.locker-shoe__bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.8s var(--at-slow);
+}
+.locker-shoe--review .locker-shoe__bar span {
+  background: var(--enji);
+}
+.locker-shoe__meta {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+.locker-review {
+  margin-top: 1rem;
+  padding: 1rem 0 0.25rem 1rem;
+  border-left: 2px solid var(--enji);
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+.locker-review p {
+  margin: 0 0 0.5rem;
+}
+.locker-review__t {
+  font-weight: 600;
+}
+.locker-shoe__edit {
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+}
+.locker-shoe__edit summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.locker-shoe__edit .field,
+.locker-form .field {
+  margin-top: 0.75rem;
+}
+.locker-shoe__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+.locker-form .locker-shoe__row {
+  grid-template-columns: 1fr 1fr;
+}
+.locker-shoe__actions {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0.9rem 0 0;
+}
+.locker-roles {
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+.locker-roles div {
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.locker-roles dt {
+  color: var(--ink-mute);
+  font-size: 0.8125rem;
+}
+.locker-roles dd {
+  margin: 0;
+}
+.locker-notes {
+  margin: 1.25rem 0 0.75rem;
+  padding-left: 1.1em;
+  line-height: 1.9;
+  font-size: 0.9375rem;
+}
+.locker-form {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 34rem;
+}
+.locker-form .btn {
+  justify-self: start;
+  margin-top: 1rem;
+}
+.locker-retired {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.locker-retired li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.locker__io {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.locker__io label {
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .locker {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+    align-items: start;
+  }
+  .locker > section:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .locker__roles {
+    grid-column: 2;
+  }
+  .locker > section[aria-labelledby="locker-add"] {
+    grid-column: 2;
+  }
+  .locker__data,
+  .locker > section[aria-labelledby="locker-retired"] {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 599px) {
+  .locker-form .locker-shoe__row {
+    grid-template-columns: 1fr;
+  }
+}
+/* ボタンは角を立てる（デザインシステム） */
+.btn,
+.btn--solid {
+  border-radius: var(--radius) !important;
+}
