@@ -124,6 +124,16 @@ export function SiteHeader() {
                     <span className="menu-sheet__label">{n.label}</span>
                     <span className="menu-sheet__note">{n.note}</span>
                   </Link>
+                  {n.href === "/shoes" ? (
+                    <p className="menu-sheet__quick">
+                      <Link href="/tools/shoe-finder" onClick={close}>
+                        シューズ診断
+                      </Link>
+                      <Link href="/shoes/compare" onClick={close}>
+                        くらべる
+                      </Link>
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ol>
