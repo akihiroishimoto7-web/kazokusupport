@@ -244,7 +244,7 @@ export default async function ModelPairPage({ params }: Params) {
           <Link href="/tools/shoe-finder">シューズ診断</Link>では、走力・用途・予算から合うタイプを探せます。
         </p>
         {amebloUrl() ? (
-          <p className="spec-help">
+          <p className="spec-help" data-placement="generation">
             セール情報や購入先のまとめは、運営者のアメブロ「
             <a href={amebloUrl()!} target="_blank" rel="noopener noreferrer">
               {social.ameblo.title}
@@ -447,7 +447,7 @@ function CrossPage({ pair, a, b, why }: { pair: string; a: ShoeModel; b: ShoeMod
           では、走力・用途・予算から合うタイプを探せます。
         </p>
         {amebloUrl() ? (
-          <p className="spec-help">
+          <p className="spec-help" data-placement="generation">
             セール情報や購入先のまとめは、運営者のアメブロ「
             <a href={amebloUrl()!} target="_blank" rel="noopener noreferrer">
               {social.ameblo.title}

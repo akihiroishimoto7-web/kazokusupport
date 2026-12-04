@@ -253,15 +253,16 @@ export default async function HomePage() {
                 blogUrl={amebloUrl()}
                 blogTitle={social.ameblo.title}
                 heading="モデルごとの詳細と、価格の動き"
+                placement="home-shoes"
                 compact
               />
             ) : amebloUrl() ? (
-              <>
+              <div data-placement="home-shoes">
                 <p className="at-label">モデルごとの詳細と、価格の動き</p>
                 <a href={amebloUrl()!} target="_blank" rel="noopener noreferrer" className="at-link">
                   アメブロ「{social.ameblo.title}」で読む
                 </a>
-              </>
+              </div>
             ) : null}
           </div>
         </div>

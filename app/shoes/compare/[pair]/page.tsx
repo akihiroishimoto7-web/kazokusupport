@@ -12,6 +12,10 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { isIndexableShoe } from "@/lib/shoe-db";
 import { comparablePairs, pairNotes, pairSlug, parsePairSlug } from "@/lib/shoe-pairs";
 import type { Shoe } from "@/lib/types";
+import { getAmebloEntries } from "@/lib/ameblo";
+import { linkEntries, relatedFor } from "@/lib/ameblo-match";
+import { AmebloRelated } from "@/components/SocialSections";
+import { amebloUrl, social } from "@/content/social";
 
 type Params = { params: Promise<{ pair: string }> };
 export const dynamicParams = false;
@@ -54,6 +58,8 @@ export default async function PairPage({ params }: Params) {
     { name: `${a.model ?? a.series} と ${b.model ?? b.series}`, path: `/shoes/compare/${pair}` },
   ];
   const checked = [a.checkedAt, b.checkedAt].filter(Boolean).sort().pop();
+  // 2足の両方に触れる記事を先に
+  const blog = relatedFor(linkEntries(await getAmebloEntries(2000)), [a.slug, b.slug], new Date().toISOString().slice(0, 10), 4);
 
   return (
     <article className="page pair">
@@ -187,6 +193,19 @@ export default async function PairPage({ params }: Params) {
           では、走力・用途・予算から合うタイプを探せます。
         </p>
       </section>
+
+      {blog.length ? (
+        <section className="wrap page-section" aria-labelledby="blog">
+          <AmebloRelated
+            entries={blog}
+            blogUrl={amebloUrl()}
+            blogTitle={social.ameblo.title}
+            heading="もっとくわしく（研究所ブログ）"
+            placement="compare"
+            headingId="blog"
+          />
+        </section>
+      ) : null}
 
       <section className="wrap page-section" aria-labelledby="sources">
         <h2 id="sources" className="hub__h2">

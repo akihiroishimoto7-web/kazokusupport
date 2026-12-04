@@ -4,6 +4,10 @@ import { sales } from "@/content/sales";
 import { formatDate } from "@/lib/format";
 import { affiliateActive } from "@/lib/shop";
 import { buildMetadata } from "@/lib/seo";
+import { getAmebloEntries } from "@/lib/ameblo";
+import { linkEntries, recentDeals } from "@/lib/ameblo-match";
+import { AmebloRelated } from "@/components/SocialSections";
+import { amebloUrl, social } from "@/content/social";
 
 export const metadata = buildMetadata({
   title: "セール情報",
@@ -11,10 +15,11 @@ export const metadata = buildMetadata({
   path: "/deals",
 });
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
-export default function DealsPage() {
+export default async function DealsPage() {
   const today = new Date().toISOString().slice(0, 10);
+  const blogDeals = recentDeals(linkEntries(await getAmebloEntries(60)), today, 6, 30);
   const active = sales.filter((s) => s.endsAt >= today);
   return (
     <div className="page">
@@ -60,6 +65,19 @@ export default function DealsPage() {
             </p>
           </div>
         )}
+        {blogDeals.length ? (
+          <div className="page-section">
+            <AmebloRelated
+              entries={blogDeals}
+              blogUrl={amebloUrl()}
+              blogTitle={social.ameblo.title}
+              heading="値下がりの記録（研究所ブログ）"
+              note={`運営者がアメブロ「${social.ameblo.title}」に書いた、この30日の値下がりの記録です。価格は記事を書いた日のもので、いまは変わっていることがあります。広告（Ameba Pick）を含みます。`}
+              placement="deals"
+              headingId="blog-deals"
+            />
+          </div>
+        ) : null}
         {affiliateActive ? <p className="muted small">このページには広告（アフィリエイトリンク）が含まれます。</p> : null}
       </section>
     </div>

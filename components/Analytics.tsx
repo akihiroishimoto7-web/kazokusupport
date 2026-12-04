@@ -57,6 +57,8 @@ export function Analytics({ id }: { id: string }) {
         link_domain: new URL(a.href).hostname,
         from_path: window.location.pathname,
         sponsored: (a.getAttribute("rel") ?? "").includes("sponsored"),
+        // 置き場所（data-placement）。どの導線から読まれたかを見るため
+        placement: a.closest("[data-placement]")?.getAttribute("data-placement") ?? "other",
       });
     };
     document.addEventListener("click", onClick, { capture: true });
