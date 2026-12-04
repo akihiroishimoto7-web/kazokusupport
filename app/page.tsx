@@ -37,7 +37,7 @@ export default async function HomePage() {
   // 表紙の海から、最初に走り出す川（太田川河川敷）。後半の図鑑ではくり返さない
   const departure = courses.find((c) => c.slug === "otagawa-riverside" && c.route);
   const departureStats = departure ? courseStats(departure) : null;
-  const routed = courses.filter((c) => c.route && c !== departure);
+  const routed = courses.filter((c) => (c.route || c.itinerary) && c !== departure);
   // 夜の章の大きな写真（原爆ドーム）と重ならないよう、別の写真のコースを大きく見せる
   const bigCourse = routed.find((c) => c.photo !== "own-dome-night") ?? routed[0];
   const restCourses = routed.filter((c) => c !== bigCourse);

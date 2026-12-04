@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params) {
   const s = courseStats(c);
   const dist = s ? `約${s.distanceKm.toFixed(1)}km（${ROUTE_KIND_LABEL[c.route!.kind]}）。` : "";
   return buildMetadata({
-    title: `${c.name}のランニングコース｜距離・高低差・アクセス`,
+    title: c.itinerary ? `${c.name}｜東区スポーツセンターから広島駅へ` : `${c.name}のランニングコース｜距離・高低差・アクセス`,
     description: `${c.catch}。${dist}${c.description.slice(0, 70)}`,
     path: `/courses/${c.slug}`,
     photo: c.photo,
@@ -133,6 +133,24 @@ export default async function CoursePage({ params }: Params) {
           <aside className="state-note">
             <p>このコースはまだ情報を調査中です。距離やルートは、確認できしだい掲載します。</p>
           </aside>
+        ) : null}
+
+        {c.itinerary ? (
+          <section className="cg-section" aria-labelledby="itinerary">
+            <h2 className="cg-h2" id="itinerary">広島駅までの道順</h2>
+            <aside className="state-note"><p>{c.itinerary.notice}</p></aside>
+            <ol className="cg-list">
+              {c.itinerary.legs.map((leg) => (
+                <li key={leg.title}><strong>{leg.title}</strong><p>{leg.text}</p></li>
+              ))}
+            </ol>
+            <h3>登山口の案内図</h3>
+            <ul className="cg-list">
+              {c.itinerary.accessMaps.map((m) => (
+                <li key={m.url}><a href={m.url}>{m.name}</a></li>
+              ))}
+            </ul>
+          </section>
         ) : null}
 
         {/* 地図 */}

@@ -89,7 +89,7 @@ export default function CoursesPage() {
                         </span>
                       </p>
                     ) : (
-                      <p className="cx-item__nums cx-item__nums--muted">ルートを調査中</p>
+                      <p className="cx-item__nums cx-item__nums--muted">{c.itinerary ? "片道・経由地と登山口の案内" : "ルートを調査中"}</p>
                     )}
                   </div>
                 </Link>

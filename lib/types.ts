@@ -288,13 +288,15 @@ export type Course = {
   description: string;
   /**
    * outline  … 場所の紹介のみ
+   * guide    … 出典付きの経由地案内（GPX未確認）
    * routed   … 地図データから想定ルートを作成（現地未走）
    * surveyed … 運営者が実際に走って確認
    * draft    … 非公開
    */
-  status: "outline" | "routed" | "surveyed" | "draft";
+  status: "outline" | "guide" | "routed" | "surveyed" | "draft";
   photo?: string;
   route?: CourseRoute;
+  itinerary?: { legs: { title: string; text: string }[]; notice: string; accessMaps: { name: string; url: string }[] };
   /** コースの特徴・魅力 */
   features: string[];
   /** 夏場・夜間などの注意点 */
