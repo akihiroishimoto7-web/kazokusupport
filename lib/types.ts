@@ -296,7 +296,18 @@ export type Course = {
   status: "outline" | "guide" | "routed" | "surveyed" | "draft";
   photo?: string;
   route?: CourseRoute;
-  itinerary?: { legs: { title: string; text: string }[]; notice: string; accessMaps: { name: string; url: string }[] };
+  /** 出典つきの道順（軌跡を確かめる前の案内）。出発・到着・片道を表紙に、規制と道順を本文に出す */
+  itinerary?: {
+    from: { name: string; note?: string };
+    to: { name: string; note?: string };
+    kind: "片道";
+    /** 通行規制（出典の原文を引用し、確認日を添える） */
+    closure?: { text: string; quote: string; source: Source };
+    legs: { title: string; text: string }[];
+    /** 軌跡・距離を載せていない理由など */
+    notice: string;
+    accessMaps: { name: string; url: string }[];
+  };
   /** コースの特徴・魅力 */
   features: string[];
   /** 夏場・夜間などの注意点 */

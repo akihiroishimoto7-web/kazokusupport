@@ -41,11 +41,17 @@ const GSI_TILE: Source = {
 };
 const ROUTE_SOURCES = [ROUTER, GSI_DEM, GSI_TILE, OSM];
 const USHI_GUIDE: Source = {
-  title: "東区のハイキングコース・登山口と通行規制",
+  title: "ハイキングコースの紹介（東区）",
   url: "https://www.city.hiroshima.lg.jp/higashiku/machi/1027611/1007241.html",
-  publisher: "広島市",
+  publisher: "広島市 東区役所",
   checkedAt: "2026-12-05",
 };
+const USHI_PDF = "https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/241";
+const ushiMap = (file: string, title: string): Source => ({ title, url: `${USHI_PDF}/${file}`, publisher: "広島市 東区役所", checkedAt: "2026-12-05" });
+const USHI_SPORTS = ushiMap("140397.pdf", "牛田山 東区スポーツセンター口（登山口の案内図）");
+const USHI_YAMANE = ushiMap("140409.pdf", "尾長山 山根口（登山口の案内図）");
+const USHI_TENJIN_W = ushiMap("140396.pdf", "二葉山 天神峠西口（登山口の案内図）");
+const USHI_TOSHOGU = ushiMap("140394.pdf", "二葉山 東照宮口（登山口の案内図）");
 
 const unknown = <T,>(note?: string): Fact<T> => ({ value: null, verified: false, ...(note ? { note } : {}) });
 const onSite = <T,>(): Fact<T> => unknown<T>("現地確認が必要です");
@@ -244,52 +250,103 @@ export const courses: Course[] = [
     area: "東区",
     catch: "山をつないで、広島駅へ",
     description:
-      "東区スポーツセンターのそばから牛田総合公園へ。見立山、神田山、牛田山、尾長山をたどり、山根口から街の道を挟んで二葉山へ。広島東照宮を経由し、広島駅新幹線口に着く片道のトレイルです。",
+      "牛田総合公園の奥から山に入り、見立山、神田山、牛田山、尾長山と尾根をたどります。尾長山からは山根口へ下り、街の道を少し歩いて天神峠西口から二葉山へ。広島東照宮の横に下りれば、広島駅の新幹線口はすぐそこです。山を越えて駅に着く、片道のトレイルです。",
     status: "guide",
     photo: "ushitayama-view",
     itinerary: {
-      notice: "広島市が通行不可と案内している尾長山〜天神峠東口の登山道には入らず、山根口から市街地へ下ります。現地の案内を優先してください。このページは経由地の案内です。詳細な軌跡・距離・累積標高は未確認のため、地図上のルート線やGPXは掲載していません。",
+      from: { name: "東区スポーツセンター口", note: "アストラムライン 牛田駅から" },
+      to: { name: "広島駅 新幹線口", note: "広島東照宮から" },
+      kind: "片道",
+      closure: {
+        text: "尾長山から天神峠東口へ直接下りる道は、通れません。尾長山からは山根口へ下り、街の道を通って天神峠西口から二葉山に入ります。山根口は終点ではなく、迂回のための経由地です。",
+        quote: "現在、天神峠東口から尾長山までのコースは、安全性の観点から通行できません。",
+        source: USHI_GUIDE,
+      },
       legs: [
-        { title: "東区スポーツセンター → 見立山・神田山 → 牛田山", text: "牛田総合公園のバラ園側から、広島市の案内図にある東区スポーツセンター口へ。見立山・神田山を経て、牛田山を目指します。" },
-        { title: "牛田山 → 尾長山 → 山根口", text: "尾長山からは山根口へ。尾長山の先で天神峠東口へ直接下りる登山道は使いません。" },
-        { title: "山根口 → 天神峠西口 → 二葉山", text: "山根口からはいったん市街地の道へ。二葉山側の登山口は天神峠西口です。現地の標識と広島市の登山口案内を確認してから山に入ります。" },
-        { title: "二葉山 → 広島東照宮 → 広島駅新幹線口", text: "二葉山から東照宮口へ。神社の境内や階段は走らず、広島駅の北側にある新幹線口まで歩きます。" },
+        {
+          title: "牛田駅 → 東区スポーツセンター口",
+          text: "アストラムラインの牛田駅から、東区スポーツセンター前を通って牛田総合公園へ。バラ園の脇を上った先が、東区スポーツセンター口です。登山口で道は南（見立山）と北（牛田山）に分かれます。",
+        },
+        {
+          title: "見立山 → 神田山 → 牛田山",
+          text: "まず南の見立山へ。神田山を経て、牛田山の山頂へ向かいます。広島市のハイキング行事（健脚・縦走コース）も、この順にたどっています。",
+        },
+        {
+          title: "牛田山 → 尾長山 → 山根口",
+          text: "尾根を南へ進んで尾長山へ。山頂からは山根口（山根第三公園のそば）へ下ります。天神峠東口へ向かう道には入りません。",
+        },
+        {
+          title: "山根口 → 天神峠西口（街の道）",
+          text: "山根口からは、いったん市街地の道を歩きます。天神峠西口は、天神峠の分かれ道のそば、天神公園の近くです。道は、広島市の「尾長山 山根口」と「二葉山 天神峠西口」の案内図で確かめてください。車と歩行者を優先して。",
+        },
+        {
+          title: "天神峠西口 → 二葉山 → 東照宮口",
+          text: "天神峠西口から二葉山へ。山頂の近くには平和塔（仏舎利塔）があります。東照宮口へは、金光稲荷神社の石段と急な坂を下ります。石段と坂は走らずに。",
+        },
+        {
+          title: "広島東照宮 → 広島駅 新幹線口",
+          text: "広島東照宮の横から、二葉の里 歴史の散歩道を抜けて二葉通りへ。ペデストリアンデッキを渡ると、JR広島駅の新幹線口です。",
+        },
       ],
+      notice:
+        "距離・累積標高・地図上のルート線・GPX は、まだ載せていません。通れる道に沿った軌跡を確かめられたら、地図と高低図とあわせて掲載します。それまでは、広島市の登山口の案内図と現地の標識を頼りにしてください。",
       accessMaps: [
-        { name: "東区スポーツセンター口（広島市・PDF）", url: "https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/241/140397.pdf" },
-        { name: "尾長山・山根口（広島市・PDF）", url: "https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/241/140409.pdf" },
-        { name: "二葉山・天神峠西口（広島市・PDF）", url: "https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/241/140396.pdf" },
+        { name: "牛田山 東区スポーツセンター口", url: `${USHI_PDF}/140397.pdf` },
+        { name: "尾長山 山根口", url: `${USHI_PDF}/140409.pdf` },
+        { name: "二葉山 天神峠西口", url: `${USHI_PDF}/140396.pdf` },
+        { name: "二葉山 東照宮口", url: `${USHI_PDF}/140394.pdf` },
+        { name: "牛田山ハイキングコースマップ（全体図）", url: `${USHI_PDF}/139149.jpg` },
+        { name: "尾長・矢賀地区ハイキングコースマップ（全体図）", url: `${USHI_PDF}/139148.jpg` },
       ],
     },
-    features: ["牛田の市街地から山に入り、広島駅側へ抜ける片道コース", "尾根の山道と街の舗装路、二葉山の階段が一つの行程に入ります"],
-    cautions: [
-      "山道の下りや階段は無理に走らず、雨のあとは滑りやすい足元に注意。明るいうちに下山できる時間に出発してください。",
-      "市街地区間は車と歩行者を優先し、横断は現地の交通ルールと標識に従ってください。",
-      "給水を当てにせず、必要な水は出発前に用意してください。",
+    features: [
+      "牛田の住宅地から山に入り、尾根をたどって広島駅に着く片道",
+      "見立山・神田山・牛田山・尾長山・二葉山と、五つの山をつなぐ",
+      "山道、街の道、神社の石段が、ひとつの行程に入っている",
     ],
-    shoes: [{ text: "山道の下りを含むので、履き慣れた、靴底にグリップのある靴を。" }],
-    nearby: ["牛田総合公園のバラ園", "二葉山の仏舎利塔", "広島東照宮"],
+    cautions: [
+      "尾長山から天神峠東口への道は通れません（広島市の案内）。山根口へ下ってください。",
+      "山道の下りと石段は、走らずに歩いてください。雨のあとは滑りやすくなります。",
+      "明るいうちに広島駅へ着ける時間に出発してください。",
+      "街の道を歩く区間があります。車と歩行者を優先し、信号と標識に従ってください。",
+      "給水できる場所は確かめていません。水は出発前に用意してください。",
+      "ひとりで入るときは、行き先と帰る時間を家族に伝えておくと安心です。",
+    ],
+    shoes: [{ text: "土の山道の下りと石段があります。履き慣れた、靴底に溝のあるシューズを。" }],
+    nearby: ["牛田総合公園のバラ園", "二葉山の平和塔（仏舎利塔）", "広島東照宮"],
     facts: {
-      start: { value: "東区スポーツセンター前", verified: true, source: USHI_GUIDE },
-      distanceKm: unknown("縦走ルートの軌跡確認後に掲載"),
-      elevationGainM: unknown("縦走ルートの軌跡確認後に掲載"),
-      hills: { value: "山道の上り下りと階段あり", verified: true, source: USHI_GUIDE },
-      surface: { value: "登山道・舗装路・階段", verified: true, source: USHI_GUIDE },
-      signals: onSite(),
-      toilets: onSite(),
+      start: { value: "東区スポーツセンター口（アストラムライン 牛田駅から）", verified: true, source: USHI_SPORTS },
+      distanceKm: unknown("通れる道に沿った軌跡を確かめてから掲載します"),
+      elevationGainM: unknown("通れる道に沿った軌跡を確かめてから掲載します"),
+      hills: { value: "山道の上り下り。東照宮口に石段と急坂", verified: true, source: USHI_TOSHOGU },
+      surface: { value: "山道・街の道・石段", verified: true, source: USHI_YAMANE, note: "広島市の登山口の案内図による" },
+      signals: unknown("街の道の区間（山根口〜天神峠西口、二葉通り）で信号を渡ります。数は確かめていません"),
+      toilets: { value: "牛田総合公園にあり（その先は未確認）", verified: true, source: USHI_SPORTS },
       water: onSite(),
       shade: onSite(),
-      access: { value: "出発：アストラムライン牛田駅側／到着：JR広島駅新幹線口", verified: true, source: USHI_GUIDE },
-      nightSafety: { value: "夜間は避ける", verified: false, note: "明るいうちに下山する計画で" },
-      bestTime: { value: "朝〜昼", verified: false, note: "下山まで明るさに余裕のある時間に" },
+      access: { value: "出発：アストラムライン 牛田駅／到着：JR広島駅 新幹線口", verified: true, source: USHI_TOSHOGU },
+      nightSafety: { value: "夜間は避ける", verified: false, note: "山道を含むため、明るい時間帯に" },
+      bestTime: { value: "朝〜昼", verified: false, note: "広島駅に着くまで明るさに余裕のある時間に" },
     },
-    difficulty: unknown("山道を含むため初めての方は歩きを基本に"),
+    difficulty: unknown("軌跡を確かめてから評価します"),
     beginnerScore: unknown(),
-    mapQuery: "マエダハウジング東区スポーツセンター 広島",
+    mapQuery: "東区スポーツセンター口 牛田山 広島",
     runReport: null,
-    tags: ["山", "坂道", "縦走"],
+    tags: ["山", "坂道", "縦走", "片道"],
     relatedArticles: [],
-    sources: [USHI_GUIDE, { title: "エキキタコース前半の巡視記録（山根口からの迂回）", url: "https://hiroshima-wangantrail.jp/reports/10533/", publisher: "広島湾岸トレイル", checkedAt: "2026-12-05" }],
+    sources: [
+      USHI_GUIDE,
+      USHI_SPORTS,
+      USHI_YAMANE,
+      USHI_TENJIN_W,
+      USHI_TOSHOGU,
+      {
+        title: "エキキタコース前半の巡視（2025年3月。天神峠東口の通行止めと、山根口への迂回）",
+        url: "https://hiroshima-wangantrail.jp/reports/10533/",
+        publisher: "広島湾岸トレイル",
+        checkedAt: "2026-12-05",
+      },
+    ],
     updatedAt: "2026-12-05",
   },
   /* ------------------------------------------------------------ 4. 広島城 */
