@@ -34,7 +34,10 @@ export default async function HomePage() {
   const today = new Date().toISOString().slice(0, 10);
   const essay = getArticle(featuredEssay);
   const latest = getArticles().slice(0, 6);
-  const routed = courses.filter((c) => c.route);
+  // 表紙の海から、最初に走り出す川（太田川河川敷）。後半の図鑑ではくり返さない
+  const departure = courses.find((c) => c.slug === "otagawa-riverside" && c.route);
+  const departureStats = departure ? courseStats(departure) : null;
+  const routed = courses.filter((c) => c.route && c !== departure);
   // 夜の章の大きな写真（原爆ドーム）と重ならないよう、別の写真のコースを大きく見せる
   const bigCourse = routed.find((c) => c.photo !== "own-dome-night") ?? routed[0];
   const restCourses = routed.filter((c) => c !== bigCourse);
@@ -66,31 +69,27 @@ export default async function HomePage() {
         <span className="at-cover__cue" aria-hidden="true" />
       </section>
 
-      {/* ============================================================ はじめに */}
-      <section className="at-prologue at-grid" aria-label="このメディアについて">
-        <p className="at-label at-prologue__label">RUN LIFE HIROSHIMA</p>
-        <p className="at-prologue__lead" data-reveal>
-          <span>飾らない。</span>
-          <span>気取らない。</span>
-          <span>力まない。</span>
-        </p>
-        <div className="at-prologue__body" data-reveal>
-          <p>
-            走ることは、速さや記録を競うことだけではない。自分自身と向き合う時間であり、街や自然とのつながりであり、日常を少し豊かにする行為でもある。
+      {/* ============================================================ 走り出す：海から川へ */}
+      {departure ? (
+        <section className="at-depart at-grid" aria-labelledby="depart-title">
+          <p className="at-depart__line" data-reveal>
+            <span>海へそそぐ川を、</span>
+            <span>さかのぼって走る。</span>
           </p>
-          <p>
-            高価なウェアも、最新のシューズも、速いタイムも、なくていい。普通の街、いつもの道、使い慣れたシューズ。そこにある美しさを、走りながら見つけにいく。
-          </p>
-          <p className="at-links">
-            <Link href="/start" className="at-link">
-              はじめてのランニング <Arrow />
-            </Link>
-            <Link href="/about" className="at-link">
-              つくっている人 <Arrow />
-            </Link>
-          </p>
-        </div>
-      </section>
+          <div className="at-depart__scene" data-reveal>
+            <Plate id={departure.photo} className="at-depart__plate" sizes="(min-width: 900px) 66vw, 100vw" />
+            <div className="at-depart__meta">
+              <h2 className="at-depart__name" id="depart-title">
+                {departure.name}
+              </h2>
+              {departureStats ? <p className="at-depart__nums num">{departureStats.distanceKm.toFixed(1)}km</p> : null}
+              <Link href={`/courses/${departure.slug}`} className="at-link at-depart__link">
+                この道を走る <Arrow />
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* ============================================================ 日なた：読む */}
       <section className="at-chapter at-tone-sun" aria-labelledby="ch-sun">
@@ -153,7 +152,6 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
-        <InstagramGallery posts={igPosts} profileUrl={instagramUrl()} username={social.instagram.username} />
       </section>
 
       {/* ============================================================ 選ぶ：シューズ */}
@@ -249,7 +247,22 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="at-shoes__blog">
-            <AmebloList entries={amebloEntries.slice(0, 3)} blogUrl={amebloUrl()} blogTitle={social.ameblo.title} compact />
+            {amebloEntries.length ? (
+              <AmebloList
+                entries={amebloEntries.slice(0, 3)}
+                blogUrl={amebloUrl()}
+                blogTitle={social.ameblo.title}
+                heading="モデルごとの詳細と、価格の動き"
+                compact
+              />
+            ) : amebloUrl() ? (
+              <>
+                <p className="at-label">モデルごとの詳細と、価格の動き</p>
+                <a href={amebloUrl()!} target="_blank" rel="noopener noreferrer" className="at-link">
+                  アメブロ「{social.ameblo.title}」で読む
+                </a>
+              </>
+            ) : null}
           </div>
         </div>
       </section>
@@ -347,6 +360,13 @@ export default async function HomePage() {
           </ul>
         </div>
 
+        {/* 広島を走る写真の続き。商品やセールへはつなげない */}
+        {igPosts.length ? (
+          <div className="at-ig">
+            <InstagramGallery posts={igPosts} profileUrl={instagramUrl()} username={social.instagram.username} />
+          </div>
+        ) : null}
+
         <div className="at-tools at-grid">
           <p className="at-label">さわってみる</p>
           <ul role="list" className="at-tools__list">
@@ -386,10 +406,21 @@ export default async function HomePage() {
 
         <div className="at-about at-grid">
           <p className="at-label">つくっている人</p>
+          <p className="at-about__lead">
+            <span>飾らない。</span>
+            <span>気取らない。</span>
+            <span>力まない。</span>
+          </p>
+          <p className="at-about__text">
+            高価なウェアも、最新のシューズも、速いタイムも、なくていい。普通の街、いつもの道、使い慣れたシューズ。そこにある美しさを、走りながら見つけにいく。
+          </p>
           <p className="at-about__text">
             広島在住、40代の市民ランナー。トップアスリートではありません。膝の痛みも、続かない時期も、限られた予算も知っています。わからないことは、わからないと書きます。
           </p>
           <p className="at-links at-about__links">
+            <Link href="/start" className="at-link">
+              はじめてのランニング <Arrow />
+            </Link>
             <Link href="/about" className="at-link">
               運営者と編集方針 <Arrow />
             </Link>

@@ -422,53 +422,6 @@ body {
   }
 }
 
-/* ---------------------------------------------------------------- はじめに */
-.at-prologue {
-  padding-block: var(--at-chapter);
-  background: var(--shiro);
-  row-gap: 2.5rem;
-}
-.at-prologue__label {
-  grid-column: 1 / -1;
-}
-.at-prologue__lead {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--at-statement);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0.04em;
-}
-.at-prologue__lead span {
-  display: block;
-}
-.at-prologue__body p {
-  margin: 0 0 1.4em;
-  max-width: 26em;
-  font-size: 1.0625rem;
-  line-height: 2.15;
-  color: var(--ink-soft);
-}
-@media (min-width: 900px) {
-  .at-prologue__label {
-    grid-column: 2 / 6;
-  }
-  .at-prologue__lead {
-    grid-column: 2 / 8;
-  }
-  .at-prologue__lead span:nth-child(2) {
-    padding-left: 1.2em;
-  }
-  .at-prologue__lead span:nth-child(3) {
-    padding-left: 2.4em;
-  }
-  .at-prologue__body {
-    grid-column: 8 / 12;
-    align-self: end;
-    padding-bottom: 0.6rem;
-  }
-}
-
 /* ---------------------------------------------------------------- 見開き（写真と文） */
 .at-spread {
   row-gap: 2.5rem;
@@ -1267,7 +1220,6 @@ main:has(> .at) + .site-footer {
   .at-link {
     font-size: max(0.875rem, 0.55vw);
   }
-  .at-prologue__body p,
   .at-lede,
   .at-shoes__intro,
   .at-story__lede,
@@ -1479,4 +1431,197 @@ main:has(> .at) + .site-footer {
 .btn,
 .btn--solid {
   border-radius: var(--radius) !important;
+}
+
+/* ---------------------------------------------------------------- 走り出す：表紙の海から、川沿いの道へ */
+/* 演出はこの場面転換だけ：一文 → 写真がひらく → コース名と距離 → リンク。視差・固定はしない */
+.at-depart {
+  padding-block: clamp(4.5rem, 3rem + 7vw, 11rem) clamp(5rem, 3rem + 8vw, 12rem);
+  background: var(--shiro);
+  row-gap: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+}
+.at-depart__line {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.1rem + 2.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+.at-depart__line span {
+  display: block;
+}
+.at-depart__line span + span {
+  padding-left: 1.2em;
+}
+/* スマートフォン：写真は画面幅いっぱい。縦長に切り、道と川面を中央に */
+.at-depart__plate {
+  margin-inline: calc(-1 * var(--at-pad));
+}
+.at-depart__plate .pic__frame {
+  aspect-ratio: 4 / 5;
+}
+.at-depart__plate .pic__frame img {
+  object-position: 42% 62% !important;
+}
+.at-depart__plate .pic__cap {
+  padding-inline: var(--at-pad);
+}
+.at-depart__meta {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+.at-depart__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.at-depart__nums {
+  margin: 0;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+.at-depart__link {
+  justify-self: start;
+  margin-top: 1.25rem;
+}
+@media (min-width: 900px) {
+  .at-depart__line {
+    grid-column: 2 / 9;
+  }
+  .at-depart__scene {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--at-gap);
+    align-items: end;
+  }
+  .at-depart__plate {
+    grid-column: 1 / 10;
+    margin-inline: 0;
+  }
+  /* 一文・写真・コース名が、ひとつの画面に収まる高さに */
+  .at-depart__plate .pic__frame {
+    aspect-ratio: 16 / 9;
+    max-height: 62vh;
+  }
+  .at-depart__plate .pic__frame img {
+    object-position: 50% 65% !important;
+  }
+  .at-depart__plate .pic__cap {
+    padding-inline: 0;
+  }
+  .at-depart__meta {
+    grid-column: 10 / 13;
+    margin: 0 0 3.2rem;
+  }
+}
+/* あらわれる順番（JavaScript が動き、動きを減らす設定でないときだけ） */
+@media (prefers-reduced-motion: no-preference) {
+  .at .at-depart__scene.is-pending,
+  .at .at-depart__scene.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  .at-depart__scene .pic__frame {
+    transition: clip-path 1.8s var(--at-slow);
+  }
+  .at-depart__scene.is-pending:not(.is-in) .pic__frame {
+    clip-path: inset(14% 0 0 0);
+  }
+  .at-depart__scene.is-in .pic__frame {
+    clip-path: inset(0 0 0 0);
+  }
+  .at-depart__scene .pic__frame img {
+    transition: transform 2.4s var(--at-slow), opacity 1.4s var(--at-slow);
+  }
+  .at-depart__scene.is-pending:not(.is-in) .pic__frame img {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  .at-depart__scene.is-in .pic__frame img {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .at-depart__scene .pic__cap,
+  .at-depart__meta > * {
+    transition: opacity 1.1s var(--at-slow), transform 1.1s var(--at-slow);
+  }
+  .at-depart__scene.is-pending:not(.is-in) .pic__cap,
+  .at-depart__scene.is-pending:not(.is-in) .at-depart__meta > * {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .at-depart__scene.is-in .pic__cap {
+    transition-delay: 0.9s;
+  }
+  .at-depart__scene.is-in .at-depart__name {
+    transition-delay: 0.7s;
+  }
+  .at-depart__scene.is-in .at-depart__nums {
+    transition-delay: 0.95s;
+  }
+  .at-depart__scene.is-in .at-depart__link {
+    transition-delay: 1.25s;
+  }
+}
+
+/* 「つくっている人」：はじめの理念は、ここで静かに */
+.at-about__lead {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.at-about__lead span {
+  display: block;
+}
+@media (min-width: 900px) {
+  .at-about__lead {
+    grid-column: 4 / 11;
+  }
+}
+/* 夜の章の Instagram（広島を走る写真の続き） */
+.at-ig {
+  margin-top: clamp(5rem, 9vw, 10rem);
+}
+.at-ig .ig {
+  margin-top: 0;
+}
+.at-ig .ig__item {
+  background: var(--sumi-2);
+}
+
+/* メニュー：シューズ研究所の下に、診断とくらべるへの近道 */
+.menu-sheet__list li:has(> .menu-sheet__quick) > a {
+  border-bottom: 0;
+  padding-bottom: 0.35rem;
+}
+.menu-sheet__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.menu-sheet__list .menu-sheet__quick a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-bottom: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
 }
