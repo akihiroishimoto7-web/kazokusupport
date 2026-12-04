@@ -19,7 +19,7 @@ export function SiteFooter() {
             {affiliateActive ? "一部のリンクはアフィリエイト広告を利用しています。" : null}
           </p>
         </div>
-        <nav className="site-footer__nav" aria-label="フッター">
+        <nav className="site-footer__nav" aria-label="フッター" data-placement="footer">
           <ul role="list">
             {mainNav.map((n) => (
               <li key={n.href}>

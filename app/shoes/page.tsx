@@ -77,7 +77,7 @@ export default async function ShoesPage() {
 
       {amebloEntries.length ? (
         <section className="wrap hub__section" aria-label="アメブロの新しい記事">
-          <AmebloList entries={amebloEntries} blogUrl={amebloUrl()} blogTitle={social.ameblo.title} heading="レビューと比較の新しい記事" />
+          <AmebloList entries={amebloEntries} blogUrl={amebloUrl()} blogTitle={social.ameblo.title} heading="レビューと比較の新しい記事" placement="shoes-hub" />
         </section>
       ) : null}
 

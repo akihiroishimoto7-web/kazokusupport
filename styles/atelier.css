@@ -1625,3 +1625,15 @@ main:has(> .at) + .site-footer {
   text-underline-offset: 0.3em;
   text-decoration-thickness: 1px;
 }
+
+/* アメブロの関連記事（シューズ・比較・セール） */
+.ameblo--related {
+  margin-top: 0;
+}
+.ameblo__lead {
+  margin: 0 0 0.5rem;
+  max-width: 40em;
+  font-size: var(--fs-sm, 0.875rem);
+  line-height: 1.9;
+  color: var(--ink-mute);
+}

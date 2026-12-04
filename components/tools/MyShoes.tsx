@@ -316,7 +316,7 @@ export function MyShoes({ catalog, amebloUrl, amebloTitle }: Props) {
           </label>
         </p>
         {amebloUrl ? (
-          <p className="spec-help">
+          <p className="spec-help" data-placement="my-shoes">
             セール情報と購入先のまとめは、運営者のアメブロ「
             <a href={amebloUrl} target="_blank" rel="noopener noreferrer">
               {amebloTitle}

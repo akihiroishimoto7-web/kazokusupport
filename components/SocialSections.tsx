@@ -60,16 +60,19 @@ export function AmebloList({
   blogTitle,
   heading = "研究所ブログの新しい記事",
   compact = false,
+  placement,
 }: {
   entries: AmebloEntry[];
   blogUrl: string | null;
   blogTitle: string;
   heading?: string;
   compact?: boolean;
+  /** 計測用の置き場所の名前 */
+  placement?: string;
 }) {
   if (!entries.length) return null;
   return (
-    <div className={`ameblo ${compact ? "ameblo--compact" : ""}`}>
+    <div className={`ameblo ${compact ? "ameblo--compact" : ""}`} data-placement={placement}>
       <p className="m-small-head">
         {heading}
         <span className="ameblo__src">アメブロ「{blogTitle}」より</span>
@@ -102,6 +105,59 @@ export function AmebloList({
         </p>
       ) : null}
       <p className="ameblo__note">アメブロの記事には、広告（Ameba Pick）を含むものがあります。</p>
+    </div>
+  );
+}
+
+/**
+ * アメブロの関連記事（シューズ・比較・セールのページ用）。
+ * data-placement は計測用：どの置き場所から読まれたかを outbound_click に添える。
+ */
+export function AmebloRelated({
+  entries,
+  blogUrl,
+  blogTitle,
+  heading,
+  note,
+  placement,
+  headingId,
+}: {
+  entries: { url: string; title: string; date: string }[];
+  blogUrl: string | null;
+  blogTitle: string;
+  heading: string;
+  note?: string;
+  placement: string;
+  headingId: string;
+}) {
+  if (!entries.length) return null;
+  return (
+    <div className="ameblo ameblo--related" data-placement={placement}>
+      <h2 id={headingId} className="hub__h2 ameblo__h">
+        {heading}
+      </h2>
+      <p className="ameblo__lead">{note ?? `運営者のアメブロ「${blogTitle}」の記事です。広告（Ameba Pick）を含む記事があります。`}</p>
+      <ul role="list" className="ameblo__list">
+        {entries.map((e) => (
+          <li key={e.url}>
+            <a href={e.url} target="_blank" rel="noopener noreferrer" className="ameblo__item">
+              <span className="ameblo__body">
+                <time className="ameblo__date" dateTime={e.date}>
+                  {formatDate(e.date)}
+                </time>
+                <span className="ameblo__title">{e.title}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {blogUrl ? (
+        <p className="ameblo__more">
+          <a href={blogUrl} target="_blank" rel="noopener noreferrer" className="m-link">
+            アメブロで読む
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }

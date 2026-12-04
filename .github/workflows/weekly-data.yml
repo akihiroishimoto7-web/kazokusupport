@@ -33,6 +33,9 @@ jobs:
       - run: npm run shoes:audit -- --write
       - run: npm run seo:audit -- --write
         continue-on-error: true
+      - name: Archive Ameblo entry list
+        run: npm run ameblo:archive
+        continue-on-error: true
       - run: npm run ameblo:drafts
       - run: npm run weekly:report
       # 関門：ここを通らなければ反映しない

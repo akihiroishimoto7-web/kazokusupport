@@ -5,7 +5,7 @@ import { publicShoes } from "@/content/shoes";
 import { brands } from "@/content/brands";
 import { buildMetadata } from "@/lib/seo";
 import { getAmebloEntries } from "@/lib/ameblo";
-import { linkEntries } from "@/lib/ameblo-match";
+import { isStaleDeal, linkEntries } from "@/lib/ameblo-match";
 import { amebloUrl, social } from "@/content/social";
 import { allModels, priceIndex } from "@/lib/shoe-db";
 import { generationPairs, modelPairSlug } from "@/lib/model-pairs";
@@ -20,7 +20,22 @@ export const metadata = buildMetadata({
 export const revalidate = 3600;
 
 export default async function ShoeFinderPage() {
-  const linked = linkEntries(await getAmebloEntries()).filter((e) => e.shoes.length || e.purposes.length);
+  // 結果に添える候補：古いセール記事を除き、シューズごと・用途ごとに新しいものを数件ずつ
+  const today = new Date().toISOString().slice(0, 10);
+  const pool = linkEntries(await getAmebloEntries(2000)).filter((e) => (e.shoes.length || e.purposes.length) && !isStaleDeal(e, today));
+  const keep = new Set<string>();
+  const take = (key: (e: (typeof pool)[number]) => string[]) => {
+    const count = new Map<string, number>();
+    for (const e of pool)
+      for (const k of key(e)) {
+        if ((count.get(k) ?? 0) >= 3) continue;
+        count.set(k, (count.get(k) ?? 0) + 1);
+        keep.add(e.url);
+      }
+  };
+  take((e) => e.shoes);
+  take((e) => e.purposes);
+  const linked = pool.filter((e) => keep.has(e.url)).map(({ title, url, date, shoes, purposes }) => ({ title, url, date, shoes, purposes }));
   const shoes = publicShoes();
   const brandNames = Object.fromEntries(brands.map((b) => [b.id, b.name]));
   const generationLinks = Object.fromEntries(

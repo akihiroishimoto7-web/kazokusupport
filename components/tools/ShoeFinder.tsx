@@ -273,7 +273,7 @@ function Result({
       </div>
 
       {blog.length && ameblo ? (
-        <div className="result__blog">
+        <div className="result__blog" data-placement="finder-result">
           <h2>もっとくわしく：研究所ブログ</h2>
           <p className="result__note">
             運営者のアメブロ「{ameblo.title}」から、候補のシューズや「{PURPOSE_LABEL[purpose]}」に関係する記事です。セール情報や広告（Ameba Pick）を含む記事があります。診断の順位には影響しません。
