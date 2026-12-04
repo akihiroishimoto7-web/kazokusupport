@@ -21,7 +21,7 @@ export const shoeKeywords: Record<string, string[]> = {
   "nike-revolution": ["Revolution", "レボリューション"],
   "nb-1080": ["1080"],
   "nb-880": ["880"],
-  "nb-rebel": ["Rebel", "レベル"],
+  "nb-rebel": ["Rebel", "レベル v", "レベルv", "フューエルセル レベル"],
   "hoka-clifton": ["Clifton", "クリフトン"],
   "hoka-bondi": ["Bondi", "ボンダイ"],
   "hoka-arahi": ["Arahi", "アラヒ"],
@@ -35,8 +35,15 @@ export const shoeKeywords: Record<string, string[]> = {
   "mizuno-wave-rider": ["WAVE RIDER", "ウエーブライダー", "ウェーブライダー"],
   "mizuno-wave-inspire": ["WAVE INSPIRE", "インスパイア"],
   "saucony-ride": ["Saucony RIDE", "サッカニー ライド", "ライド18", "ライド19"],
-  "saucony-guide": ["GUIDE", "ガイド"],
+  "saucony-guide": ["Saucony GUIDE", "サッカニー ガイド", "GUIDE 18", "GUIDE 19", "ガイド18", "ガイド19"],
   "saucony-endorphin-speed": ["ENDORPHIN SPEED", "エンドルフィン スピード", "エンドルフィンスピード"],
+};
+
+/** タイトルにこの言葉があれば、そのシューズとは結びつけない（名前の似た別モデル） */
+export const shoeExcludes: Record<string, string[]> = {
+  "nike-pegasus": ["プラス", "Plus", "トレイル", "Trail", "プレミアム", "Premium"],
+  "nike-vomero": ["Plus", "プラス"],
+  "hoka-clifton": ["CLIFTON PRO", "クリフトン プロ", "クリフトンプロ"],
 };
 
 /** サイトに登録していないモデルも、用途で結びつけるための言葉 */

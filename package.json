@@ -19,7 +19,8 @@
     "seo:audit": "node scripts/seo/audit.mjs",
     "weekly:report": "node scripts/ops/weekly-report.mjs",
     "qa:smoke": "node scripts/qa/smoke.mjs",
-    "qa:crawl": "node scripts/qa/crawl.mjs"
+    "qa:crawl": "node scripts/qa/crawl.mjs",
+    "ameblo:archive": "node scripts/ameblo/archive.mjs"
   },
   "engines": {
     "node": ">=20.9"

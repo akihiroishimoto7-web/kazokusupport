@@ -37,6 +37,7 @@
 - 情報を捏造しない。未確認の値は「未確認」「要確認」と表示し、推測で埋めない
 - 商品ページには必ず「買わなくていい理由」。アフィリエイトリンクには広告表記。紹介料で順位を変えない
 - Instagram は世界観のみ（商品・セール・アフィリエイトは扱わない）。アメブロは実用と収益。HPはその中心
+- **アメブロとの連携は継続的に洗練させる**（2026-12-04 運営者の指示。収益の柱）：仕組みと毎週の点検は `docs/ops/ameblo.md`
 - **本番公開は毎回最後までやる**（2026-11-25 運営者の指示）：確認（`npm run check`・`npx next build`・表示確認）→ PR → main へマージ → 本番（https://kazokusupport-u8zk.vercel.app）で表示を確認、まで自動で進めてよい。その回の依頼で運営者が「今回は公開しないで」などと明示した場合だけ、それに従う
 - それでも事前に承認が必要なもの（レベル2）：大幅なデザイン変更、有料サービスの契約、個人情報の取り扱い、取り消せない変更（ページ・URL・データの削除）、SNS・ブログへの投稿
 - 既存機能を壊さない：`npm run check` と `npx next build` を通す
@@ -49,6 +50,7 @@ npm run check                    # 型・内容の検証・テスト
 npx next build                   # 本番ビルド
 npm run shoes:collect            # 公式サイトから仕様・価格を収集（Playwright 必要）
 npm run shoes:audit -- --write   # データの点検 → docs/agent/QUEUE.md
+npm run ameblo:archive           # アメブロの記事一覧を記録 → data/ameblo/entries.json、点検 → docs/agent/AMEBLO.md
 npm run ameblo:drafts            # アメブロ記事の下書き → drafts/ameblo/
 npm run seo:audit -- --write     # SEO の点検 → docs/seo/report.md
 npm run weekly:report            # 週次レポート → docs/reports/

@@ -9,10 +9,14 @@
 | 施策 | 期待収益 | 人間の作業 | AI委任 | 測定方法 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | アメブロへ値下がりまとめを週1投稿（下書きは自動） | 高 | 週15分（確認・Pickリンク・投稿） | 一部（下書きまで） | Ameba Pick の報酬、`outbound_click`(ameblo) | 下書きあり：`drafts/ameblo/` |
-| GA4 でカスタム定義を登録（イベントの項目を見えるように） | 中（判断の材料） | 10分（1回） | 不可（管理画面） | GA4 の探索レポート | 手順：`docs/ops/analytics.md` |
+| GA4 でカスタム定義を登録（イベントの項目を見えるように。`placement` を追加） | 中（判断の材料） | 10分（1回） | 不可（管理画面） | GA4 の探索レポート | 手順：`docs/ops/analytics.md` |
 | Search Console の登録とサイトマップ送信 | 中 | 10分（1回） | 不可（管理画面） | 検索の表示回数・クリック | 手順：`docs/ops/analytics.md` |
 | 週次データ収集の自動化（GitHub Actions） | 中 | 3分（設定を1つ有効に） | 完全 | 週次 PR の作成 | ワークフローあり。設定の有効化待ち |
 | 収益の記録を毎月つける | — | 月10分 | 一部（数字を受け取って記入） | `data/revenue/log.csv` | 枠あり |
+
+## アメブロで書く候補（HP に関連記事が0件のシューズ。毎週 `docs/agent/AMEBLO.md` で更新）
+
+JOLT・Revolution・ARAHI・DURAMO・Adrenaline・Glycerin・WAVE INSPIRE・Saucony（RIDE・GUIDE・ENDORPHIN SPEED）。書くかどうか・いつ書くかは運営者が決める（投稿はレベル2）。
 
 ## 成長の候補（`docs/growth/strategy.md` の評価表から）
 

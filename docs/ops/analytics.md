@@ -8,7 +8,7 @@ GA4（測定ID `G-DMMCNRBP3E`、`content/analytics.ts`）で、次を記録し�
 | --- | --- |
 | ページ別アクセス数 | レポート → エンゲージメント → ページとスクリーン |
 | 商品リンクのクリック数 | イベント `outbound_click`（`link_kind` = rakuten / amazon / yahoo / official） |
-| アメブロへの送客 | イベント `outbound_click`（`link_kind` = ameblo）、`from_path` でどのページからか |
+| アメブロへの送客 | イベント `outbound_click`（`link_kind` = ameblo）、`from_path` でどのページから、`placement` でどの置き場所から（一覧は `docs/ops/ameblo.md`） |
 | アメブロからHPへの送客 | 集客 → トラフィック獲得（セッションの参照元 = ameblo）。下書き内のリンクには `utm_source=ameblo` |
 | 診断の開始率・完了率 | イベント `finder_start` と `finder_complete` の数 ÷ `/tools/shoe-finder` の表示回数 |
 | 診断結果から商品ページへの遷移率 | イベント `finder_result_click`（`link_type` = detail / compare / generation、`rank`、`shoe`）÷ `finder_complete` |
@@ -21,7 +21,7 @@ GA4（測定ID `G-DMMCNRBP3E`、`content/analytics.ts`）で、次を記録し�
 
 イベントの項目をレポートで見られるようにします。GA4 → 管理 → データの表示 → カスタム定義 → カスタムディメンションを作成（範囲はすべて「イベント」）。
 
-- `link_kind`、`link_domain`、`from_path`、`shoe`、`link_type`、`purpose`
+- `link_kind`、`link_domain`、`from_path`、`placement`、`shoe`、`link_type`、`purpose`
 
 ### 2. Search Console（10分）
 

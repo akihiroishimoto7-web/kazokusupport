@@ -12,7 +12,8 @@ import { getShoe, publicShoes } from "@/content/shoes";
 import { formatDate, formatYen } from "@/lib/format";
 import { articleJsonLd, buildMetadata } from "@/lib/seo";
 import { getAmebloEntries } from "@/lib/ameblo";
-import { linkEntries } from "@/lib/ameblo-match";
+import { linkEntries, relatedFor } from "@/lib/ameblo-match";
+import { AmebloRelated } from "@/components/SocialSections";
 import { amebloUrl, social } from "@/content/social";
 import type { Rating, Shoe } from "@/lib/types";
 import { currentModel, hasVerifiedSpecs, isIndexableShoe, previousModels, priceHistory, usesNonOfficial } from "@/lib/shoe-db";
@@ -89,7 +90,7 @@ export default async function ShoePage({ params }: Params) {
     current &&
       Object.values(shoe.specs).every((f) => f.value == null || f.source?.url === current.officialUrl),
   );
-  const blog = linkEntries(await getAmebloEntries()).filter((e) => e.shoes.includes(shoe.slug)).slice(0, 4);
+  const blog = relatedFor(linkEntries(await getAmebloEntries(2000)), [shoe.slug], new Date().toISOString().slice(0, 10), 5);
 
   return (
     <article className="shoe">
@@ -381,29 +382,15 @@ export default async function ShoePage({ params }: Params) {
 
           {blog.length ? (
             <section className="shoe__section" aria-labelledby="blog">
-              <h2 id="blog">研究所ブログの関連記事</h2>
-              <p className="spec-help" style={{ marginTop: 0, marginBottom: "0.75rem" }}>
-                運営者のアメブロ「{social.ameblo.title}」の記事です。セール情報や広告（Ameba Pick）を含む記事があります。
-              </p>
-              <ul role="list" className="ameblo__list">
-                {blog.map((e) => (
-                  <li key={e.url}>
-                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="ameblo__item">
-                      <span className="ameblo__body">
-                        <span className="ameblo__date">{e.date.replaceAll("-", ".")}</span>
-                        <span className="ameblo__title">{e.title}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {amebloUrl() ? (
-                <p className="ameblo__more">
-                  <a href={amebloUrl()!} target="_blank" rel="noopener noreferrer" className="m-link">
-                    アメブロで読む
-                  </a>
-                </p>
-              ) : null}
+              <AmebloRelated
+                entries={blog}
+                blogUrl={amebloUrl()}
+                blogTitle={social.ameblo.title}
+                heading={`${shoe.series}の記事（研究所ブログ）`}
+                note={`値下がりの記録、くらべた記事、履いた感想を、運営者のアメブロ「${social.ameblo.title}」に書いています。広告（Ameba Pick）を含む記事があります。価格を伝える記事は、45日を過ぎたらここには出しません。`}
+                placement="shoe-related"
+                headingId="blog"
+              />
             </section>
           ) : null}
 
@@ -441,7 +428,7 @@ export default async function ShoePage({ params }: Params) {
           <div className="shoe__aside-inner">
             <ShopLinks links={shoe.links} subject={`${brand.name} ${shoe.model ?? shoe.series}`} kind="search" />
             {amebloUrl() ? (
-              <div className="aside-blog">
+              <div className="aside-blog" data-placement="shoe-aside">
                 <p className="aside-blog__title">セール情報と、くわしい比較</p>
                 <p className="aside-blog__text">
                   値下がりしたモデルや、実際の購入先は、運営者のアメブロ「{social.ameblo.title}」でまとめています（広告を含みます）。
