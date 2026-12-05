@@ -117,6 +117,7 @@ for (const c of courses) {
     if (!fs.existsSync(path.join(root, "public", "gpx", c.route.gpx))) err(`${where}: GPX "${c.route.gpx}" がありません`);
     if (!fs.existsSync(path.join(root, "public", c.route.map.src))) err(`${where}: 地図 "${c.route.map.src}" がありません`);
   }
+  if (c.status === "guide" && (!c.itinerary?.legs.length || !c.itinerary.accessMaps.length || !c.sources.length)) err(`${where}: guide には経由地・案内図・出典が必要です`);
   if (c.status === "routed" && !c.route) err(`${where}: routed なのに route がありません`);
   for (const s of c.shoes) if (s.purpose && !purposeIds.includes(s.purpose)) err(`${where}: shoes の用途 "${s.purpose}" がありません`);
   if (c.status === "surveyed" && !c.runReport) warn(`${where}: 走って確認済みなのに runReport が空です`);

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params) {
   const s = courseStats(c);
   const dist = s ? `約${s.distanceKm.toFixed(1)}km（${ROUTE_KIND_LABEL[c.route!.kind]}）。` : "";
   return buildMetadata({
-    title: `${c.name}のランニングコース｜距離・高低差・アクセス`,
+    title: c.itinerary ? `${c.name}｜${c.itinerary.from.name}から${c.itinerary.to.name}へ（${c.itinerary.kind}）` : `${c.name}のランニングコース｜距離・高低差・アクセス`,
     description: `${c.catch}。${dist}${c.description.slice(0, 70)}`,
     path: `/courses/${c.slug}`,
     photo: c.photo,
@@ -70,6 +70,22 @@ export default async function CoursePage({ params }: Params) {
           <p className="cg-cover__area">広島市{c.area}</p>
           <h1 className="cg-cover__name">{c.name}</h1>
           <p className="cg-cover__catch">{c.catch}</p>
+          {c.itinerary ? (
+            <dl className="cg-journey">
+              <div>
+                <dt>出発</dt>
+                <dd>{c.itinerary.from.name}</dd>
+              </div>
+              <div>
+                <dt>到着</dt>
+                <dd>{c.itinerary.to.name}</dd>
+              </div>
+              <div>
+                <dt>ルート</dt>
+                <dd>{c.itinerary.kind}</dd>
+              </div>
+            </dl>
+          ) : null}
         </div>
       </header>
       {photo?.credit.kind === "licensed" ? (
@@ -133,6 +149,57 @@ export default async function CoursePage({ params }: Params) {
           <aside className="state-note">
             <p>このコースはまだ情報を調査中です。距離やルートは、確認できしだい掲載します。</p>
           </aside>
+        ) : null}
+
+        {c.itinerary?.closure ? (
+          <section className="cg-closure" aria-labelledby="closure">
+            <h2 className="cg-closure__h" id="closure">
+              通行規制
+            </h2>
+            <p>{c.itinerary.closure.text}</p>
+            <blockquote className="cg-closure__quote">
+              <p>「{c.itinerary.closure.quote}」</p>
+              <footer>
+                {c.itinerary.closure.source.url ? (
+                  <a href={c.itinerary.closure.source.url} target="_blank" rel="noopener noreferrer">
+                    {c.itinerary.closure.source.publisher}「{c.itinerary.closure.source.title}」
+                  </a>
+                ) : (
+                  c.itinerary.closure.source.title
+                )}
+                {c.itinerary.closure.source.checkedAt ? `（${formatDate(c.itinerary.closure.source.checkedAt)}確認）` : null}
+              </footer>
+            </blockquote>
+          </section>
+        ) : null}
+
+        {c.itinerary ? (
+          <section className="cg-section" aria-labelledby="itinerary">
+            <p className="eyebrow">道順</p>
+            <h2 className="cg-h2" id="itinerary">
+              {c.itinerary.from.name}から、{c.itinerary.to.name}へ
+            </h2>
+            <ol className="cg-legs">
+              {c.itinerary.legs.map((leg) => (
+                <li key={leg.title}>
+                  <p className="cg-legs__t">{leg.title}</p>
+                  <p className="cg-legs__d">{leg.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="cg-stats__note">{c.itinerary.notice}</p>
+            <h3 className="cg-h3">広島市の登山口の案内図</h3>
+            <ul role="list" className="cg-maps">
+              {c.itinerary.accessMaps.map((m) => (
+                <li key={m.url}>
+                  <a href={m.url} target="_blank" rel="noopener noreferrer">
+                    {m.name}
+                    <span className="cg-maps__kind">{m.url.endsWith(".pdf") ? "PDF" : "画像"}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
 
         {/* 地図 */}

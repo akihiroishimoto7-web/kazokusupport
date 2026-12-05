@@ -288,13 +288,26 @@ export type Course = {
   description: string;
   /**
    * outline  … 場所の紹介のみ
+   * guide    … 出典付きの経由地案内（GPX未確認）
    * routed   … 地図データから想定ルートを作成（現地未走）
    * surveyed … 運営者が実際に走って確認
    * draft    … 非公開
    */
-  status: "outline" | "routed" | "surveyed" | "draft";
+  status: "outline" | "guide" | "routed" | "surveyed" | "draft";
   photo?: string;
   route?: CourseRoute;
+  /** 出典つきの道順（軌跡を確かめる前の案内）。出発・到着・片道を表紙に、規制と道順を本文に出す */
+  itinerary?: {
+    from: { name: string; note?: string };
+    to: { name: string; note?: string };
+    kind: "片道";
+    /** 通行規制（出典の原文を引用し、確認日を添える） */
+    closure?: { text: string; quote: string; source: Source };
+    legs: { title: string; text: string }[];
+    /** 軌跡・距離を載せていない理由など */
+    notice: string;
+    accessMaps: { name: string; url: string }[];
+  };
   /** コースの特徴・魅力 */
   features: string[];
   /** 夏場・夜間などの注意点 */
