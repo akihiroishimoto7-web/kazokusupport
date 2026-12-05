@@ -16,6 +16,14 @@
       "priceJpy": 15840,
       "regularPriceJpy": 19800,
       "onSale": true
+    },
+    {
+      "date": "2026-12-05",
+      "store": "official",
+      "url": "https://brooksrunning.co.jp/products/brm4933-blk",
+      "priceJpy": 19800,
+      "regularPriceJpy": 19800,
+      "onSale": false
     }
   ]
 }
