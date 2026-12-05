@@ -13,19 +13,19 @@
       "value": 297,
       "size": "メンズサイズ28cm",
       "evidence": "重量：約297g（メンズサイズ28cm）",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-05"
     },
     "dropMm": {
       "value": 10,
       "evidence": "オフセット：10mm",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-05"
     }
   },
-  "checkedAt": "2026-11-28",
+  "checkedAt": "2026-12-05",
   "officialPrice": {
     "priceJpy": 16500,
     "regularPriceJpy": 16500,
     "onSale": false,
-    "checkedAt": "2026-11-28"
+    "checkedAt": "2026-12-05"
   }
 }

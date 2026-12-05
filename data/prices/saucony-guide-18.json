@@ -16,6 +16,14 @@
       "priceJpy": 8580,
       "regularPriceJpy": 21450,
       "onSale": true
+    },
+    {
+      "date": "2026-12-05",
+      "store": "official",
+      "url": "https://saucony.jp/products/mens-guide-18-n02",
+      "priceJpy": 12870,
+      "regularPriceJpy": 21450,
+      "onSale": true
     }
   ]
 }
