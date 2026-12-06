@@ -43,3 +43,14 @@ GA4 のイベント `outbound_click`（`link_kind` = `ameblo`）。`placement` �
 - 紹介料や Pick の有無で、診断の順位・比較の結論を変えない
 - 古い価格を、いまの価格のように見せない
 - 「今だけ」「急いで」などの煽り。広告を含むことは、置き場所ごとに必ず書く
+
+## アメブロ → HP の流入を測る（UTM、2026-12-06〜）
+
+アメブロの記事から HP へのリンクには、流入元を識別する印（UTM）を付ける。サイト全体の前週比ではなく、1記事・1リンク・1指標で判定する。
+
+- 形：`https://kazokusupport-u8zk.vercel.app<ページ>?utm_source=ameblo&utm_medium=referral&utm_campaign=ameblo_<記事の内容>_<記事の日付MMDD>`
+- 第1号：記事「【約41％OFF】ニューバランス FuelCell Rebel v5が9,989円！」（2026-11-29、entry-12985996230）→ `https://kazokusupport-u8zk.vercel.app/shoes/nb-rebel?utm_source=ameblo&utm_medium=referral&utm_campaign=ameblo_rebel_v5_1129`
+- 記事への追記は運営者が行う（ブログへの投稿・編集はレベル2）。追記した日を `docs/growth/experiments.md` に書く
+- 判定：GA4 の「集客 → トラフィック獲得」で、ディメンションを「セッションのキャンペーン」にし、上の campaign のセッション数を7日後・14日後に見る（その画面のスクショか CSV）。週次 CSV は流入の大分類だけなので、これだけでは判定できない
+- 自動ブラウザ（本番の見張り・CI）は計測しないので（2026-12-06〜）、数字はほぼ人の訪問。運営者自身の確認クリックは1回まで、その分は差し引く
+- 検索は Search Console のページ別の表示・クリック、収益は Ameba Pick の確定報酬で、別々に見る
