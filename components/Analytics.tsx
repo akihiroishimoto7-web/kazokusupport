@@ -32,6 +32,7 @@ export function classifyOutbound(href: string): string | null {
 /**
  * Google アナリティクス 4。測定IDがあるときだけ読み込みます。
  * App Router のページ移動でも page_view を送り、外部リンクのクリックを outbound_click として記録します。
+ * 自動操作のブラウザ（本番の見張り・CI の表示確認。navigator.webdriver が真）は計測しない。
  */
 export function Analytics({ id }: { id: string }) {
   const pathname = usePathname();
@@ -69,7 +70,7 @@ export function Analytics({ id }: { id: string }) {
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${id}');`}
+        {`if(!navigator.webdriver){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${id}');}`}
       </Script>
     </>
   );
