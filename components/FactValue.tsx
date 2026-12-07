@@ -9,10 +9,12 @@ type Props<T> = {
   emptyText?: string;
   /** 出典と注記を省いた、一覧向けの短い表示（出典はページ下部にまとめて表示する場合） */
   compact?: boolean;
+  /** 出典と注記を、値の下の「出典」の開閉にしまう（スマートフォンで値を先に読ませるため） */
+  disclose?: boolean;
 };
 
 /** 確認状態つきの値を表示します。未確認の値は推測で埋めず、そのまま「未確認」と表示します */
-export function FactValue<T>({ fact, format, emptyText, compact }: Props<T>) {
+export function FactValue<T>({ fact, format, emptyText, compact, disclose }: Props<T>) {
   const state = factState(fact);
   if (state === "unknown") {
     return (
@@ -27,20 +29,37 @@ export function FactValue<T>({ fact, format, emptyText, compact }: Props<T>) {
     <span className={`fact fact--${state}`}>
       <span className="fact__value">{text}</span>
       {state === "unverified" ? <Badge tone="unverified">{FACT_LABEL.unverified}</Badge> : null}
-      {fact.source && !compact ? (
-        <span className="fact__source">
-          出典：
-          {fact.source.url ? (
-            <a href={fact.source.url} target="_blank" rel="noopener noreferrer">
-              {fact.source.title}
-            </a>
-          ) : (
-            fact.source.title
-          )}
-          {fact.source.checkedAt ? `（${formatDate(fact.source.checkedAt)}確認）` : null}
-        </span>
+      {!compact && (fact.source || fact.note) ? (
+        disclose ? (
+          <details className="fact__more">
+            <summary>出典</summary>
+            {fact.source ? <Source fact={fact} /> : null}
+            {fact.note ? <span className="fact__note">{fact.note}</span> : null}
+          </details>
+        ) : (
+          <>
+            {fact.source ? <Source fact={fact} /> : null}
+            {fact.note ? <span className="fact__note">{fact.note}</span> : null}
+          </>
+        )
       ) : null}
-      {fact.note && !compact ? <span className="fact__note">{fact.note}</span> : null}
+    </span>
+  );
+}
+
+function Source<T>({ fact }: { fact: Fact<T> }) {
+  const src = fact.source!;
+  return (
+    <span className="fact__source">
+      出典：
+      {src.url ? (
+        <a href={src.url} target="_blank" rel="noopener noreferrer">
+          {src.title}
+        </a>
+      ) : (
+        src.title
+      )}
+      {src.checkedAt ? `（${formatDate(src.checkedAt)}確認）` : null}
     </span>
   );
 }

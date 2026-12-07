@@ -1770,3 +1770,103 @@ main:has(> .at) + .site-footer {
   letter-spacing: 0.08em;
   color: var(--ink-mute);
 }
+
+/* ---------------------------------------------------------------- シューズのページ：値を先に、出典は開いて読む（2026-12-07） */
+.fact__more {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  color: var(--ink-mute);
+  line-height: 1.7;
+}
+.fact__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-block: -0.6rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+.fact__more > summary::-webkit-details-marker {
+  display: none;
+}
+.fact__more > summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.fact__more[open] > summary::after {
+  transform: translateY(0.1rem) rotate(-135deg);
+}
+.fact__more[open] > summary {
+  margin-bottom: 0;
+}
+.fact__more .fact__source,
+.fact__more .fact__note {
+  display: block;
+  margin-top: 0.15rem;
+}
+.shoe__quiet p {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+}
+
+/* 似たシューズとくらべる：スマートフォンでは横に流さず、1足ずつ縦に積む */
+@media (max-width: 40rem) {
+  .table-wrap--stack {
+    overflow: visible;
+  }
+  .table-wrap--stack table {
+    min-width: 0;
+  }
+  .table-wrap--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .table-wrap--stack tbody tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 1.25rem;
+    padding: 0.9rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .table-wrap--stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .table-wrap--stack tbody tr > * {
+    padding: 0;
+    border: 0;
+  }
+  .table-wrap--stack th[scope="row"] {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    white-space: normal;
+  }
+  .table-wrap--stack .compare__catch {
+    grid-column: 1 / -1;
+    margin: 0.2rem 0 0.4rem;
+    color: var(--ink-soft);
+  }
+  .table-wrap--stack tbody tr.is-current {
+    background: var(--moss-tint);
+  }
+  .table-wrap--stack tbody tr.is-current > * {
+    background: none;
+  }
+  .table-wrap--stack td[data-label]::before {
+    content: attr(data-label) "　";
+    font-size: var(--fs-xs);
+    color: var(--ink-mute);
+  }
+}
