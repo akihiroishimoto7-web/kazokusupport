@@ -49,7 +49,12 @@ export async function generateMetadata({ params }: Params) {
   });
 }
 
-const RATING_LABEL = { cushion: "クッション性", stability: "安定性", response: "反発性", fit: "フィット感" } as const;
+const RATING_LABEL = {
+  cushion: "クッション性",
+  stability: "安定性",
+  response: "反発性",
+  fit: "フィット感",
+} as const;
 
 function RatingRow({ label, r }: { label: string; r: Rating }) {
   return (
@@ -86,10 +91,8 @@ export default async function ShoePage({ params }: Params) {
   const current = currentModel(shoe.slug);
   const previous = previousModels(shoe.slug);
   // 仕様がすべて現行モデルの公式ページ（同じ出典）なら、出典は表の下に1回だけ出す
-  const specCompact = Boolean(
-    current &&
-      Object.values(shoe.specs).every((f) => f.value == null || f.source?.url === current.officialUrl),
-  );
+  const unrated = (Object.keys(RATING_LABEL) as (keyof typeof RATING_LABEL)[]).every((k) => !shoe.ratings[k].score);
+  const specCompact = Boolean(current && Object.values(shoe.specs).every((f) => f.value == null || f.source?.url === current.officialUrl));
   const blog = relatedFor(linkEntries(await getAmebloEntries(2000)), [shoe.slug], new Date().toISOString().slice(0, 10), 5);
 
   return (
@@ -119,7 +122,13 @@ export default async function ShoePage({ params }: Params) {
           <p className="shoe__catch serif">{shoe.catch}</p>
           <p className="shoe__status">
             {isOutline ? (
-              <Badge tone="planned">{shoe.model && shoe.checkedAt ? (current && usesNonOfficial(current) ? "販売店・メディアの情報を確認" : "公式情報の一部を確認") : "シリーズ概要・スペック調査中"}</Badge>
+              <Badge tone="planned">
+                {shoe.model && shoe.checkedAt
+                  ? current && usesNonOfficial(current)
+                    ? "販売店・メディアの情報を確認"
+                    : "公式情報の一部を確認"
+                  : "シリーズ概要・スペック調査中"}
+              </Badge>
             ) : (
               <Badge tone="verified">レビュー</Badge>
             )}
@@ -175,7 +184,7 @@ export default async function ShoePage({ params }: Params) {
               <div>
                 <dt>日本国内の公式価格（税込）</dt>
                 <dd>
-                  <FactValue fact={shoe.specs.priceJpy} format={formatYen} compact={specCompact} />
+                  <FactValue fact={shoe.specs.priceJpy} format={formatYen} compact={specCompact} disclose />
                 </dd>
               </div>
               <div>
@@ -183,6 +192,7 @@ export default async function ShoePage({ params }: Params) {
                 <dd>
                   <FactValue
                     compact={specCompact}
+                    disclose
                     fact={shoe.specs.weightG}
                     format={(v) => `${v}g${shoe.specs.weightG.size ? `（${shoe.specs.weightG.size}）` : ""}`}
                   />
@@ -191,19 +201,19 @@ export default async function ShoePage({ params }: Params) {
               <div>
                 <dt>ヒールの厚さ</dt>
                 <dd>
-                  <FactValue fact={shoe.specs.stackHeelMm} format={(v) => `${v}mm`} compact={specCompact} />
+                  <FactValue fact={shoe.specs.stackHeelMm} format={(v) => `${v}mm`} compact={specCompact} disclose />
                 </dd>
               </div>
               <div>
                 <dt>フォアフットの厚さ</dt>
                 <dd>
-                  <FactValue fact={shoe.specs.stackForefootMm} format={(v) => `${v}mm`} compact={specCompact} />
+                  <FactValue fact={shoe.specs.stackForefootMm} format={(v) => `${v}mm`} compact={specCompact} disclose />
                 </dd>
               </div>
               <div>
                 <dt>ドロップ</dt>
                 <dd>
-                  <FactValue fact={shoe.specs.dropMm} format={(v) => `${v}mm`} compact={specCompact} />
+                  <FactValue fact={shoe.specs.dropMm} format={(v) => `${v}mm`} compact={specCompact} disclose />
                 </dd>
               </div>
             </dl>
@@ -214,7 +224,8 @@ export default async function ShoePage({ params }: Params) {
                   <a href={current.officialUrl} target="_blank" rel="noopener noreferrer">
                     {current.pageTitle}
                   </a>
-                  （{formatDate(current.checkedAt)}確認）。価格は公式オンラインストアの通常価格（税込）で、セール時は変わります。「未確認」は公式ページに記載が見つからなかった項目です。
+                  （{formatDate(current.checkedAt)}
+                  確認）。価格は公式オンラインストアの通常価格（税込）で、セール時は変わります。「未確認」は公式ページに記載が見つからなかった項目です。
                 </p>
                 <details>
                   <summary>{usesNonOfficial(current) ? "出典の記載（原文）" : "公式ページの記載（原文）"}</summary>
@@ -235,16 +246,6 @@ export default async function ShoePage({ params }: Params) {
 
           {current ? <PriceHistory model={current} history={priceHistory(current.id)} /> : null}
           {previous.length ? <PreviousModels current={current} previous={previous} brandName={brand.name} /> : null}
-
-          <section className="shoe__section" aria-labelledby="ratings">
-            <h2 id="ratings">履き心地の評価</h2>
-            <dl className="ratings">
-              {(Object.keys(RATING_LABEL) as (keyof typeof RATING_LABEL)[]).map((k) => (
-                <RatingRow key={k} label={RATING_LABEL[k]} r={shoe.ratings[k]} />
-              ))}
-            </dl>
-            <p className="spec-help">実際に履くか、十分な調査ができるまでは評価をつけません。評価には、履いたものか調査にもとづくものかを必ず併記します。</p>
-          </section>
 
           <section className="shoe__section shoe__fit" aria-labelledby="who">
             <h2 id="who" className="sr-only">
@@ -296,33 +297,56 @@ export default async function ShoePage({ params }: Params) {
             </section>
           )}
 
-          <section className="shoe__section two-voices" aria-labelledby="voices">
-            <h2 id="voices">履いた感想と、調べたこと</h2>
-            <div className="voice voice--worn">
-              <p className="voice__label">運営者が実際に履いた感想</p>
-              {shoe.worn ? (
-                <>
-                  <p>{shoe.worn.summary}</p>
-                  <p className="voice__meta">
-                    {shoe.worn.period ? `期間：${shoe.worn.period}　` : null}
-                    {shoe.worn.distanceKm ? `走行距離：約${shoe.worn.distanceKm}km　` : null}
-                    {shoe.worn.size ? `サイズ：${shoe.worn.size}` : null}
-                  </p>
-                </>
-              ) : (
-                <p className="voice__empty">まだ履いていません。履いたら、ここに書きます。</p>
-              )}
-            </div>
-            <div className="voice voice--research">
-              <p className="voice__label">第三者のレビュー・公式情報を調べたこと</p>
-              {shoe.research ? <p>{shoe.research.summary}</p> : <p className="voice__empty">調査中です。</p>}
-            </div>
-          </section>
+          {unrated && !shoe.worn && !shoe.research ? (
+            <section className="shoe__section shoe__quiet" aria-labelledby="voices">
+              <h2 id="voices">履いた感想と評価</h2>
+              <p>
+                まだ履いていません。履き心地の評価は、実際に履くか、十分に調べられるまでつけません。つけるときは、履いたものか、調べたものかを書き添えます。
+              </p>
+            </section>
+          ) : (
+            <>
+              <section className="shoe__section" aria-labelledby="ratings">
+                <h2 id="ratings">履き心地の評価</h2>
+                <dl className="ratings">
+                  {(Object.keys(RATING_LABEL) as (keyof typeof RATING_LABEL)[]).map((k) => (
+                    <RatingRow key={k} label={RATING_LABEL[k]} r={shoe.ratings[k]} />
+                  ))}
+                </dl>
+                <p className="spec-help">
+                  実際に履くか、十分な調査ができるまでは評価をつけません。評価には、履いたものか調査にもとづくものかを必ず併記します。
+                </p>
+              </section>
+
+              <section className="shoe__section two-voices" aria-labelledby="voices">
+                <h2 id="voices">履いた感想と、調べたこと</h2>
+                <div className="voice voice--worn">
+                  <p className="voice__label">運営者が実際に履いた感想</p>
+                  {shoe.worn ? (
+                    <>
+                      <p>{shoe.worn.summary}</p>
+                      <p className="voice__meta">
+                        {shoe.worn.period ? `期間：${shoe.worn.period}　` : null}
+                        {shoe.worn.distanceKm ? `走行距離：約${shoe.worn.distanceKm}km　` : null}
+                        {shoe.worn.size ? `サイズ：${shoe.worn.size}` : null}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="voice__empty">まだ履いていません。履いたら、ここに書きます。</p>
+                  )}
+                </div>
+                <div className="voice voice--research">
+                  <p className="voice__label">第三者のレビュー・公式情報を調べたこと</p>
+                  {shoe.research ? <p>{shoe.research.summary}</p> : <p className="voice__empty">調査中です。</p>}
+                </div>
+              </section>
+            </>
+          )}
 
           {similar.length ? (
             <section className="shoe__section" aria-labelledby="compare">
               <h2 id="compare">似たシューズとくらべる</h2>
-              <div className="table-wrap" tabIndex={0}>
+              <div className="table-wrap table-wrap--stack" tabIndex={0}>
                 <table className="compare">
                   <thead>
                     <tr>
@@ -344,9 +368,13 @@ export default async function ShoePage({ params }: Params) {
                             </Link>
                           )}
                         </th>
-                        <td>{s.catch}</td>
-                        <td>{s.specs.priceJpy.value ? formatYen(s.specs.priceJpy.value) : <span className="muted">未確認</span>}</td>
-                        <td>{s.specs.weightG.value ? `${s.specs.weightG.value}g` : <span className="muted">未確認</span>}</td>
+                        <td className="compare__catch">{s.catch}</td>
+                        <td data-label="価格">
+                          {s.specs.priceJpy.value ? formatYen(s.specs.priceJpy.value) : <span className="muted">未確認</span>}
+                        </td>
+                        <td data-label="重量">
+                          {s.specs.weightG.value ? `${s.specs.weightG.value}g` : <span className="muted">未確認</span>}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -362,7 +390,8 @@ export default async function ShoePage({ params }: Params) {
                 {genPair ? (
                   <li>
                     <Link href={`/shoes/models/${modelPairSlug(genPair.newer, genPair.older)}`}>
-                      <span className="latin">{genPair.older.name}</span> と <span className="latin">{genPair.newer.name}</span> の違い（前のモデルとの比較）
+                      <span className="latin">{genPair.older.name}</span> と <span className="latin">{genPair.newer.name}</span>{" "}
+                      の違い（前のモデルとの比較）
                     </Link>
                   </li>
                 ) : null}
@@ -420,7 +449,10 @@ export default async function ShoePage({ params }: Params) {
                 でご確認ください。
               </p>
             )}
-            <p className="muted">最終確認日：{shoe.checkedAt ? formatDate(shoe.checkedAt) : "未確認"}</p>
+            <p className="muted">
+              最終確認日：
+              {shoe.checkedAt ? formatDate(shoe.checkedAt) : "未確認"}
+            </p>
           </section>
         </div>
 
@@ -431,7 +463,8 @@ export default async function ShoePage({ params }: Params) {
               <div className="aside-blog" data-placement="shoe-aside">
                 <p className="aside-blog__title">セール情報と、くわしい比較</p>
                 <p className="aside-blog__text">
-                  値下がりしたモデルや、実際の購入先は、運営者のアメブロ「{social.ameblo.title}」でまとめています（広告を含みます）。
+                  値下がりしたモデルや、実際の購入先は、運営者のアメブロ「
+                  {social.ameblo.title}」でまとめています（広告を含みます）。
                 </p>
                 <a href={blog[0]?.url ?? amebloUrl()!} target="_blank" rel="noopener noreferrer" className="m-link">
                   {blog[0] ? "関連する記事を読む" : "アメブロを見る"} <Arrow />
