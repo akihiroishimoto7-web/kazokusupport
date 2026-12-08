@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-05T21:15:05.996Z",
+  "ranAt": "2026-12-08T07:10:31.326Z",
   "results": [
     {
       "id": "nike-pegasus-42",
@@ -13,13 +13,10 @@
     },
     {
       "id": "nike-pegasus-41",
-      "ok": true,
-      "missing": [
-        "stackHeelMm",
-        "stackForefootMm"
-      ],
+      "ok": false,
+      "missing": [],
       "notes": [],
-      "summary": "297g / drop 10mm / ¥16500"
+      "error": "HTTP 404"
     },
     {
       "id": "nike-vomero-18",
