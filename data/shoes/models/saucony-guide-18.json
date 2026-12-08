@@ -13,29 +13,29 @@
       "value": 272,
       "size": null,
       "evidence": "重量: / 272g",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     },
     "dropMm": {
       "value": 6,
       "evidence": "オフセット: / 6mm（35mm/29mm)",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     },
     "stackHeelMm": {
       "value": 35,
       "evidence": "オフセット: / 6mm（35mm/29mm)",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     },
     "stackForefootMm": {
       "value": 29,
       "evidence": "オフセット: / 6mm（35mm/29mm)",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     }
   },
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-08",
   "officialPrice": {
     "priceJpy": 12870,
     "regularPriceJpy": 21450,
     "onSale": true,
-    "checkedAt": "2026-12-05"
+    "checkedAt": "2026-12-08"
   }
 }

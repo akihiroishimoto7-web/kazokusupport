@@ -24,6 +24,14 @@
       "priceJpy": 20900,
       "regularPriceJpy": 20900,
       "onSale": false
+    },
+    {
+      "date": "2026-12-08",
+      "store": "official",
+      "url": "https://saucony.jp/products/mens-guide-19",
+      "priceJpy": 20900,
+      "regularPriceJpy": 20900,
+      "onSale": false
     }
   ]
 }

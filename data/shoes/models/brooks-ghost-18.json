@@ -13,19 +13,19 @@
       "value": 290,
       "size": "27cm",
       "evidence": "重さ : 290g (27cm)",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     },
     "dropMm": {
       "value": 10,
       "evidence": "ミッドソールドロップ : 10mm",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     }
   },
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-08",
   "officialPrice": {
     "priceJpy": 19800,
     "regularPriceJpy": 19800,
     "onSale": false,
-    "checkedAt": "2026-12-05"
+    "checkedAt": "2026-12-08"
   }
 }
