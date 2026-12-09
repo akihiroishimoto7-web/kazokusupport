@@ -1,6 +1,6 @@
 # 作業キュー（自動生成）
 
-> `npm run shoes:audit -- --write` で作り直します。最終生成: 2026-12-08
+> `npm run shoes:audit -- --write` で作り直します。最終生成: 2026-12-09
 
 - 現行モデルの公式仕様があるシリーズ: **24 / 26**
 - 登録モデル数: 35（現行 24・前の世代 11）
@@ -12,14 +12,14 @@
 
 ## やること（優先度順。P1 が最優先）
 
-- [ ] P1［収集］brooks-adrenaline-gts-24: 前回の収集が失敗（HTTP 404）。URLが変わっていないか確認
-- [ ] P1［収集］brooks-adrenaline-gts-25: 前回の収集が失敗（HTTP 404）。URLが変わっていないか確認
-- [ ] P1［収集］brooks-ghost-17: 前回の収集が失敗（HTTP 404）。URLが変わっていないか確認
-- [ ] P1［収集］brooks-glycerin-22: 前回の収集が失敗（HTTP 404）。URLが変わっていないか確認
-- [ ] P1［収集］brooks-glycerin-23: 前回の収集が失敗（HTTP 404）。URLが変わっていないか確認
-- [ ] P1［収集］nike-pegasus-41: 前回の収集が失敗（HTTP 404）。URLが変わっていないか確認
 - [ ] P2［収集］asics-jolt: 現行モデル未登録（asics は自動取得が拒否される: www.asics.com が 403（ボット対策））。公式ページを手作業で確認して data/shoes/models に追加するか、取得方法を見直す
+- [ ] P2［収集］brooks-adrenaline-gts-24: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。公式に残っていなければ、targets.json から外すか検討
+- [ ] P2［収集］brooks-adrenaline-gts-25: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。後継モデルの発売を確認し、あれば targets.json に current で追加、これは previous に
+- [ ] P2［収集］brooks-ghost-17: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。公式に残っていなければ、targets.json から外すか検討
+- [ ] P2［収集］brooks-glycerin-22: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。公式に残っていなければ、targets.json から外すか検討
+- [ ] P2［収集］brooks-glycerin-23: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。後継モデルの発売を確認し、あれば targets.json に current で追加、これは previous に
 - [ ] P2［収集］nb-880: 現行モデル未登録（newbalance は自動取得が拒否される: www.newbalance.jp が 502（上流エラー））。公式ページを手作業で確認して data/shoes/models に追加するか、取得方法を見直す
+- [ ] P2［収集］nike-pegasus-41: 公式ストアに商品ページがない（2026-12-08 から）。サイトでは「掲載なし」と表示中。公式に残っていなければ、targets.json から外すか検討
 - [ ] P3［仕様］adidas-adizero-duramo-sl-2: dropMm が公式ページに見つからない（記載がないなら対応不要。別ページ・カタログに記載がないか確認）
 - [ ] P3［仕様］adidas-adizero-duramo-sl-2: weightG が公式ページに見つからない（記載がないなら対応不要。別ページ・カタログに記載がないか確認）
 - [ ] P3［仕様］asics-gel-nimbus-28: dropMm が公式ページに見つからない（記載がないなら対応不要。別ページ・カタログに記載がないか確認）

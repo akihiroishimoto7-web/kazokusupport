@@ -21,10 +21,13 @@ export const previousModels = (series: string) => modelsOf(series).filter((m) =>
 export const getModel = (id: string) => db.models.find((m) => m.id === id) ?? null;
 export const priceHistory = (id: string): PriceObservation[] => db.prices[id] ?? [];
 
-/** 公式ストアでの割引率（%）。通常価格が分からなければ null */
+/** 公式ストアの商品ページが見つからなくなったモデル（価格は過去の記録としてだけ扱う） */
+export const isOffStore = (m: ShoeModel): boolean => m.officialListing?.status === "gone";
+
+/** 公式ストアでの割引率（%）。通常価格が分からない、または公式ストアに掲載がなければ null */
 export function discountRate(m: ShoeModel): number | null {
   const p = m.officialPrice;
-  if (!p || !p.onSale || !p.regularPriceJpy) return null;
+  if (!p || !p.onSale || !p.regularPriceJpy || isOffStore(m)) return null;
   return Math.round((1 - p.priceJpy / p.regularPriceJpy) * 100);
 }
 
@@ -32,6 +35,7 @@ export function discountRate(m: ShoeModel): number | null {
 export function lowestOfficialPrice(series: string): { model: ShoeModel; priceJpy: number } | null {
   let best: { model: ShoeModel; priceJpy: number } | null = null;
   for (const m of modelsOf(series)) {
+    if (isOffStore(m)) continue;
     const p = m.officialPrice?.priceJpy;
     if (p && (!best || p < best.priceJpy)) best = { model: m, priceJpy: p };
   }
@@ -47,7 +51,10 @@ const BRAND_STORE: Record<string, string> = {
 };
 
 export function modelSource(m: ShoeModel): Source {
-  return { title: `${m.pageTitle}`, url: m.officialUrl, publisher: BRAND_STORE[m.brand] ?? "メーカー公式サイト", checkedAt: m.checkedAt };
+  const publisher = BRAND_STORE[m.brand] ?? "メーカー公式サイト";
+  // 商品ページが見つからなくなったら、出典名と確認日は残し、行き先のないリンクは出さない
+  if (isOffStore(m)) return { title: `${m.pageTitle}（現在は公式ストアに掲載なし）`, publisher, checkedAt: m.checkedAt };
+  return { title: `${m.pageTitle}`, url: m.officialUrl, publisher, checkedAt: m.checkedAt };
 }
 
 
@@ -83,7 +90,9 @@ export function withModelData(shoe: Shoe): Shoe {
           note:
             m.officialPrice!.kind === "msrp"
               ? `メーカー希望小売価格（税込）。${SOURCE_TYPE_LABEL[m.officialPrice!.sourceType ?? "official"]}「${m.officialPrice!.evidence ?? ""}」`
-              : "メーカー公式オンラインストアの通常価格（税込）。セール時は変わります",
+              : isOffStore(m)
+                ? `メーカー公式オンラインストアの通常価格（税込、${formatDot(m.officialPrice!.checkedAt)}の記録）。${formatDot(m.officialListing!.checkedAt)}の確認では、公式ストアに商品ページが見つかりません`
+                : "メーカー公式オンラインストアの通常価格（税込）。セール時は変わります",
         }
       : shoe.specs.priceJpy;
   const source = modelSource(m);
@@ -103,9 +112,12 @@ export function withModelData(shoe: Shoe): Shoe {
     },
     // 古い世代の出典は外し、現行モデルの公式ページを先頭に
     sources: [source, ...(sameModel ? shoe.sources.filter((s) => s.url !== source.url) : [])],
-    links: { ...shoe.links, rakuten: query, amazon: query, yahoo: query, official: m.officialUrl },
+    // 公式ストアの商品ページが見つからないモデルには、公式ストアへのリンクを出さない
+    links: { ...shoe.links, rakuten: query, amazon: query, yahoo: query, official: isOffStore(m) ? undefined : m.officialUrl },
   };
 }
+
+const formatDot = (iso: string) => iso.replaceAll("-", ".");
 
 const unknownFact = (): Fact<number> => ({ value: null, verified: false });
 
@@ -124,7 +136,8 @@ export const isIndexableShoe = (shoe: Shoe) => shoe.status === "review" || (shoe
 export function priceIndex(): Record<string, { model: string; priceJpy: number; lifecycle: "current" | "previous"; onSale: boolean; checkedAt: string }[]> {
   const out: ReturnType<typeof priceIndex> = {};
   for (const m of db.models) {
-    if (!m.officialPrice) continue;
+    // 公式ストアに掲載のないモデルの価格は、予算の判定に使わない
+    if (!m.officialPrice || isOffStore(m)) continue;
     (out[m.series] ??= []).push({
       model: m.name,
       priceJpy: m.officialPrice.priceJpy,
