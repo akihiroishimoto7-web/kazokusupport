@@ -145,3 +145,9 @@ export function regularFromSaleText(rawText, price) {
   const regular = Number(m[1].replaceAll(",", ""));
   return regular > price ? regular : null;
 }
+
+/** 公式ストアの商品ページが見つからなかったことを記録する（最初の日は残す） */
+export function markGone(model, today) {
+  const since = model.officialListing?.status === "gone" ? model.officialListing.since : today;
+  return { ...model, officialListing: { status: "gone", since, checkedAt: today } };
+}

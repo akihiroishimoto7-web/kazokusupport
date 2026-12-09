@@ -9,7 +9,7 @@ import { getShoe } from "@/content/shoes";
 import { amebloUrl, social } from "@/content/social";
 import { formatDate, formatYen } from "@/lib/format";
 import { articleJsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { allModels, discountRate } from "@/lib/shoe-db";
+import { allModels, discountRate, isOffStore } from "@/lib/shoe-db";
 import { crossNotes, curatedPairs, generationNotes, generationPairs, modelPairSlug } from "@/lib/model-pairs";
 import { SOURCE_TYPE_LABEL } from "@/lib/trusted-sources";
 import type { ShoeModel } from "@/lib/shoe-db-types";
@@ -64,12 +64,18 @@ function srcLabel(m: ShoeModel): string {
   return [...types].map((t) => SOURCE_TYPE_LABEL[t]).join("・");
 }
 
+/** 公式ストアの商品ページが見つからなくなったモデルの出典は、リンクにせず名前と確認日だけを残す */
+const goneUrls = new Set(allModels().filter(isOffStore).map((m) => m.officialUrl));
+const offTitle = (m: ShoeModel) => (isOffStore(m) ? `${m.pageTitle}（現在は公式ストアに掲載なし）` : m.pageTitle);
+
 const rows: { label: string; get: (m: ShoeModel) => string | null }[] = [
   { label: "定価（税込）", get: (m) => (m.officialPrice?.regularPriceJpy ? formatYen(m.officialPrice.regularPriceJpy) : null) },
   {
     label: "公式ストアの価格",
     get: (m) =>
-      m.officialPrice && m.officialPrice.kind !== "msrp"
+      isOffStore(m)
+        ? `掲載なし・${formatDate(m.officialListing!.checkedAt)}確認`
+        : m.officialPrice && m.officialPrice.kind !== "msrp"
         ? `${formatYen(m.officialPrice.priceJpy)}${m.officialPrice.onSale ? "（セール）" : ""}・${formatDate(m.officialPrice.checkedAt)}確認`
         : null,
   },
@@ -106,7 +112,7 @@ export default async function ModelPairPage({ params }: Params) {
     { name: `${older.name} と ${newer.name}`, path: `/shoes/models/${pair}` },
   ];
   const sources = [...new Map([older, newer].flatMap((m) => [
-    [m.officialUrl, { title: m.pageTitle, url: m.officialUrl, checkedAt: m.checkedAt }],
+    [m.officialUrl, { title: offTitle(m), url: m.officialUrl, checkedAt: m.checkedAt }],
     ...(m.officialPrice?.sourceUrl ? [[m.officialPrice.sourceUrl, { title: m.officialPrice.sourceTitle ?? m.pageTitle, url: m.officialPrice.sourceUrl, checkedAt: m.officialPrice.checkedAt }]] : []),
     ...(m.changes ?? []).map((c) => [c.sourceUrl, { title: c.sourceTitle, url: c.sourceUrl, checkedAt: c.checkedAt }]),
   ] as [string, { title: string; url: string; checkedAt: string }][])).values()];
@@ -266,9 +272,13 @@ export default async function ModelPairPage({ params }: Params) {
         <ol className="muted">
           {sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.title}
-              </a>
+              {goneUrls.has(s.url) ? (
+                s.title
+              ) : (
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.title}
+                </a>
+              )}
               （{formatDate(s.checkedAt)}確認）
             </li>
           ))}
@@ -306,7 +316,7 @@ function CrossPage({ pair, a, b, why }: { pair: string; a: ShoeModel; b: ShoeMod
     ...new Map(
       [a, b].flatMap((m) =>
         [
-          [m.officialUrl, m.pageTitle, m.checkedAt],
+          [m.officialUrl, offTitle(m), m.checkedAt],
           ...Object.values(m.specs).filter((v) => v.sourceUrl).map((v) => [v.sourceUrl!, v.sourceTitle ?? v.sourceUrl!, v.checkedAt]),
           ...(m.officialPrice?.sourceUrl ? [[m.officialPrice.sourceUrl, m.officialPrice.sourceTitle ?? m.officialPrice.sourceUrl, m.officialPrice.checkedAt]] : []),
         ].map(([url, title, d]) => [url as string, { url: url as string, title: title as string, checkedAt: (d ?? m.checkedAt) as string }] as const),
@@ -464,9 +474,13 @@ function CrossPage({ pair, a, b, why }: { pair: string; a: ShoeModel; b: ShoeMod
         <ol className="muted">
           {sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.title}
-              </a>
+              {goneUrls.has(s.url) ? (
+                s.title
+              ) : (
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.title}
+                </a>
+              )}
               （{formatDate(s.checkedAt)}確認）
             </li>
           ))}

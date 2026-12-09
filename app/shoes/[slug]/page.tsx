@@ -16,7 +16,7 @@ import { linkEntries, relatedFor } from "@/lib/ameblo-match";
 import { AmebloRelated } from "@/components/SocialSections";
 import { amebloUrl, social } from "@/content/social";
 import type { Rating, Shoe } from "@/lib/types";
-import { currentModel, hasVerifiedSpecs, isIndexableShoe, previousModels, priceHistory, usesNonOfficial } from "@/lib/shoe-db";
+import { currentModel, hasVerifiedSpecs, isIndexableShoe, isOffStore, previousModels, priceHistory, usesNonOfficial } from "@/lib/shoe-db";
 import { PriceHistory, PreviousModels } from "@/components/ShoeModelData";
 import { comparablePairs, pairSlug } from "@/lib/shoe-pairs";
 import { generationPairs, modelPairSlug } from "@/lib/model-pairs";
@@ -92,7 +92,7 @@ export default async function ShoePage({ params }: Params) {
   const previous = previousModels(shoe.slug);
   // 仕様がすべて現行モデルの公式ページ（同じ出典）なら、出典は表の下に1回だけ出す
   const unrated = (Object.keys(RATING_LABEL) as (keyof typeof RATING_LABEL)[]).every((k) => !shoe.ratings[k].score);
-  const specCompact = Boolean(current && Object.values(shoe.specs).every((f) => f.value == null || f.source?.url === current.officialUrl));
+  const specCompact = Boolean(current && Object.values(shoe.specs).every((f) => f.value == null || f.source?.url === (isOffStore(current) ? undefined : current.officialUrl)));
   const blog = relatedFor(linkEntries(await getAmebloEntries(2000)), [shoe.slug], new Date().toISOString().slice(0, 10), 5);
 
   return (
@@ -221,11 +221,21 @@ export default async function ShoePage({ params }: Params) {
               <div className="spec-source">
                 <p>
                   出典：
-                  <a href={current.officialUrl} target="_blank" rel="noopener noreferrer">
-                    {current.pageTitle}
-                  </a>
-                  （{formatDate(current.checkedAt)}
-                  確認）。価格は公式オンラインストアの通常価格（税込）で、セール時は変わります。「未確認」は公式ページに記載が見つからなかった項目です。
+                  {isOffStore(current) ? (
+                    <>
+                      {current.pageTitle}（{formatDate(current.checkedAt)}
+                      確認）。{formatDate(current.officialListing!.checkedAt)}の確認では、公式ストアにこの商品ページが見つかりません。仕様と価格は、ページがあったときの記録です。
+                    </>
+                  ) : (
+                    <>
+                      <a href={current.officialUrl} target="_blank" rel="noopener noreferrer">
+                        {current.pageTitle}
+                      </a>
+                      （{formatDate(current.checkedAt)}
+                      確認）。価格は公式オンラインストアの通常価格（税込）で、セール時は変わります。
+                    </>
+                  )}
+                  「未確認」は公式ページに記載が見つからなかった項目です。
                 </p>
                 <details>
                   <summary>{usesNonOfficial(current) ? "出典の記載（原文）" : "公式ページの記載（原文）"}</summary>

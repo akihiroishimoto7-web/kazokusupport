@@ -43,7 +43,17 @@ for (const s of shoes.filter((x) => x.status !== "draft")) {
 const lastRunPath = path.join(ROOT, "data/shoes/last-run.json");
 if (fs.existsSync(lastRunPath)) {
   const last = JSON.parse(fs.readFileSync(lastRunPath, "utf8"));
-  for (const r of last.results.filter((x) => !x.ok)) add(1, "収集", `${r.id}: 前回の収集が失敗（${r.error}）。URLが変わっていないか確認`);
+  const gone = new Map(db.models.filter((m) => m.officialListing?.status === "gone").map((m) => [m.id, m]));
+  for (const r of last.results.filter((x) => !x.ok)) {
+    const m = gone.get(r.id);
+    if (m)
+      add(
+        2,
+        "収集",
+        `${r.id}: 公式ストアに商品ページがない（${m.officialListing.since} から）。サイトでは「掲載なし」と表示中。${m.lifecycle === "current" ? "後継モデルの発売を確認し、あれば targets.json に current で追加、これは previous に" : "公式に残っていなければ、targets.json から外すか検討"}`,
+      );
+    else add(1, "収集", `${r.id}: 前回の収集が失敗（${r.error}）。URLが変わっていないか確認`);
+  }
 }
 
 // 値下がり（直近2回の記録の比較）

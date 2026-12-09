@@ -1,5 +1,5 @@
 import { buildShopLinks } from "@/lib/shop";
-import { discountRate } from "@/lib/shoe-db";
+import { discountRate, isOffStore } from "@/lib/shoe-db";
 import type { PriceObservation, ShoeModel } from "@/lib/shoe-db-types";
 import { formatDate, formatYen } from "@/lib/format";
 
@@ -15,6 +15,9 @@ export function PriceHistory({ model, history }: { model: ShoeModel; history: Pr
       <h2 id="price-history">公式ストアの価格の記録</h2>
       <p className="spec-help" style={{ marginTop: 0 }}>
         {model.name}（メンズ）の、メーカー公式オンラインストアでの販売価格（税込）を、確認した日ごとに記録しています。確認していない日の価格はわかりません。
+        {isOffStore(model)
+          ? `${formatDate(model.officialListing!.since)}の確認から、公式ストアに商品ページが見つかりません（最後の確認：${formatDate(model.officialListing!.checkedAt)}）。在庫がなくなったのか、販売を終えたのかはわかりません。`
+          : null}
       </p>
       {points.length >= 2 ? <Sparkline points={points} /> : null}
       <div className="table-wrap" tabIndex={0}>
@@ -98,7 +101,14 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
                   <td>{m.specs.weightG ? `${m.specs.weightG.value}g` : <span className="muted">記載なし</span>}</td>
                   <td>{m.specs.dropMm ? `${m.specs.dropMm.value}mm` : <span className="muted">記載なし</span>}</td>
                   <td>
-                    {m.officialPrice ? (
+                    {isOffStore(m) ? (
+                      <>
+                        <span className="muted">公式ストアに掲載なし</span>
+                        <span className="muted" style={{ display: "block", fontSize: "0.75rem" }}>
+                          {formatDate(m.officialListing!.checkedAt)}確認
+                        </span>
+                      </>
+                    ) : m.officialPrice ? (
                       <>
                         {formatYen(m.officialPrice.priceJpy)}
                         {off ? <span className="price-log__sale price-log__sale--block">{off}%引き</span> : null}
@@ -123,9 +133,11 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
           return (
             <li key={m.id}>
               <span className="latin">{m.name}</span>を探す：
-              <a href={m.officialUrl} target="_blank" rel="noopener noreferrer">
-                公式ストア
-              </a>
+              {isOffStore(m) ? null : (
+                <a href={m.officialUrl} target="_blank" rel="noopener noreferrer">
+                  公式ストア
+                </a>
+              )}
               {shop.map((l) => (
                 <a key={l.shop} href={l.url} target="_blank" rel={l.sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"}>
                   {l.label}

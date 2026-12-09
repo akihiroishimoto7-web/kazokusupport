@@ -145,3 +145,28 @@ test("価格: 通常価格 → セール価格 → %OFF の並びから通常価
   assert.equal(regularFromSaleText("ウエーブライダー29\n¥17,600\n¥12,320 （税込）\n30%OFF\n", 12320), 17600);
   assert.equal(regularFromSaleText("¥18,700 （税込）\n4.2\n", 18700), null, "セール表示がなければ読まない");
 });
+
+/* ---------------------------------------------------------------- 公式ストアから外れたモデル */
+
+import { markGone } from "../scripts/shoes/extract.mjs";
+import { discountRate, isOffStore, priceIndex } from "../lib/shoe-db.ts";
+
+test("掲載なし: 最初に見つからなかった日を残し、確認日だけ進める", () => {
+  const m = { id: "x", officialPrice: { priceJpy: 100, regularPriceJpy: 200, onSale: true, checkedAt: "2026-11-28" } };
+  const a = markGone(m, "2026-12-05");
+  assert.deepEqual(a.officialListing, { status: "gone", since: "2026-12-05", checkedAt: "2026-12-05" });
+  const b = markGone(a, "2026-12-12");
+  assert.deepEqual(b.officialListing, { status: "gone", since: "2026-12-05", checkedAt: "2026-12-12" });
+  assert.equal(b.officialPrice.priceJpy, 100, "価格はページがあったときの記録として残す");
+});
+
+test("掲載なし: 割引率を出さず、予算の判定に使わない", () => {
+  const gone = db.models.filter((m) => isOffStore(m));
+  assert.ok(gone.length > 0);
+  const idx = priceIndex();
+  for (const m of gone) {
+    assert.equal(discountRate(m), null, `${m.id} の割引率`);
+    assert.ok(!(idx[m.series] ?? []).some((p) => p.model === m.name), `${m.id} が予算の判定に入っている`);
+    assert.ok(m.officialListing.since <= m.officialListing.checkedAt);
+  }
+});

@@ -44,6 +44,12 @@ export type ShoeModel = {
   /** 前作からの変更（公式の原文。要約・言い換えはしない） */
   changes?: QuotedFact[];
   checkedAt: string;
+  /**
+   * 公式ストアの商品ページが見つからなくなった（HTTP 404/410）。
+   * since: 最初に見つからなかった収集日／checkedAt: 最後に見つからないことを確かめた日。
+   * 仕様と価格は、ページがあったときの記録（各値の確認日つき）として残す
+   */
+  officialListing?: { status: "gone"; since: string; checkedAt: string };
 };
 
 export type PriceObservationCore = {

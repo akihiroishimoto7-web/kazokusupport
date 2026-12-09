@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { extractSpecs, extractChanges, priceFromJsonLd, looksOnSale, regularFromSaleText, shopifyYen } from "./extract.mjs";
+import { extractSpecs, extractChanges, priceFromJsonLd, looksOnSale, regularFromSaleText, shopifyYen, markGone } from "./extract.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")).map(([k, v]) => [k, v ?? true]));
@@ -76,6 +76,12 @@ async function main() {
         } catch {}
       }
       const status = res?.status() ?? 0;
+      if (status === 404 || status === 410) {
+        // 商品ページがなくなった。仕様と価格はページがあったときの記録として残し、「掲載なし」を記録する
+        const file = path.join(ROOT, "data/shoes/models", `${t.id}.json`);
+        const prev = readJson(file, null);
+        if (prev) writeJson(file, markGone(prev, today));
+      }
       if (status >= 400) throw new Error(`HTTP ${status}`);
       const title = await page.title();
       const text = await page.evaluate(() => document.body.innerText);

@@ -37,6 +37,8 @@ export function GET() {
             checkedAt: m.officialPrice.checkedAt,
           }
         : null,
+      // 公式ストアの商品ページが見つからなくなったモデル。priceJpy はページがあったときの記録
+      officialListing: m.officialListing ?? { status: "listed" },
       weightG: spec("weightG"),
       dropMm: spec("dropMm"),
       stackHeelMm: spec("stackHeelMm"),

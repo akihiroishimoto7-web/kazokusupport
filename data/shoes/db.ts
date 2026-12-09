@@ -508,6 +508,11 @@ export const db: ShoeDb = {
         "regularPriceJpy": 22000,
         "onSale": true,
         "checkedAt": "2026-11-28"
+      },
+      "officialListing": {
+        "status": "gone",
+        "since": "2026-12-05",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -539,6 +544,11 @@ export const db: ShoeDb = {
         "regularPriceJpy": 19800,
         "onSale": true,
         "checkedAt": "2026-11-28"
+      },
+      "officialListing": {
+        "status": "gone",
+        "since": "2026-12-05",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -601,6 +611,11 @@ export const db: ShoeDb = {
         "regularPriceJpy": 19800,
         "onSale": true,
         "checkedAt": "2026-11-28"
+      },
+      "officialListing": {
+        "status": "gone",
+        "since": "2026-12-05",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -632,6 +647,11 @@ export const db: ShoeDb = {
         "regularPriceJpy": 26400,
         "onSale": true,
         "checkedAt": "2026-11-28"
+      },
+      "officialListing": {
+        "status": "gone",
+        "since": "2026-12-05",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -663,6 +683,11 @@ export const db: ShoeDb = {
         "regularPriceJpy": 25300,
         "onSale": true,
         "checkedAt": "2026-11-28"
+      },
+      "officialListing": {
+        "status": "gone",
+        "since": "2026-12-05",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -1323,6 +1348,11 @@ export const db: ShoeDb = {
         "regularPriceJpy": 16500,
         "onSale": false,
         "checkedAt": "2026-12-05"
+      },
+      "officialListing": {
+        "status": "gone",
+        "since": "2026-12-08",
+        "checkedAt": "2026-12-09"
       }
     },
     {
