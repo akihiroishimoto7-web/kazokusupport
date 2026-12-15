@@ -512,7 +512,7 @@ export const db: ShoeDb = {
       "officialListing": {
         "status": "gone",
         "since": "2026-12-05",
-        "checkedAt": "2026-12-09"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -548,7 +548,7 @@ export const db: ShoeDb = {
       "officialListing": {
         "status": "gone",
         "since": "2026-12-05",
-        "checkedAt": "2026-12-09"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -566,20 +566,20 @@ export const db: ShoeDb = {
           "value": 290,
           "size": "27cm",
           "evidence": "重さ : 290g (27cm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 10,
           "evidence": "ミッドソールドロップ : 10mm",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 19800,
         "regularPriceJpy": 19800,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -615,7 +615,7 @@ export const db: ShoeDb = {
       "officialListing": {
         "status": "gone",
         "since": "2026-12-05",
-        "checkedAt": "2026-12-09"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -651,7 +651,7 @@ export const db: ShoeDb = {
       "officialListing": {
         "status": "gone",
         "since": "2026-12-05",
-        "checkedAt": "2026-12-09"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -687,7 +687,7 @@ export const db: ShoeDb = {
       "officialListing": {
         "status": "gone",
         "since": "2026-12-05",
-        "checkedAt": "2026-12-09"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -994,15 +994,15 @@ export const db: ShoeDb = {
           "value": 293,
           "size": "27.0cm",
           "evidence": "質量\t約293g（27.0cm片方）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 16500,
         "regularPriceJpy": 16500,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1020,35 +1020,35 @@ export const db: ShoeDb = {
           "value": 265,
           "size": "27.0cm",
           "evidence": "質量\t約265g（27.0cm片方）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "changes": [
         {
           "text": "前作と比較し、アウトソールの中側部からかかと部分の幅を広げたうえ、踏み付け部分にラバーを配置することによって安定性をサポート。",
           "sourceUrl": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
           "sourceTitle": "ミズノ公式｜ウエーブライダー30(ジョグ／デイリーラン)｜ランニング｜J1GM2620（通販サイト）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "ミッドソールの厚みを増やしたうえにフルプレートを搭載しているにもかかわらず、ラバー領域を最適化することによって重量は前作同等（約265g/27.0cm片足）をキープ。",
           "sourceUrl": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
           "sourceTitle": "ミズノ公式｜ウエーブライダー30(ジョグ／デイリーラン)｜ランニング｜J1GM2620（通販サイト）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "室内で履いてみましたが、前作の「29」より更にクッションがきいている感じがします。",
           "sourceUrl": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
           "sourceTitle": "ミズノ公式｜ウエーブライダー30(ジョグ／デイリーラン)｜ランニング｜J1GM2620（通販サイト）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "officialPrice": {
         "priceJpy": 18700,
         "regularPriceJpy": 18700,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1066,15 +1066,15 @@ export const db: ShoeDb = {
           "value": 265,
           "size": "27.0cm",
           "evidence": "質量\t約265g（27.0cm片方）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 12320,
         "regularPriceJpy": 17600,
         "onSale": true,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1277,46 +1277,46 @@ export const db: ShoeDb = {
           "value": 300,
           "size": "メンズサイズ28cm",
           "evidence": "重量：約300g（メンズサイズ28cm）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 10,
           "evidence": "オフセット：10mm",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "changes": [
         {
           "text": "フィット感をアップデートし、前足部とつま先部分に余裕を持たせました。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9A%E3%82%AC%E3%82%B5%E3%82%B9-42-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-WU8ab5K6/IB1873-001",
           "sourceTitle": "【NIKE公式】ナイキ ペガサス 42 メンズ ロードランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "ReactXフォームは、従来のReactテクノロジーよりも反発力が13％向上。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9A%E3%82%AC%E3%82%B5%E3%82%B9-42-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-WU8ab5K6/IB1873-001",
           "sourceTitle": "【NIKE公式】ナイキ ペガサス 42 メンズ ロードランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "以前のバージョンよりも柔らかく通気性に優れた軽量メッシュで、足元を快適に保ちます。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9A%E3%82%AC%E3%82%B5%E3%82%B9-42-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-WU8ab5K6/IB1873-001",
           "sourceTitle": "【NIKE公式】ナイキ ペガサス 42 メンズ ロードランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "また、フィット感も改良し、ペガサス 41と比べてつま先と前足部にゆとりを持たせました。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9A%E3%82%AC%E3%82%B5%E3%82%B9-42-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-WU8ab5K6/IB1873-001",
           "sourceTitle": "【NIKE公式】ナイキ ペガサス 42 メンズ ロードランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "officialPrice": {
         "priceJpy": 17600,
         "regularPriceJpy": 17600,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1352,7 +1352,7 @@ export const db: ShoeDb = {
       "officialListing": {
         "status": "gone",
         "since": "2026-12-08",
-        "checkedAt": "2026-12-09"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1370,34 +1370,34 @@ export const db: ShoeDb = {
           "value": 292,
           "size": "メンズサイズ28cm",
           "evidence": "重量：約292g（メンズサイズ28cm）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 10,
           "evidence": "オフセット：10mm",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "changes": [
         {
           "text": "さらに、メッシュのアッパーは従来のバージョンよりも通気性が向上。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%AC%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-8-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-4P0ghJ/HJ9198-003",
           "sourceTitle": "【NIKE公式】ナイキ レボリューション 8 メンズ ロード ランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "メッシュのアッパーはレボリューション 7よりも通気性が高く、涼しい状態をキープ。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%AC%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-8-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-4P0ghJ/HJ9198-003",
           "sourceTitle": "【NIKE公式】ナイキ レボリューション 8 メンズ ロード ランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "officialPrice": {
         "priceJpy": 7700,
         "regularPriceJpy": 7700,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1415,44 +1415,44 @@ export const db: ShoeDb = {
           "value": 325,
           "size": "メンズサイズ28cm",
           "evidence": "重量：約325g（メンズサイズ28cm）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 10,
           "evidence": "オフセット：10mm",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 46,
           "evidence": "前足部は36mm、かかとは46mmの厚みになっています",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 36,
           "evidence": "前足部は36mm、かかとは46mmの厚みになっています",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "changes": [
         {
           "text": "ボメロ 18にはボメロ 17よりも6mm高いミッドソールを採用し、レベルアップしたクッショニングを実現。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9C%E3%83%A1%E3%83%AD-18-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-kWLvjHE5/HM6803-115",
           "sourceTitle": "【NIKE公式】ナイキ ボメロ 18 メンズ ロード ランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "text": "ボメロ 17よりも18％柔らかくなった履き心地を提供します。",
           "sourceUrl": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9C%E3%83%A1%E3%83%AD-18-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-kWLvjHE5/HM6803-115",
           "sourceTitle": "【NIKE公式】ナイキ ボメロ 18 メンズ ロード ランニングシューズ.オンラインストア (通販サイト)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "officialPrice": {
         "priceJpy": 14999,
         "regularPriceJpy": null,
         "onSale": true,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1464,34 +1464,34 @@ export const db: ShoeDb = {
       "generation": 3,
       "lifecycle": "current",
       "officialUrl": "https://www.on.com/ja-jp/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
-      "pageTitle": "メンズ Cloudmonster 3 | ブラック & ベージュ | On 日本",
+      "pageTitle": "メンズ Cloudmonster 3 | ブラック | On 日本",
       "specs": {
         "weightG": {
           "value": 295,
           "size": null,
           "evidence": "重さ / 295g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 6,
           "evidence": "ドロップ / 6mm",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "changes": [
         {
           "text": "​アップデートされた​シュータンは​足入れから​快適で、​足を​しっかり​ホールドします。",
           "sourceUrl": "https://www.on.com/ja-jp/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
-          "sourceTitle": "メンズ Cloudmonster 3 | ブラック & ベージュ | On 日本",
-          "checkedAt": "2026-12-08"
+          "sourceTitle": "メンズ Cloudmonster 3 | ブラック | On 日本",
+          "checkedAt": "2026-12-15"
         }
       ],
       "officialPrice": {
         "priceJpy": 24200,
         "regularPriceJpy": 24200,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1509,30 +1509,30 @@ export const db: ShoeDb = {
           "value": 233,
           "size": null,
           "evidence": "重量: / 233g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 8,
           "evidence": "オフセット: / 8mm（38mm/30mm）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 38,
           "evidence": "オフセット: / 8mm（38mm/30mm）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 30,
           "evidence": "オフセット: / 8mm（38mm/30mm）",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 27500,
         "regularPriceJpy": 27500,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1550,30 +1550,30 @@ export const db: ShoeDb = {
           "value": 237,
           "size": null,
           "evidence": "重量: / 237g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 8,
           "evidence": "オフセット: / 8mm（36mm/28mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 36,
           "evidence": "オフセット: / 8mm（36mm/28mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 28,
           "evidence": "オフセット: / 8mm（36mm/28mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 17820,
         "regularPriceJpy": 29700,
         "onSale": true,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1591,30 +1591,30 @@ export const db: ShoeDb = {
           "value": 275,
           "size": null,
           "evidence": "重量: / 275g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 6,
           "evidence": "オフセット: / 6mm（35mm/29mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 35,
           "evidence": "オフセット: / 6mm（35mm/29mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 29,
           "evidence": "オフセット: / 6mm（35mm/29mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 20900,
         "regularPriceJpy": 20900,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1632,30 +1632,30 @@ export const db: ShoeDb = {
           "value": 272,
           "size": null,
           "evidence": "重量: / 272g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 6,
           "evidence": "オフセット: / 6mm（35mm/29mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 35,
           "evidence": "オフセット: / 6mm（35mm/29mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 29,
           "evidence": "オフセット: / 6mm（35mm/29mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 12870,
         "regularPriceJpy": 21450,
         "onSale": true,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1673,30 +1673,30 @@ export const db: ShoeDb = {
           "value": 255,
           "size": null,
           "evidence": "重量: / 255g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 8,
           "evidence": "オフセット: / 8mm（36mm/28mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 36,
           "evidence": "オフセット: / 8mm（36mm/28mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 28,
           "evidence": "オフセット: / 8mm（36mm/28mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 20900,
         "regularPriceJpy": 20900,
         "onSale": false,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -1714,30 +1714,30 @@ export const db: ShoeDb = {
           "value": 259,
           "size": null,
           "evidence": "重量: / 259g",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "dropMm": {
           "value": 8,
           "evidence": "オフセット: / 8mm (35mm/27mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackHeelMm": {
           "value": 35,
           "evidence": "オフセット: / 8mm (35mm/27mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         "stackForefootMm": {
           "value": 27,
           "evidence": "オフセット: / 8mm (35mm/27mm)",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-15",
       "officialPrice": {
         "priceJpy": 13200,
         "regularPriceJpy": 22000,
         "onSale": true,
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-15"
       }
     }
   ],
@@ -1828,6 +1828,14 @@ export const db: ShoeDb = {
         "priceJpy": 19800,
         "regularPriceJpy": 19800,
         "onSale": false
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://brooksrunning.co.jp/products/brm4933-blk",
+        "priceJpy": 19800,
+        "regularPriceJpy": 19800,
+        "onSale": false
       }
     ],
     "brooks-glycerin-22": [
@@ -1906,6 +1914,14 @@ export const db: ShoeDb = {
         "priceJpy": 16500,
         "regularPriceJpy": 16500,
         "onSale": false
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GC264401260/",
+        "priceJpy": 16500,
+        "regularPriceJpy": 16500,
+        "onSale": false
       }
     ],
     "mizuno-wave-rider-29": [
@@ -1927,6 +1943,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
+        "priceJpy": 12320,
+        "regularPriceJpy": 17600,
+        "onSale": true
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://jpn.mizuno.com/ec/g/gJ1GC250502225/",
         "priceJpy": 12320,
@@ -1969,6 +1993,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
+        "priceJpy": 18700,
+        "regularPriceJpy": 18700,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://jpn.mizuno.com/ec/g/gJ1GM262051245/",
         "priceJpy": 18700,
@@ -2026,6 +2058,14 @@ export const db: ShoeDb = {
         "priceJpy": 17600,
         "regularPriceJpy": 17600,
         "onSale": false
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9A%E3%82%AC%E3%82%B5%E3%82%B9-42-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-WU8ab5K6/IB1873-001",
+        "priceJpy": 17600,
+        "regularPriceJpy": 17600,
+        "onSale": false
       }
     ],
     "nike-revolution-8": [
@@ -2055,6 +2095,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%AC%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-8-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-4P0ghJ/HJ9198-003",
+        "priceJpy": 7700,
+        "regularPriceJpy": 7700,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%AC%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-8-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-4P0ghJ/HJ9198-003",
         "priceJpy": 7700,
@@ -2094,6 +2142,14 @@ export const db: ShoeDb = {
         "priceJpy": 14999,
         "regularPriceJpy": null,
         "onSale": true
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%83%9C%E3%83%A1%E3%83%AD-18-%E3%83%A1%E3%83%B3%E3%82%BA-%E3%83%AD%E3%83%BC%E3%83%89-%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-kWLvjHE5/HM6803-115",
+        "priceJpy": 14999,
+        "regularPriceJpy": null,
+        "onSale": true
       }
     ],
     "on-cloudmonster-3": [
@@ -2123,6 +2179,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://www.on.com/ja-jp/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
+        "priceJpy": 24200,
+        "regularPriceJpy": 24200,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://www.on.com/ja-jp/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
         "priceJpy": 24200,
@@ -2162,6 +2226,14 @@ export const db: ShoeDb = {
         "priceJpy": 17820,
         "regularPriceJpy": 29700,
         "onSale": true
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://saucony.jp/products/mens-endorphin-speed-5-n02",
+        "priceJpy": 17820,
+        "regularPriceJpy": 29700,
+        "onSale": true
       }
     ],
     "saucony-endorphin-speed-6": [
@@ -2191,6 +2263,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://saucony.jp/products/mens-endorphin-speed-6",
+        "priceJpy": 27500,
+        "regularPriceJpy": 27500,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://saucony.jp/products/mens-endorphin-speed-6",
         "priceJpy": 27500,
@@ -2230,6 +2310,14 @@ export const db: ShoeDb = {
         "priceJpy": 12870,
         "regularPriceJpy": 21450,
         "onSale": true
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://saucony.jp/products/mens-guide-18-n02",
+        "priceJpy": 12870,
+        "regularPriceJpy": 21450,
+        "onSale": true
       }
     ],
     "saucony-guide-19": [
@@ -2259,6 +2347,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://saucony.jp/products/mens-guide-19",
+        "priceJpy": 20900,
+        "regularPriceJpy": 20900,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://saucony.jp/products/mens-guide-19",
         "priceJpy": 20900,
@@ -2298,6 +2394,14 @@ export const db: ShoeDb = {
         "priceJpy": 13200,
         "regularPriceJpy": 22000,
         "onSale": true
+      },
+      {
+        "date": "2026-12-15",
+        "store": "official",
+        "url": "https://saucony.jp/products/mens-ride-18-n02",
+        "priceJpy": 13200,
+        "regularPriceJpy": 22000,
+        "onSale": true
       }
     ],
     "saucony-ride-19": [
@@ -2327,6 +2431,14 @@ export const db: ShoeDb = {
       },
       {
         "date": "2026-12-08",
+        "store": "official",
+        "url": "https://saucony.jp/products/mens-ride-19",
+        "priceJpy": 20900,
+        "regularPriceJpy": 20900,
+        "onSale": false
+      },
+      {
+        "date": "2026-12-15",
         "store": "official",
         "url": "https://saucony.jp/products/mens-ride-19",
         "priceJpy": 20900,
