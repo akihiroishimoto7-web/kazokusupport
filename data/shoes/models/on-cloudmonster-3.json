@@ -7,33 +7,33 @@
   "generation": 3,
   "lifecycle": "current",
   "officialUrl": "https://www.on.com/ja-jp/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
-  "pageTitle": "メンズ Cloudmonster 3 | ブラック & ベージュ | On 日本",
+  "pageTitle": "メンズ Cloudmonster 3 | ブラック | On 日本",
   "specs": {
     "weightG": {
       "value": 295,
       "size": null,
       "evidence": "重さ / 295g",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-15"
     },
     "dropMm": {
       "value": 6,
       "evidence": "ドロップ / 6mm",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-15"
     }
   },
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-15",
   "changes": [
     {
       "text": "​アップデートされた​シュータンは​足入れから​快適で、​足を​しっかり​ホールドします。",
       "sourceUrl": "https://www.on.com/ja-jp/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
-      "sourceTitle": "メンズ Cloudmonster 3 | ブラック & ベージュ | On 日本",
-      "checkedAt": "2026-12-08"
+      "sourceTitle": "メンズ Cloudmonster 3 | ブラック | On 日本",
+      "checkedAt": "2026-12-15"
     }
   ],
   "officialPrice": {
     "priceJpy": 24200,
     "regularPriceJpy": 24200,
     "onSale": false,
-    "checkedAt": "2026-12-08"
+    "checkedAt": "2026-12-15"
   }
 }
