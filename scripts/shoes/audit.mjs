@@ -35,7 +35,8 @@ for (const s of shoes.filter((x) => x.status !== "draft")) {
   for (const k of ["weightG", "dropMm"]) if (!cur.specs[k]) add(3, "仕様", `${cur.id}: ${k} が公式ページに見つからない（記載がないなら対応不要。別ページ・カタログに記載がないか確認）`);
   if (!cur.officialPrice) add(1, "価格", `${cur.id}: 公式価格が取れていない`);
   if (days(cur.checkedAt) > 90) add(2, "仕様", `${cur.id}: 仕様の確認から${days(cur.checkedAt)}日。再確認（新モデルが出ていないかも）`);
-  if (cur.officialPrice && days(cur.officialPrice.checkedAt) > 14) add(1, "価格", `${cur.id}: 価格の確認から${days(cur.officialPrice.checkedAt)}日。npm run shoes:collect`);
+  // 公式ストアに掲載のないモデルは、価格の確認が古くなるのが当然なので知らせない（後継の確認は「収集」で）
+  if (cur.officialPrice && cur.officialListing?.status !== "gone" && days(cur.officialPrice.checkedAt) > 14) add(1, "価格", `${cur.id}: 価格の確認から${days(cur.officialPrice.checkedAt)}日。npm run shoes:collect`);
   if (!ms.some((m) => m.lifecycle === "previous")) add(3, "収集", `${s.slug}: 前の世代が未登録（公式ストアに残っていれば、値下がり比較に使える）`);
 }
 
