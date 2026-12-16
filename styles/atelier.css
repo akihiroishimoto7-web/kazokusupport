@@ -1819,7 +1819,13 @@ main:has(> .at) + .site-footer {
   line-height: 1.9;
 }
 
-/* 似たシューズとくらべる：スマートフォンでは横に流さず、1足ずつ縦に積む */
+/* 価格の下に添える確認日 */
+.compare__date {
+  display: block;
+  font-size: 0.75rem;
+}
+
+/* 似たシューズとくらべる・一つ前のモデルとくらべる：スマートフォンでは横に流さず、1足ずつ縦に積む */
 @media (max-width: 40rem) {
   .table-wrap--stack {
     overflow: visible;
@@ -1863,6 +1869,19 @@ main:has(> .at) + .site-footer {
   }
   .table-wrap--stack tbody tr.is-current > * {
     background: none;
+  }
+  .table-wrap--stack .compare__price {
+    grid-column: 1 / -1;
+    margin-top: 0.35rem;
+  }
+  .table-wrap--stack .compare__price .price-log__sale--block {
+    display: inline-block;
+    margin: 0 0 0 0.6em;
+  }
+  .table-wrap--stack .compare__date {
+    display: inline-block;
+    margin-left: 0.6em;
+    white-space: nowrap;
   }
   .table-wrap--stack td[data-label]::before {
     content: attr(data-label) "　";

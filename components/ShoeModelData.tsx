@@ -77,7 +77,7 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
       <p className="spec-help" style={{ marginTop: 0 }}>
         新しいモデルが出ると、前の世代は値下がりすることがあります。最新でなくても、十分に走れます。
       </p>
-      <div className="table-wrap" tabIndex={0}>
+      <div className="table-wrap table-wrap--stack" tabIndex={0}>
         <table className="compare">
           <thead>
             <tr>
@@ -98,13 +98,13 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
                       {m.lifecycle === "current" ? "現行" : "前の世代"}
                     </span>
                   </th>
-                  <td>{m.specs.weightG ? `${m.specs.weightG.value}g` : <span className="muted">記載なし</span>}</td>
-                  <td>{m.specs.dropMm ? `${m.specs.dropMm.value}mm` : <span className="muted">記載なし</span>}</td>
-                  <td>
+                  <td data-label="重量">{m.specs.weightG ? `${m.specs.weightG.value}g` : <span className="muted">記載なし</span>}</td>
+                  <td data-label="ドロップ">{m.specs.dropMm ? `${m.specs.dropMm.value}mm` : <span className="muted">記載なし</span>}</td>
+                  <td data-label="公式ストア" className="compare__price">
                     {isOffStore(m) ? (
                       <>
-                        <span className="muted">公式ストアに掲載なし</span>
-                        <span className="muted" style={{ display: "block", fontSize: "0.75rem" }}>
+                        <span className="muted">掲載なし</span>
+                        <span className="muted compare__date">
                           {formatDate(m.officialListing!.checkedAt)}確認
                         </span>
                       </>
@@ -112,7 +112,7 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
                       <>
                         {formatYen(m.officialPrice.priceJpy)}
                         {off ? <span className="price-log__sale price-log__sale--block">{off}%引き</span> : null}
-                        <span className="muted" style={{ display: "block", fontSize: "0.75rem" }}>
+                        <span className="muted compare__date">
                           {formatDate(m.officialPrice.checkedAt)}確認
                         </span>
                       </>
