@@ -83,8 +83,24 @@ const MAPS: Record<string, { zoom: number; bbox: [number, number, number, number
   "terayama-park": { zoom: 17, bbox: [34.511187, 132.510144, 34.515475, 132.517134], width: 1600, height: 1200 },
   "ujina-minato-park": { zoom: 17, bbox: [34.351847, 132.453463, 34.354336, 132.460358], width: 1600, height: 1200 },
   ushitayama: { zoom: 16, bbox: [34.416482, 132.464507, 34.423202, 132.48553], width: 1600, height: 1200 },
+  // 運営者が通った道（簡潔な地図。scripts/routes/render_modern.py の SIMPLE）
+  "motoyasu-ujina": { zoom: 14, bbox: [34.340517, 132.448795, 34.39579, 132.463124], width: 748, height: 998 },
+  "miyuki-gion": { zoom: 14, bbox: [34.37452, 132.450751, 34.424388, 132.464755], width: 675, height: 901 },
+  "kawa-meguri": { zoom: 14, bbox: [34.373104, 132.450736, 34.414932, 132.471252], width: 566, height: 755 },
 };
 const map = (slug: string) => ({ src: `/maps/${slug}.webp`, ...MAPS[slug]! });
+
+/** 運営者が通った道：記録アプリの画面をもとに、地図データの道に沿って線を起こしたもの */
+const TRACED_NOTE =
+  "運営者が実際に通った道です。線は記録アプリの画面をもとに、OpenStreetMap の道に沿って起こした目安で、細かな道筋や距離は記録と少し違います。";
+const traced = <T,>(value: T, note = "記録の画面をもとに起こした線からの計算値・目安です"): Fact<T> => ({
+  value,
+  verified: false,
+  source: ROUTER,
+  note,
+});
+const editorial = (value: 1 | 2 | 3 | 4 | 5): Fact<1 | 2 | 3 | 4 | 5> => ({ value, verified: false, note: "運営者が通った距離と道からの目安です" });
+const OPERATOR_CHECKED = "2026-12-20";
 
 export const courses: Course[] = [
   /* ------------------------------------------------------------ 0. リバーサイドラン */
@@ -612,6 +628,184 @@ export const courses: Course[] = [
     relatedArticles: [],
     sources: [],
     updatedAt: CHECKED,
+  },
+  /* ------------------------------------------------------------ 運営者が通った道 1. 元安川から宇品灯台へ */
+  {
+    slug: "motoyasu-ujina",
+    name: "元安川から宇品灯台へ",
+    kana: "もとやすがわから うじなとうだいへ",
+    area: "中区・南区",
+    catch: "川をくだって、海の先の灯台まで",
+    description:
+      "原爆ドームのそばから、元安川に沿って南へ。南千田橋で向こう岸へ渡り、宇品の街を抜けて広島港へ出ます。最後は元宇品の島をたどって、先端の宇品灯台まで。川が少しずつ海に変わっていく、片道のコースです。帰りは広島港から路面電車で街へ戻れます。",
+    status: "surveyed",
+    route: {
+      gpx: "motoyasu-ujina.gpx",
+      map: map("motoyasu-ujina"),
+      kind: "one-way",
+      summary: "相生橋 → 元安川（西岸）→ 南千田橋 → 元安川（東岸）→ 広島港 → 元宇品 → 宇品灯台",
+      note: TRACED_NOTE,
+    },
+    features: [
+      "街の真ん中から、海の灯台まで。景色の変わり方を味わえる片道",
+      "前半は元安川に沿って、平和記念公園の横を通ります",
+      "終わりの元宇品は、街なかとは違う、島の道",
+    ],
+    cautions: [
+      SUMMER,
+      NIGHT_RIVER,
+      "片道です。帰り道（路面電車やバス）を確かめてから出発してください。",
+      "宇品の街を抜ける区間は一般の道路です。信号と車に注意してください。",
+    ],
+    shoes: [
+      { purpose: "easy", text: "8km前後をゆっくり。毎日のジョグ用のシューズで十分です。" },
+      { purpose: "long", text: "距離に慣れていない人は、クッションのあるシューズが後半を楽にします。" },
+    ],
+    nearby: ["原爆ドーム", "平和記念公園", "広島港（宇品旅客ターミナル）", "元宇品", "宇品灯台"],
+    facts: {
+      start: fromOsm("相生橋のたもと（原爆ドームのそば）"),
+      distanceKm: traced(8.0),
+      elevationGainM: traced(62),
+      hills: traced("川沿いはほぼ平ら。元宇品に上り下り"),
+      surface: onSite(),
+      signals: { value: "ふつう", verified: false, note: "宇品の街を抜ける区間で信号を渡ります（現地確認が必要です）" },
+      toilets: onSite(),
+      water: onSite(),
+      shade: onSite(),
+      access: fromOsm("出発：広島電鉄「原爆ドーム前」電停／帰り：広島電鉄「元宇品口」「広島港」電停"),
+      nightSafety: onSite(),
+      bestTime: { value: "朝", verified: false, note: "海の景色が見える明るい時間に" },
+    },
+    difficulty: editorial(2),
+    beginnerScore: editorial(3),
+    mapQuery: "宇品灯台 広島",
+    runReport: {
+      mode: "went",
+      text: "記録アプリの画面から。上りの高低差は 61m でした（記録の値）。全体の距離は、画面に写っていなかったため未確認です。",
+    },
+    tags: ["川沿い", "海", "片道"],
+    relatedArticles: [],
+    sources: ROUTE_SOURCES,
+    updatedAt: OPERATOR_CHECKED,
+  },
+  /* ------------------------------------------------------------ 運営者が通った道 2. 御幸橋から太田川をさかのぼる */
+  {
+    slug: "miyuki-gion",
+    name: "御幸橋から、太田川をさかのぼる",
+    kana: "みゆきばしから おおたがわをさかのぼる",
+    area: "中区・南区・東区",
+    catch: "街を抜けて、川の上流へ",
+    description:
+      "御幸橋から西へ。元安川に出たら、川に沿って北へ向かいます。原爆ドームの先で基町の川沿いへ入り、三篠橋を過ぎたら白島から牛田へ。太田川（旧太田川）の東の岸を、大芝水門までさかのぼる片道です。川の幅がだんだん広くなっていくのを感じながら走れます。",
+    status: "surveyed",
+    route: {
+      gpx: "miyuki-gion.gpx",
+      map: map("miyuki-gion"),
+      kind: "one-way",
+      summary: "御幸橋 → 元安川（東岸）→ 原爆ドーム → 基町の川沿い → 三篠橋 → 白島・牛田の川沿い → 大芝水門",
+      note: TRACED_NOTE,
+    },
+    features: [
+      "元安川、本川、旧太田川と、川をつないで上流へ",
+      "原爆ドーム、平和記念公園、広島城の近くを通ります",
+      "後半の牛田の川沿いは、広い川と山が見える",
+    ],
+    cautions: [
+      SUMMER,
+      NIGHT_RIVER,
+      "片道です。帰りはアストラムラインの「不動院前」駅などが近くにあります。",
+      "川と川をつなぐ区間は一般の道路です。信号と車に注意してください。",
+    ],
+    shoes: [{ purpose: "easy", text: "7km前後のゆっくりした走りに。毎日のジョグ用のシューズで十分です。" }],
+    nearby: ["原爆ドーム", "平和記念公園", "広島城", "大芝水門"],
+    facts: {
+      start: fromOsm("御幸橋（西のたもと）"),
+      distanceKm: traced(7.4),
+      elevationGainM: traced(6),
+      hills: traced("ほぼ平ら"),
+      surface: onSite(),
+      signals: { value: "ふつう", verified: false, note: "川と川をつなぐ区間で信号を渡ります（現地確認が必要です）" },
+      toilets: onSite(),
+      water: onSite(),
+      shade: onSite(),
+      access: fromOsm("出発：広島電鉄「御幸橋」電停／帰り：アストラムライン「不動院前」駅"),
+      nightSafety: onSite(),
+      bestTime: { value: "朝・夕方", verified: false, note: "一般的な目安です。夏は日中を避けてください" },
+    },
+    difficulty: editorial(2),
+    beginnerScore: editorial(4),
+    mapQuery: "大芝水門 広島",
+    runReport: {
+      mode: "run",
+      text: "記録アプリの画面から。1時間1分43秒、平均ペース 1km 9分01秒（距離にすると約6.8km）、上りの高低差 45m。",
+      distanceKm: 6.8,
+    },
+    tags: ["川沿い", "平坦", "片道"],
+    relatedArticles: [],
+    sources: ROUTE_SOURCES,
+    updatedAt: OPERATOR_CHECKED,
+  },
+  /* ------------------------------------------------------------ 運営者が通った道 3. 川をめぐる */
+  {
+    slug: "kawa-meguri",
+    name: "川をめぐる、14km",
+    kana: "かわをめぐる",
+    area: "中区・南区",
+    catch: "デルタの街を、川でひとまわり",
+    description:
+      "中央公園から北へ。本川に沿って三篠橋へ、白島の川沿いを抜けて京橋川の分かれ目まで。そこから京橋川に沿って南へくだり、縮景園の横、鶴見橋、比治山橋を過ぎて御幸橋まで。千田町を抜けて元安川に出たら、今度は川に沿って北へ、原爆ドームを通って戻ってきます。運営者は、朝から3時間ほどかけて歩きました。走っても、歩いても。",
+    status: "surveyed",
+    route: {
+      gpx: "kawa-meguri.gpx",
+      map: map("kawa-meguri"),
+      kind: "loop",
+      summary: "中央公園 → 本川 → 三篠橋 → 白島 → 京橋川（西岸）→ 御幸橋 → 元安川（東岸）→ 原爆ドーム → 中央公園",
+      note: TRACED_NOTE,
+    },
+    features: [
+      "本川・京橋川・元安川。三つの川をつないで、街をひとまわり",
+      "広島城、縮景園、原爆ドームの近くを通ります",
+      "ほぼ平らで、長い距離を歩く・走る練習に",
+      "途中の橋で曲がれば、短くすることもできます",
+    ],
+    cautions: [
+      SUMMER,
+      NIGHT_RIVER,
+      "14kmあります。水分を持つか、途中で買える場所を確かめておきましょう。",
+      "川と川をつなぐ区間は一般の道路です。信号と車に注意してください。",
+    ],
+    shoes: [
+      { purpose: "long", text: "走るなら、後半も脚を守ってくれるクッションのあるシューズを。" },
+      { purpose: "easy", text: "歩くなら、履き慣れたジョグ用のシューズがいちばん楽です。" },
+    ],
+    nearby: ["広島城", "縮景園", "原爆ドーム", "平和記念公園"],
+    facts: {
+      start: fromOsm("中央公園"),
+      distanceKm: traced(13.2),
+      elevationGainM: traced(6),
+      hills: traced("ほぼ平ら"),
+      surface: onSite(),
+      signals: { value: "ふつう", verified: false, note: "川と川をつなぐ区間で信号を渡ります（現地確認が必要です）" },
+      toilets: onSite(),
+      water: onSite(),
+      shade: onSite(),
+      access: fromOsm("アストラムライン「県庁前」駅、広島電鉄「原爆ドーム前」電停など"),
+      nightSafety: onSite(),
+      bestTime: { value: "朝", verified: false, note: "運営者は冬の朝8時すぎに出発しました" },
+    },
+    difficulty: editorial(3),
+    beginnerScore: editorial(2),
+    mapQuery: "中央公園 広島市中区",
+    runReport: {
+      date: "2026-11-23",
+      mode: "walk",
+      text: "朝8時12分に出発して、11時25分に戻りました。記録は 14.16km、歩いていた時間は 2時間54分48秒（Apple Watch）。記録に残った天気は、晴れ・気温2℃。",
+      distanceKm: 14.16,
+    },
+    tags: ["川沿い", "平坦", "周回", "ロング", "ウォーキング"],
+    relatedArticles: [],
+    sources: ROUTE_SOURCES,
+    updatedAt: OPERATOR_CHECKED,
   },
 ];
 

@@ -193,6 +193,177 @@ def render(slug):
     print(json.dumps(meta))
 
 
+# ---------------------------------------------------------------- 簡潔な地図（運営者が通った道）
+# 道路・建物・文字を描かず、水面とルートと、いくつかの目印だけで構成する。
+# 色は Atelier（生成り・灰・墨）。投影（zoom・bbox）は詳しい地図と同じなので、ルートの重ね合わせはそのまま使える
+SIMPLE = {
+    "motoyasu-ujina": dict(kind="one-way", size=(1200, 1600), labels=[
+        (34.39547, 132.45352, "原爆ドーム", "r"), (34.3800, 132.4497, "元安川", "l"),
+        (34.3530, 132.4555, "広島港", "l"), (34.34046, 132.46273, "宇品灯台", "r")]),
+    "miyuki-gion": dict(kind="one-way", size=(1200, 1600), labels=[
+        (34.37493, 132.46018, "御幸橋", "r"), (34.39547, 132.45352, "原爆ドーム", "l"),
+        (34.40215, 132.45954, "広島城", "r"), (34.4170, 132.4595, "太田川", "l"), (34.42439, 132.46455, "大芝水門", "r")]),
+    "kawa-meguri": dict(kind="loop", size=(1200, 1600), labels=[
+        (34.40215, 132.45954, "広島城", "c"), (34.40034, 132.46745, "縮景園", "l"),
+        (34.3880, 132.4712, "京橋川", "r"), (34.3800, 132.4497, "元安川", "l"), (34.39547, 132.45352, "原爆ドーム", "l")]),
+}
+LAND = (243, 240, 232)
+WATER = (214, 221, 223)
+INK = (23, 22, 20)
+MUTE = (105, 101, 94)
+
+
+def water_mask(img):
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    return Image.fromarray((((b > r + 30) & (b > 200) & (g > 180)) * 255).astype(np.uint8))
+
+
+def simplify(pts, tol):
+    """線を間引く（Douglas-Peucker）。描画用で、GPX は変えない"""
+    if len(pts) < 3:
+        return pts
+    (ax, ay), (bx, by) = pts[0], pts[-1]
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1e-9
+    far, idx = -1, 0
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]
+        dist = abs(dy * px - dx * py + bx * ay - by * ax) / L if (dx or dy) else math.hypot(px - ax, py - ay)
+        if dist > far:
+            far, idx = dist, i
+    if far <= tol:
+        return [pts[0], pts[-1]]
+    return simplify(pts[: idx + 1], tol)[:-1] + simplify(pts[idx:], tol)
+
+
+def smooth(pts, n=3):
+    """角をまるめる（Chaikin）。始点と終点は動かさない"""
+    for _ in range(n):
+        out = [pts[0]]
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            out += [(0.75 * ax + 0.25 * bx, 0.75 * ay + 0.25 * by), (0.25 * ax + 0.75 * bx, 0.25 * ay + 0.75 * by)]
+        out.append(pts[-1])
+        pts = out
+    return pts
+
+
+def drop_specks(mask, min_area):
+    """小さな水面（池・堀・水路の切れ端）を消す。川と海だけを残す"""
+    from collections import deque
+    a = np.asarray(mask) > 127
+    h, w = a.shape
+    seen = np.zeros_like(a)
+    keep = np.zeros_like(a)
+    for y0 in range(h):
+        row = a[y0] & ~seen[y0]
+        for x0 in np.nonzero(row)[0]:
+            if seen[y0, x0]:
+                continue
+            comp, q = [], deque([(y0, x0)])
+            seen[y0, x0] = True
+            while q:
+                y, x = q.popleft()
+                comp.append((y, x))
+                for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                    if 0 <= ny < h and 0 <= nx < w and a[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        q.append((ny, nx))
+            touches_edge = any(y in (0, h - 1) or x in (0, w - 1) for y, x in comp)
+            if len(comp) >= min_area or (touches_edge and len(comp) >= min_area // 4):
+                ys, xs = zip(*comp)
+                keep[list(ys), list(xs)] = True
+    return Image.fromarray((keep * 255).astype(np.uint8))
+
+
+def render_simple(slug):
+    cfg = SIMPLE[slug]
+    pts = read_gpx(slug)
+    z = cfg.get("zoom", 14)
+    lats = [p[0] for p in pts]; lons = [p[1] for p in pts]
+    bbox = [min(lats), min(lons), max(lats), max(lons)]
+    x0, y1 = tile_xy(bbox[0], bbox[1], z)
+    x1, y0 = tile_xy(bbox[2], bbox[3], z)
+    ew, eh = (x1 - x0) * 256, (y1 - y0) * 256
+    # ルートが画面の主役になるよう、余白を控えめに。縦長の 3:4 を基本に
+    H = int(max(eh * 1.28, ew * 1.6, 640))
+    W = int(max(ew * 1.9, H * 0.75))
+    left = (x0 + x1) / 2 * 256 - W / 2
+    top = (y0 + y1) / 2 * 256 - H / 2
+
+    mask = Image.new("L", (W, H), 0)
+    for tx in range(int(left // 256), int((left + W) // 256) + 1):
+        for ty in range(int(top // 256), int((top + H) // 256) + 1):
+            t = Image.open(io.BytesIO(get(f"https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{tx}/{ty}.png")))
+            mask.paste(water_mask(t), (int(tx * 256 - left), int(ty * 256 - top)))
+            time.sleep(0.04)
+    S = 3
+    # 小さな池や水路の点を消し（開く）、文字や橋で欠けた水面を埋めて（閉じる）、岸の線をなめらかに
+    # 橋で途切れた川をつなぐ（閉じる）→ 小さな池や堀だけを消す
+    m = mask.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7))
+    m = drop_specks(m, min_area=cfg.get("min_water", 400))
+    m = m.resize((W * S, H * S), Image.BILINEAR).filter(ImageFilter.GaussianBlur(1.6 * S))
+    m = m.point(lambda v: 255 if v > 100 else 0).filter(ImageFilter.GaussianBlur(0.8 * S))
+    img = Image.new("RGBA", (W * S, H * S), LAND + (255,))
+    img.paste(Image.new("RGBA", img.size, WATER + (255,)), (0, 0), m)
+
+    xy = []
+    for la, lo in pts:
+        tx, ty = tile_xy(la, lo, z)
+        xy.append(((tx * 256 - left) * S, (ty * 256 - top) * S))
+    def P(la, lo):
+        tx, ty = tile_xy(la, lo, z)
+        return (tx * 256 - left) * S, (ty * 256 - top) * S
+
+    line = smooth(simplify(xy, 2.2 * S))
+    d = ImageDraw.Draw(img)
+    d.line(line, fill=LAND + (255,), width=int(9 * S), joint="curve")
+    d.line(line, fill=INK + (255,), width=int(3.6 * S), joint="curve")
+
+    fja = ImageFont.truetype(FONT_JA, int(13 * S))
+    fsm = ImageFont.truetype(FONT_LATIN, int(10 * S))
+    for la, lo, text, side in cfg["labels"]:
+        px, py = P(la, lo)
+        bb = d.textbbox((0, 0), text, font=fja)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        gap = 12 * S
+        if side == "c":
+            tx, ty = px - tw / 2, py + gap
+        else:
+            tx, ty = (px + gap if side == "r" else px - gap - tw), py - th / 2
+        d.text((tx, ty - bb[1]), text, font=fja, fill=MUTE)
+
+    total = sum(hav(pts[i - 1], pts[i]) for i in range(1, len(pts))) / 1000
+    r = 6.5 * S
+    sx, sy = xy[0]
+    d.ellipse((sx - r, sy - r, sx + r, sy + r), fill=LAND, outline=INK, width=int(2.6 * S))
+    if cfg["kind"] == "one-way":
+        ex, ey = xy[-1]
+        d.ellipse((ex - r, ey - r, ex + r, ey + r), fill=INK)
+
+    # 方位と縮尺（左下に、細く）
+    m_per_px = 156543.03392 * math.cos(math.radians((bbox[0] + bbox[2]) / 2)) / 2 ** z
+    for L in (100, 200, 250, 500, 1000, 2000):
+        if L / m_per_px > W * 0.12:
+            break
+    bx, by = 24 * S, H * S - 24 * S
+    blen = L / m_per_px * S
+    lw = max(2, int(1.2 * S))
+    d.line((bx, by, bx + blen, by), fill=INK, width=lw)
+    d.text((bx + blen + 6 * S, by - 9 * S), f"{L // 1000}km" if L >= 1000 else f"{L}m", font=fsm, fill=INK)
+    nx, ny = bx + 3 * S, by - 26 * S
+    d.line((nx, ny + 9 * S, nx, ny - 6 * S), fill=INK, width=lw)
+    d.polygon([(nx, ny - 11 * S), (nx - 3.5 * S, ny - 4 * S), (nx + 3.5 * S, ny - 4 * S)], fill=INK)
+    d.text((nx + 7 * S, ny - 10 * S), "N", font=fsm, fill=INK)
+
+    out = img.convert("RGB").resize((int(W * 2), int(H * 2)), Image.LANCZOS)  # 画面の2倍の解像度で保存（重ね合わせは W・H で計算）
+    out.save(os.path.join(ROOT, "public", "maps", f"{slug}.webp"), "WEBP", quality=88, method=6)
+    os.makedirs(OUT, exist_ok=True)
+    meta = dict(slug=slug, zoom=z, bbox=[round(v, 6) for v in bbox], width=W, height=H, km=round(total, 2))
+    json.dump(meta, open(os.path.join(OUT, f"{slug}-map.json"), "w"))
+    print(json.dumps(meta))
+
+
 if __name__ == "__main__":
-    for s in sys.argv[1:] or COURSES:
-        render(s)
+    for s in sys.argv[1:] or [*COURSES, *SIMPLE]:
+        render_simple(s) if s in SIMPLE else render(s)

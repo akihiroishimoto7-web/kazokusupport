@@ -335,7 +335,14 @@ export type Course = {
   /** 地図検索に使う語（Googleマップで開く） */
   mapQuery: string;
   /** 実際に走った感想（まだ走っていなければ null） */
-  runReport: null | { date: ISODate; text: string; distanceKm?: number };
+  runReport: null | {
+    /** 日付が分からない記録（画面に日付が写っていない）は省く */
+    date?: ISODate;
+    /** 走った・歩いた・どちらか分からない（記録から判断できないとき） */
+    mode?: "run" | "walk" | "went";
+    text: string;
+    distanceKm?: number;
+  };
   tags: string[];
   relatedArticles: string[];
   sources: Source[];
