@@ -139,7 +139,8 @@ export default async function CoursePage({ params }: Params) {
         ) : null}
         {stats ? (
           <p className="cg-stats__note">
-            OpenStreetMap の道路データと国土地理院の標高データから計算した値です。{hilly ? "上りの多いルートのため、所要時間は歩く場合の目安（時速5km＋上り600mごとに1時間）で計算しています。" : "所要時間は1kmあたり7〜8分で計算しています。"}運営者はまだ走っていません。
+            OpenStreetMap の道路データと国土地理院の標高データから計算した値です。{hilly ? "上りの多いルートのため、所要時間は歩く場合の目安（時速5km＋上り600mごとに1時間）で計算しています。" : "所要時間は1kmあたり7〜8分で計算しています。"}
+            {c.status === "surveyed" ? "線は、運営者が通った記録の画面をもとに、地図データの道に沿って起こした目安です。" : "運営者はまだ走っていません。"}
           </p>
         ) : null}
 
@@ -330,11 +331,14 @@ export default async function CoursePage({ params }: Params) {
         <section className="cg-section" aria-labelledby="report">
           <p className="eyebrow">実走レポート</p>
           <h2 className="cg-h2" id="report">
-            走った感想
+            {c.runReport?.mode === "walk" ? "歩いた記録" : c.runReport?.mode === "went" ? "通った記録" : "走った感想"}
           </h2>
           {c.runReport ? (
             <div className="voice voice--worn">
-              <p className="voice__label">{formatDate(c.runReport.date)}に走りました</p>
+              <p className="voice__label">
+                {c.runReport.date ? `${formatDate(c.runReport.date)}に` : "運営者が"}
+                {c.runReport.mode === "walk" ? "歩きました" : c.runReport.mode === "went" ? "通った道です" : "走りました"}
+              </p>
               <p>{c.runReport.text}</p>
             </div>
           ) : (
