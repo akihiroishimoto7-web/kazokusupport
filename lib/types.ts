@@ -407,4 +407,45 @@ export type SaleInfo = {
   startsAt?: ISODate;
   endsAt: ISODate;
   note?: string;
+  /** 確認した個別の商品（任意）。lib/sales.ts の isShowableItem を満たすものだけ表示 */
+  items?: SaleItem[];
+};
+
+/**
+ * セールの個別商品。実際に確認した値だけを書く（推測しない）。
+ * ポイント還元は価格に混ぜない（priceJpy は支払う金額。ポイントは pointsNote に分けて書く）。
+ */
+export type SaleItem = {
+  /** content/shoes.ts のシリーズ slug */
+  shoe: string;
+  /** モデル名（世代まで。例：Fresh Foam X 880v15） */
+  model: string;
+  /** 型番（取り違え防止） */
+  styleCode?: string;
+  /** メーカー希望小売価格（税込） */
+  msrpJpy: number;
+  /** 販売価格（税込）。ポイントを差し引かない */
+  priceJpy: number;
+  color: string;
+  /** 在庫を確認したサイズ（例：26.0〜27.5cm） */
+  sizes: string;
+  /** 足幅。New Balance のメンズは「D」（標準幅）だけを掲載する */
+  width: string;
+  gender: "メンズ" | "ウィメンズ" | "ユニセックス";
+  /** 送料（円）。無料なら 0。未確認なら null */
+  shippingJpy: number | null;
+  /** ポイント還元の説明（価格とは分けて） */
+  pointsNote?: string;
+  shop: string;
+  url: string;
+  /** 確認した日時（ISO 8601。例：2026-12-20T21:30+09:00） */
+  checkedAt: string;
+  /** セールの終了日（わかる場合） */
+  endsAt?: ISODate;
+  /** この日を過ぎたら、確認し直すまで表示しない */
+  verifyBy: ISODate;
+  /** 確認時に在庫があったか */
+  inStock: boolean;
+  /** 価格の出典（販売ページなど） */
+  source: string;
 };

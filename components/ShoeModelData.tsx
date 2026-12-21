@@ -7,14 +7,16 @@ import { formatDate, formatYen } from "@/lib/format";
  * 公式ストアの価格記録。
  * 観測した日の価格だけを並べます（間の日の価格は推測しません）。2回以上記録があれば線で示します。
  */
-export function PriceHistory({ model, history }: { model: ShoeModel; history: PriceObservation[] }) {
+export function PriceHistory({ model, history, sub = false }: { model: ShoeModel; history: PriceObservation[]; sub?: boolean }) {
   if (!history.length) return null;
   const points = history.slice(-24);
+  const H = sub ? "h3" : "h2";
   return (
-    <section className="shoe__section" aria-labelledby="price-history">
-      <h2 id="price-history">公式ストアの価格の記録</h2>
+    <section className={sub ? "shoe__sub" : "shoe__section"} aria-labelledby="price-history">
+      <H id="price-history">公式ストアの価格の記録</H>
       <p className="spec-help" style={{ marginTop: 0 }}>
-        {model.name}（メンズ）の、メーカー公式オンラインストアでの販売価格（税込）を、確認した日ごとに記録しています。確認していない日の価格はわかりません。
+        {model.name}
+        （メンズ）の、メーカー公式オンラインストアでの販売価格（税込）を、確認した日ごとに記録しています。確認していない日の価格はわかりません。
         {isOffStore(model)
           ? `${formatDate(model.officialListing!.since)}の確認から、公式ストアに商品ページが見つかりません（最後の確認：${formatDate(model.officialListing!.checkedAt)}）。在庫がなくなったのか、販売を終えたのかはわかりません。`
           : null}
@@ -69,11 +71,22 @@ function Sparkline({ points }: { points: PriceObservation[] }) {
 /**
  * 一つ前の世代。公式ストアで値下がりしていることが多いので、比べて選べるようにします。
  */
-export function PreviousModels({ current, previous, brandName }: { current: ShoeModel | null; previous: ShoeModel[]; brandName: string }) {
+export function PreviousModels({
+  current,
+  previous,
+  brandName,
+  sub = false,
+}: {
+  current: ShoeModel | null;
+  previous: ShoeModel[];
+  brandName: string;
+  sub?: boolean;
+}) {
   const rows = [...(current ? [current] : []), ...previous];
+  const H = sub ? "h3" : "h2";
   return (
-    <section className="shoe__section" aria-labelledby="previous">
-      <h2 id="previous">一つ前のモデルとくらべる</h2>
+    <section className={sub ? "shoe__sub" : "shoe__section"} aria-labelledby="previous">
+      <H id="previous">一つ前のモデルとくらべる</H>
       <p className="spec-help" style={{ marginTop: 0 }}>
         新しいモデルが出ると、前の世代は値下がりすることがあります。最新でなくても、十分に走れます。
       </p>
@@ -104,17 +117,13 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
                     {isOffStore(m) ? (
                       <>
                         <span className="muted">掲載なし</span>
-                        <span className="muted compare__date">
-                          {formatDate(m.officialListing!.checkedAt)}確認
-                        </span>
+                        <span className="muted compare__date">{formatDate(m.officialListing!.checkedAt)}確認</span>
                       </>
                     ) : m.officialPrice ? (
                       <>
                         {formatYen(m.officialPrice.priceJpy)}
                         {off ? <span className="price-log__sale price-log__sale--block">{off}%引き</span> : null}
-                        <span className="muted compare__date">
-                          {formatDate(m.officialPrice.checkedAt)}確認
-                        </span>
+                        <span className="muted compare__date">{formatDate(m.officialPrice.checkedAt)}確認</span>
                       </>
                     ) : (
                       <span className="muted">未確認</span>
@@ -128,7 +137,11 @@ export function PreviousModels({ current, previous, brandName }: { current: Shoe
       </div>
       <ul role="list" className="prev-links">
         {previous.map((m) => {
-          const shop = buildShopLinks({ rakuten: `${brandName} ${m.name}`, amazon: `${brandName} ${m.name}`, yahoo: `${brandName} ${m.name}` });
+          const shop = buildShopLinks({
+            rakuten: `${brandName} ${m.name}`,
+            amazon: `${brandName} ${m.name}`,
+            yahoo: `${brandName} ${m.name}`,
+          });
           const sponsored = shop.some((l) => l.sponsored);
           return (
             <li key={m.id}>

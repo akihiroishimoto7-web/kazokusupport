@@ -59,5 +59,63 @@ export function relatedFor(linked: LinkedEntry[], slugs: string[], today: string
 
 /** 新しい値下がり記事（セールのページ用） */
 export function recentDeals(linked: LinkedEntry[], today: string, n = 6, days = 30): LinkedEntry[] {
-  return linked.filter((e) => isDealTitle(e.title) && !isStaleDeal(e, today, days)).slice(0, n);
+  return linked.filter((e) => isDealTitle(e.title) && !isStaleDeal(e, today, days) && isRecommendableDeal(e)).slice(0, n);
+}
+
+/* ---------------------------------------------------------------- 世代と記事の種類（第3フェーズ） */
+
+export type EntryKind = "sale" | "compare" | "review" | "other";
+export const ENTRY_KIND_LABEL: Record<EntryKind, string> = { sale: "セール・価格", compare: "比較", review: "レビュー", other: "記事" };
+
+/** 記事の種類をタイトルから。セール（価格）→ 比較 → レビュー の順に判定 */
+export function entryKind(title: string): EntryKind {
+  const t = title.normalize("NFKC");
+  if (isDealTitle(t)) return "sale";
+  if (/比較|違い|くらべ|vs|VS|どっち|どちら/.test(t)) return "compare";
+  if (/レビュー|履いて|感想|インプレ|km走|走ってみ|履き心地/.test(t)) return "review";
+  return "other";
+}
+
+/**
+ * タイトルの中の世代番号（例：「ゲルニンバス28」「1080 v15」「Pegasus 42」）。
+ * シリーズの言葉の直後に数字があるときだけ読む。読めなければ null（シリーズ単位の記事として扱う）
+ */
+export function generationIn(title: string, slug: string): number | null {
+  const t = title.normalize("NFKC");
+  for (const w of shoeKeywords[slug] ?? []) {
+    const k = w.normalize("NFKC").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const m = t.match(new RegExp(`${k}\\s*[-‐]?\\s*v?\\s*(\\d{1,2})(?!\\d)`, "i"));
+    if (m) return Number(m[1]);
+  }
+  return null;
+}
+
+/**
+ * ニューバランスのセール記事は、メンズ標準幅（D）と明記されたものだけを購入の推薦として出す。
+ * 2E・4E・幅広・幅の記載なしは、セールとしては出さない（モデルの研究資料としての掲載とは別）。
+ */
+export function isRecommendableDeal(e: { title: string; shoes?: string[] }): boolean {
+  const t = e.title.normalize("NFKC");
+  if (!isDealTitle(t)) return true;
+  const nb = (e.shoes ?? []).some((s) => s.startsWith("nb-")) || /ニューバランス|New Balance|\bNB\b/i.test(t);
+  if (!nb) return true;
+  if (/2E|4E|幅広|ワイド|wide/i.test(t)) return false;
+  return /標準幅|D幅|\(D\)|【D】|\bD\b/.test(t);
+}
+
+export type ShoeEntryGroups = { latest: LinkedEntry[]; review: LinkedEntry[]; compare: LinkedEntry[]; sale: LinkedEntry[] };
+
+/**
+ * モデルのページに出すアメブロ記事を、種類ごとに分ける。
+ * - 世代がタイトルに書かれていれば、その世代として扱う（別世代の記事を、いまのモデルの記事として見せない）
+ * - セールは45日以内、かつ購入推薦の条件（NB は D 幅）を満たすものだけ
+ */
+export function groupForShoe(linked: LinkedEntry[], slug: string, today: string): ShoeEntryGroups & { gen: Map<string, number | null> } {
+  const mine = linked.filter((e) => e.shoes.includes(slug)).sort((a, b) => b.date.localeCompare(a.date));
+  const gen = new Map(mine.map((e) => [e.url, generationIn(e.title, slug)]));
+  const sale = mine.filter((e) => entryKind(e.title) === "sale" && !isStaleDeal(e, today) && isRecommendableDeal(e)).slice(0, 3);
+  const review = mine.filter((e) => entryKind(e.title) === "review").slice(0, 4);
+  const compare = mine.filter((e) => entryKind(e.title) === "compare").slice(0, 4);
+  const latest = mine.filter((e) => entryKind(e.title) !== "sale" || (!isStaleDeal(e, today) && isRecommendableDeal(e))).slice(0, 3);
+  return { latest, review, compare, sale, gen };
 }

@@ -16,7 +16,7 @@ import { tools } from "@/content/tools";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${site.url}${p}`;
   const now = new Date().toISOString().slice(0, 10);
-  const statics = ["/", "/life", "/run-beautifully", "/courses/today", "/start", "/shoes", "/gear", "/courses", "/care", "/race", "/essays", "/tools", "/deals", "/shoes/compare", "/about", "/policy", "/credits"];
+  const statics = ["/", "/life", "/run-beautifully", "/courses/today", "/start", "/shoes", "/gear", "/courses", "/care", "/race", "/essays", "/tools", "/deals", "/shoes/compare", "/shoes/next", "/shoes/map", "/shoes/models", "/about", "/policy", "/credits"];
   return [
     ...statics.map((p) => ({ url: u(p), lastModified: now })),
     ...getArticles()

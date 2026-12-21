@@ -3,6 +3,8 @@ import { Plate } from "@/components/Plate";
 import { Arrow } from "@/components/Arrow";
 import { courses, publicCourses } from "@/content/courses";
 import { sales } from "@/content/sales";
+import { activeSales } from "@/lib/sales";
+import { getShoe } from "@/content/shoes";
 import { categories } from "@/content/categories";
 import { featuredEssay } from "@/content/home";
 import { features } from "@/content/features";
@@ -13,6 +15,7 @@ import { formatDate } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { AmebloList } from "@/components/SocialSections";
 import { getAmebloEntries } from "@/lib/ameblo";
+import { isRecommendableDeal, linkEntries } from "@/lib/ameblo-match";
 import { social, amebloUrl, instagramUrl } from "@/content/social";
 
 export const metadata = buildMetadata({ path: "/" });
@@ -28,7 +31,10 @@ export const revalidate = 3600;
  * 設計の考え方は docs/design/system.md
  */
 export default async function HomePage() {
-  const amebloEntries = await getAmebloEntries();
+  // NB のセール記事は D 幅と明記されたものだけ（2E・4E・幅不明は、セールの推薦として出さない）
+  const rawEntries = await getAmebloEntries(20);
+  const okUrls = new Set(linkEntries(rawEntries).filter(isRecommendableDeal).map((e) => e.url));
+  const amebloEntries = rawEntries.filter((e) => okUrls.has(e.url));
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
 
@@ -39,7 +45,7 @@ export default async function HomePage() {
   const feature = features[0];
   const columns = ["column-kipchoge-form", "column-osako-style"].map((s) => getArticle(s)).filter((a): a is NonNullable<typeof a> => Boolean(a));
 
-  const activeSales = sales.filter((s) => s.endsAt >= today);
+  const activeSaleList = activeSales(sales, (slug) => getShoe(slug)?.brand ?? "", today);
 
   const essay = getArticle(featuredEssay);
   const lifeReads = ["start-first-week", "care-knee-pain", "start-make-it-habit"].map((s) => getArticle(s)).filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -167,11 +173,11 @@ export default async function HomePage() {
 
         <div className="hm-shoes__foot at-grid">
           {/* セール：確認できた有効なものがあるときだけ出す */}
-          {activeSales.length ? (
+          {activeSaleList.length ? (
             <div className="hm-shoes__deals">
               <p className="at-label at-label--accent">セール</p>
               <ul role="list" className="at-deals">
-                {activeSales.slice(0, 3).map((s) => (
+                {activeSaleList.slice(0, 3).map((s) => (
                   <li key={s.id}>
                     <a href={s.url} target="_blank" rel="noopener noreferrer">
                       <span>{s.title}</span>

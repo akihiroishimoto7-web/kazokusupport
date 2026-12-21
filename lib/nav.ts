@@ -22,8 +22,12 @@ export const pillars: Pillar[] = [
     href: "/shoes",
     items: [
       { href: "/shoes", label: "ランニングシューズ研究所", note: "悩みから探す、合う一足" },
+      { href: "/shoes/next", label: "次の一足を、今の一足から" },
       { href: "/tools/shoe-finder", label: "シューズ診断" },
+      { href: "/shoes/map", label: "ポジショニングマップ" },
+      { href: "/shoes/models", label: "新旧モデルの比較" },
       { href: "/shoes/compare", label: "シューズをくらべる" },
+      { href: "/tools/rotation", label: "履き分け診断" },
       { href: "/deals", label: "セール情報" },
     ],
   },
@@ -48,6 +52,7 @@ export const pillars: Pillar[] = [
 export const toolsNav: NavItem[] = [
   { href: "/tools/shoe-finder", label: "シューズ診断" },
   { href: "/tools/my-shoes", label: "マイシューズ" },
+  { href: "/tools/rotation", label: "履き分け診断" },
   { href: "/tools/log", label: "記録ノート" },
   { href: "/tools/pace", label: "ペース計算" },
   { href: "/tools/race-checklist", label: "大会の持ち物" },
