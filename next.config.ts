@@ -48,6 +48,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // 掲載をやめたページは、行き止まりにせずコース図鑑へ（2026-12-21 運営者の判断で瀬野川を削除）
+  async redirects() {
+    return [{ source: "/courses/senogawa", destination: "/courses", permanent: true }];
+  },
 };
 
 export default nextConfig;
