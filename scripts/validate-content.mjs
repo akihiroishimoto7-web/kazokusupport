@@ -17,6 +17,9 @@ import { shoes } from "../content/shoes.ts";
 import { brands, shoePurposes } from "../content/brands.ts";
 import { gearCategories, gearScenes } from "../content/gear.ts";
 import { courses } from "../content/courses.ts";
+import { roadTests } from "../content/road-tests.ts";
+import { sales } from "../content/sales.ts";
+import { isStandardWidthNB } from "../lib/sales.ts";
 import { tools } from "../content/tools.ts";
 import { categories } from "../content/categories.ts";
 import { startQuestions, featuredEssay } from "../content/home.ts";
@@ -125,6 +128,32 @@ for (const c of courses) {
   if (c.status === "surveyed" && c.route && !c.route.privacyChecked) err(`${where}: 実走ルートの公開前確認（route.privacyChecked）がありません。docs/ops/course-privacy.md`);
   if (c.story && (c.story.headline.length > 24 || c.story.text.length > 160)) warn(`${where}: story は短く（見出し24字・本文160字まで）`);
   for (const a of c.relatedArticles) if (!articles.has(a)) err(`${where}: 記事 "${a}" がありません`);
+}
+
+/* 実走レビュー：登録のあるシューズだけ。履いていないシューズを登録しない */
+for (const r of roadTests) {
+  const where = `road-tests: ${r.shoe}`;
+  if (!shoes.some((s) => s.slug === r.shoe)) err(`${where}: シューズ "${r.shoe}" がありません`);
+  if (!r.size) err(`${where}: サイズがありません`);
+  if (!r.firstImpression) err(`${where}: 走り始めの印象がありません`);
+  for (const c of r.courses ?? []) if (!courses.some((x) => x.slug === c)) err(`${where}: コース "${c}" がありません`);
+  for (const ph of r.photos ?? []) if (!photos[ph]) err(`${where}: 写真ID "${ph}" がありません`);
+}
+
+/* セール：個別商品は、確認した値がそろっているものだけ。NB メンズは標準幅（D）だけ */
+for (const sale of sales) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(sale.endsAt)) err(`sales: ${sale.id}: endsAt の形式が違います`);
+  for (const i of sale.items ?? []) {
+    const where = `sales: ${sale.id}: ${i.model}`;
+    const shoe = shoes.find((s) => s.slug === i.shoe);
+    if (!shoe) err(`${where}: シューズ "${i.shoe}" がありません`);
+    if (!(i.priceJpy > 0 && i.msrpJpy > 0)) err(`${where}: 価格・希望小売価格がありません`);
+    if (i.priceJpy > i.msrpJpy) err(`${where}: 販売価格が希望小売価格より高くなっています（ポイントを差し引いていないか確認）`);
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(i.checkedAt)) err(`${where}: checkedAt は日時（例：2026-12-20T21:30+09:00）で書いてください`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(i.verifyBy)) err(`${where}: verifyBy（確認期限）がありません`);
+    if (!i.source || !i.url) err(`${where}: 出典・販売ページがありません`);
+    if (shoe && !isStandardWidthNB(i, shoe.brand)) err(`${where}: New Balance のメンズは標準幅（D）だけを掲載します（幅：${i.width}）`);
+  }
 }
 
 /* カテゴリー・トップ */

@@ -8,9 +8,11 @@ import { brands, shoePurposes } from "@/content/brands";
 import { getShoe, modelsInResearch, publicShoes } from "@/content/shoes";
 import { formatYen } from "@/lib/format";
 import { sales } from "@/content/sales";
+import { activeSales } from "@/lib/sales";
 import { labPromises } from "@/content/lab";
 import { AmebloList } from "@/components/SocialSections";
 import { getAmebloEntries } from "@/lib/ameblo";
+import { isRecommendableDeal, linkEntries } from "@/lib/ameblo-match";
 import { social, amebloUrl } from "@/content/social";
 import { getArticlesByCategory } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
@@ -21,13 +23,29 @@ export const metadata = buildMetadata({ title: cat.name, description: cat.intro,
 
 export const revalidate = 3600;
 
+const LAB_TOOLS = [
+  { href: "/shoes/next", q: "いまの靴は気に入っている。でも、もう少し何かがほしい", name: "次の一足を、今の一足から" },
+  { href: "/shoes/models", q: "新しいモデルが出た。買い替える価値はある？", name: "新旧モデルの比較" },
+  { href: "/shoes/map", q: "重さ・価格・厚さで、全体を見わたしたい", name: "ポジショニングマップ" },
+  { href: "/tools/rotation", q: "何足あればいい？ いまの靴で足りている？", name: "履き分け診断" },
+];
+
+const LAB_FAQ = [
+  { q: "はじめての一足は、何を基準に選べばいい？", a: "値段や流行より、足に合うかどうか。走る目的と距離から、合うタイプを先に知ると迷いにくくなります。", href: "/tools/shoe-finder", link: "シューズ診断へ" },
+  { q: "最新モデルと前のモデル、どちらを買うべき？", a: "前のモデルに不満がなく、値下がりしているなら、それで十分なことも多いはずです。", href: "/shoes/models", link: "新旧モデルの比較へ" },
+  { q: "ドロップやスタックハイトとは？", a: "かかとと前足部の厚さの差と、底の厚さのこと。数字の意味を知ると、比較がしやすくなります。", href: "/articles/shoes-glossary", link: "シューズの言葉へ" },
+  { q: "シューズは何足あればいい？", a: "一足でも走れます。練習の種類や距離が増えたときに、役割の違う靴を考えれば十分です。", href: "/tools/rotation", link: "履き分け診断へ" },
+];
+
 export default async function ShoesPage() {
-  const amebloEntries = await getAmebloEntries(social.ameblo.limit);
+  const rawEntries = await getAmebloEntries(social.ameblo.limit + 10);
+  const okUrls = new Set(linkEntries(rawEntries).filter(isRecommendableDeal).map((e) => e.url));
+  const amebloEntries = rawEntries.filter((e) => okUrls.has(e.url)).slice(0, social.ameblo.limit);
   const all = publicShoes();
   const reviews = all.filter((s) => s.status === "review");
   const articles = getArticlesByCategory("shoes");
   const today = new Date().toISOString().slice(0, 10);
-  const activeSales = sales.filter((s) => s.endsAt >= today);
+  const activeSaleList = activeSales(sales, (slug) => getShoe(slug)?.brand ?? "", today);
 
   return (
     <div className="hub shoes-hub">
@@ -60,6 +78,24 @@ export default async function ShoesPage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="wrap hub__section" aria-labelledby="lab-tools">
+        <h2 className="hub__h2" id="lab-tools">
+          研究所の道具
+        </h2>
+        <ul role="list" className="lab-tools">
+          {LAB_TOOLS.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="lab-tools__item">
+                <span className="lab-tools__q">{t.q}</span>
+                <span className="lab-tools__name">
+                  {t.name} <Arrow />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap hub__section" aria-labelledby="promise">
@@ -176,13 +212,13 @@ export default async function ShoesPage() {
         </ul>
       </section>
 
-      {activeSales.length ? (
+      {activeSaleList.length ? (
         <section className="wrap hub__section" aria-labelledby="sales">
           <h2 className="hub__h2" id="sales">
             確認できているセール
           </h2>
           <ul role="list" className="index-list">
-            {activeSales.map((s) => (
+            {activeSaleList.map((s) => (
               <li key={s.id}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="index-item">
                   <span className="index-item__body">
@@ -199,6 +235,23 @@ export default async function ShoesPage() {
           </ul>
         </section>
       ) : null}
+
+      <section className="wrap hub__section" aria-labelledby="faq">
+        <h2 className="hub__h2" id="faq">
+          よくある疑問
+        </h2>
+        <dl className="lab-faq">
+          {LAB_FAQ.map((f) => (
+            <div key={f.q}>
+              <dt>{f.q}</dt>
+              <dd>
+                {f.a}
+                <Link href={f.href}>{f.link}</Link>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section className="wrap hub__section" aria-labelledby="all">
         <h2 className="hub__h2" id="all">

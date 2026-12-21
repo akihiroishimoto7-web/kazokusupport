@@ -54,6 +54,14 @@ export const tools: ToolInfo[] = [
     meta: "端末に保存・登録不要",
   },
   {
+    id: "rotation",
+    title: "履き分け診断",
+    description: "持っている靴と、週の回数・月の距離・練習・目標・予算から、いまの靴で足りているかを判定。足りていれば「買い足し不要」と答えます。",
+    href: "/tools/rotation",
+    status: "live",
+    meta: "マイシューズと連動",
+  },
+  {
     id: "log",
     title: "ランニング記録ノート",
     description: "距離とタイムを入れるだけで、週ごとの距離・ペース・VO2maxをグラフに。記録はこの端末にだけ保存されます。",

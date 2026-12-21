@@ -1,0 +1,708 @@
+/* ==================================================================
+   ランニングシューズ研究所（第3フェーズ）
+   次の一足・ポジショニングマップ・履き分け・実走レビュー・詳細の章立て
+   ================================================================== */
+
+/* ---------------------------------------------------------------- 次の一足を、今の一足から */
+.ns {
+  max-width: 46rem;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.ns__step {
+  margin-top: 1.75rem;
+}
+.ns__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+}
+.ns__select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.ns__cur {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-mute);
+}
+.ns__first {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.ns__note {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--ink);
+  background: var(--paper-deep);
+  font-size: 0.9375rem;
+}
+.ns__list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ns__item {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+.ns__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+.ns__name a {
+  color: inherit;
+}
+.ns__tag {
+  margin-left: 0.6rem;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  color: var(--ink-mute);
+}
+.ns__reason {
+  margin: 0.3rem 0 0.75rem;
+  font-size: 0.9375rem;
+}
+.ns__nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+.ns__nums dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+.ns__nums dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+}
+.ns__row {
+  margin-top: 0.6rem;
+}
+.ns__row-label {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+.ns__row ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1em;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.ns__row--warn .ns__row-label {
+  color: var(--enji);
+}
+
+/* ---------------------------------------------------------------- 詳細ページの章立て（01〜12） */
+.shoe-toc {
+  margin: 0 0 var(--space-6, 2rem);
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.shoe-toc ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.shoe-toc a {
+  display: flex;
+  gap: 0.6rem;
+  min-height: 32px;
+  align-items: center;
+  color: var(--ink-soft, var(--ink));
+  text-decoration: none;
+}
+.shoe-toc a:hover {
+  color: var(--ink);
+}
+.shoe-toc__no,
+.lab-no {
+  font-family: var(--font-latin, inherit);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+.lab-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  scroll-margin-top: 5rem;
+}
+.lab-no {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.shoe__lead {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+.shoe__sub {
+  margin-top: 1.75rem;
+}
+.shoe__sub > h3 {
+  margin-bottom: 0.6rem;
+  font-size: var(--fs-sm, 0.875rem);
+  letter-spacing: 0.04em;
+}
+.shoe__fit--one {
+  display: block;
+}
+.shoe__more {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+.trait-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trait-chips li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.8125rem;
+}
+.trait-chips li + li {
+  margin-top: 0;
+}
+.quote-list {
+  padding-left: 0;
+  list-style: none;
+}
+.quote-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.quote-list q {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.quote-list__src {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-mute);
+  font-size: 0.75rem;
+}
+.gen-tag {
+  margin-left: 0.6rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.6875rem;
+}
+.src-kind {
+  display: inline-block;
+  min-width: 8.5em;
+  margin-right: 0.5rem;
+  color: var(--ink-mute);
+  font-size: 0.75rem;
+}
+.road-test {
+  padding: 1.25rem;
+  background: var(--paper-raised);
+  border-top: 2px solid var(--ink);
+}
+.road-test__label {
+  font-family: var(--font-latin, inherit);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+.road-test__meta {
+  color: var(--ink-mute);
+  font-size: 0.8125rem;
+}
+.road-test__miles {
+  padding-left: 0;
+  list-style: none;
+}
+.road-test__miles li {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.road-test__km {
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 720px) {
+  .shoe-toc ol {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- ポジショニングマップ */
+.smap {
+  max-width: 52rem;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.smap__axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.smap__filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+}
+.smap__filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+.smap__filters select {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+.smap__check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem !important;
+  min-height: 44px;
+  align-self: end;
+  font-size: 0.875rem !important;
+  color: var(--ink) !important;
+}
+.smap__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  touch-action: manipulation;
+}
+.smap__grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.smap__tick,
+.smap__axis {
+  fill: var(--ink-mute);
+  font-size: 11px;
+}
+.smap__axis {
+  font-size: 12px;
+}
+.smap__pt circle:first-child {
+  fill: var(--ink);
+  transition: r 0.15s ease;
+}
+.smap__pt.is-prev circle:first-child {
+  fill: var(--paper-raised);
+  stroke: var(--ink-mute);
+  stroke-width: 1.5;
+}
+.smap__pt.is-on circle:first-child {
+  fill: var(--ink);
+  stroke: var(--paper-raised);
+  stroke-width: 2;
+}
+.smap__hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.smap__hit:focus {
+  outline: none;
+}
+.smap__hit:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.smap__name {
+  fill: var(--ink);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--paper-raised);
+  stroke-width: 4px;
+}
+.smap__card {
+  min-height: 7.5rem;
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border-top: 2px solid var(--ink);
+  background: var(--paper-raised);
+}
+.smap__card-brand {
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.06em;
+}
+.smap__card-name {
+  font-size: 1.25rem;
+}
+.smap__card-catch {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9375rem;
+}
+.smap__card-facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+}
+.smap__card-facts div {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+}
+.smap__card-facts dt {
+  color: var(--ink-mute);
+}
+.smap__notes {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+.smap__notes p + p,
+.smap__notes details {
+  margin-top: 0.75rem;
+}
+@media (min-width: 720px) {
+  .smap__filters {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.smap__lead {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+/* ---------------------------------------------------------------- 新旧モデルの比較 */
+.gen-hub {
+  max-width: 52rem;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.gen-list {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gen-card {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+}
+.gen-card__brand {
+  color: var(--ink-mute);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.gen-card__title {
+  margin: 0.15rem 0 1rem;
+  font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+}
+.gen-table th[scope="row"] {
+  width: 9.5em;
+  font-weight: 400;
+  color: var(--ink-mute);
+  font-size: 0.8125rem;
+}
+.gen-table td {
+  font-size: 0.875rem;
+}
+.gen-card__label {
+  margin-bottom: 0.35rem;
+  color: var(--ink-mute);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.gen-card__changes {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.gen-card__merits {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.gen-card__merits ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 0.875rem;
+}
+.gen-waiting {
+  margin-top: 3rem;
+}
+@media (min-width: 720px) {
+  .gen-card__merits {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- 履き分け診断 */
+.rot {
+  max-width: 46rem;
+}
+.rot__step,
+.rot__result {
+  margin-top: 2rem;
+}
+.rot__owned {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.rot__owned li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule);
+}
+.rot__remove {
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink-mute);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.rot__grid {
+  display: grid;
+  gap: 0.9rem;
+}
+.rot__grid label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--ink-mute);
+}
+.rot__grid select {
+  min-height: 48px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.rot__verdict {
+  padding: 1rem 1.1rem;
+  border-top: 2px solid var(--ink-mute);
+  background: var(--paper-raised);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.rot__verdict.is-enough {
+  border-top-color: var(--moss, var(--ink));
+}
+.rot__cover {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+}
+.rot__cover div {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.rot__cover dt {
+  color: var(--ink-mute);
+}
+.rot__plan {
+  padding: 0;
+  list-style: none;
+}
+.rot__plan li {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  font-size: 0.9375rem;
+}
+.rot__plan li + li {
+  margin-top: 0;
+}
+.rot__notes {
+  margin-top: 1rem;
+  padding-left: 1.1em;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.rot__cands ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.rot__cands li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.rot__price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rot__rules {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+@media (min-width: 720px) {
+  .rot__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- セールの個別商品 */
+.deal-items {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.deal-item {
+  padding: 1rem 1.1rem;
+  border-top: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+}
+.deal-item__name {
+  font-size: 1.125rem;
+}
+.deal-item__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin: 0.25rem 0 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.deal-item__facts {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.deal-item__facts div {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+}
+.deal-item__facts dt {
+  color: var(--ink-mute);
+}
+
+/* ---------------------------------------------------------------- 研究所ハブ */
+.lab-tools {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.lab-tools__item {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+.lab-tools__q {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+.lab-tools__name {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+}
+.lab-faq {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  max-width: 44rem;
+}
+.lab-faq dt {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+}
+.lab-faq dd {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+.lab-faq dd a {
+  margin-left: 0.4em;
+}
+@media (min-width: 720px) {
+  .lab-tools {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+.table-wrap .gen-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.gen-table th,
+.gen-table td,
+.gen-table th[scope="row"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.gen-table thead th {
+  font-size: 0.75rem;
+}
+@media (max-width: 719px) {
+  .gen-table th[scope="row"] {
+    width: 6.5em;
+  }
+}
+.gen-list > li,
+.gen-card .table-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
