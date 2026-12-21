@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { mainNav, subNav } from "@/lib/nav";
+import { pillars, subNav, toolsNav } from "@/lib/nav";
 
 export function Wordmark() {
   return (
@@ -20,10 +20,10 @@ export function Wordmark() {
 
 const TABS = [
   { href: "/", label: "ホーム" },
-  { href: "/start", label: "はじめる" },
-  { href: "/shoes", label: "シューズ" },
-  { href: "/courses", label: "コース" },
-] as const;
+  ...pillars.map((p) => ({ href: p.href, label: p.short })),
+];
+/** LIFE の柱に属するページ（/start・/essays など）にいるときも、LIFE を現在地として示す */
+const LIFE_PATHS = pillars.find((p) => p.id === "life")!.items.map((i) => i.href);
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,7 +50,8 @@ export function SiteHeader() {
   };
   const close = () => dialogRef.current?.close();
 
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isCurrent = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) || (href === "/life" && LIFE_PATHS.some((h) => pathname === h || pathname.startsWith(`${h}/`)));
 
   return (
     <>
@@ -61,13 +62,18 @@ export function SiteHeader() {
           </Link>
           <nav className="site-nav" aria-label="主なカテゴリー">
             <ul role="list">
-              {mainNav.slice(0, 5).map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
-                    {n.short}
+              {pillars.map((p) => (
+                <li key={p.id}>
+                  <Link href={p.href} aria-current={isCurrent(p.href) ? "page" : undefined}>
+                    {p.short}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/tools" aria-current={isCurrent("/tools") ? "page" : undefined}>
+                  ツール
+                </Link>
+              </li>
             </ul>
           </nav>
           <button type="button" className="menu-button" onClick={open} aria-haspopup="dialog">
@@ -117,28 +123,42 @@ export function SiteHeader() {
             </button>
           </div>
           <nav aria-label="サイトメニュー">
-            <ol role="list" className="menu-sheet__list">
-              {mainNav.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} onClick={close} aria-current={isCurrent(n.href) ? "page" : undefined}>
-                    <span className="menu-sheet__label">{n.label}</span>
-                    <span className="menu-sheet__note">{n.note}</span>
+            <ol role="list" className="menu-sheet__list menu-pillars">
+              {pillars.map((p) => (
+                <li key={p.id} className="menu-pillar">
+                  <Link href={p.href} onClick={close} className="menu-pillar__head" aria-current={isCurrent(p.href) ? "page" : undefined}>
+                    <span className="menu-pillar__en latin">{p.en}</span>
+                    <span className="menu-sheet__label">{p.label}</span>
                   </Link>
-                  {n.href === "/shoes" ? (
-                    <p className="menu-sheet__quick">
-                      <Link href="/tools/shoe-finder" onClick={close}>
-                        シューズ診断
-                      </Link>
-                      <Link href="/shoes/compare" onClick={close}>
-                        くらべる
-                      </Link>
-                    </p>
-                  ) : null}
+                  <ul role="list" className="menu-pillar__items">
+                    {p.items.map((i) => (
+                      <li key={i.href}>
+                        <Link href={i.href} onClick={close} aria-current={pathname === i.href ? "page" : undefined}>
+                          {i.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
+              <li className="menu-pillar">
+                <Link href="/tools" onClick={close} className="menu-pillar__head">
+                  <span className="menu-pillar__en latin">TOOLS</span>
+                  <span className="menu-sheet__label">診断とツール</span>
+                </Link>
+                <ul role="list" className="menu-pillar__items">
+                  {toolsNav.map((i) => (
+                    <li key={i.href}>
+                      <Link href={i.href} onClick={close}>
+                        {i.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
             </ol>
             <ul role="list" className="menu-sheet__sub">
-              {subNav.map((n) => (
+              {subNav.filter((n) => n.href !== "/tools").map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} onClick={close}>
                     {n.label}

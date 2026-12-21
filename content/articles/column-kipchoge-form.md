@@ -8,6 +8,7 @@ status: published
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 hero: own-river-sunlight
+series: { id: run-beautifully, order: 1 }
 seasons: [spring, summer, autumn, winter]
 levels: [first, beginner, intermediate]
 related: [start-easy-pace, essay-keep-going]

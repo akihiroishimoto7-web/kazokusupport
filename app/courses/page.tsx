@@ -5,7 +5,9 @@ import { categories } from "@/content/categories";
 import { publicCourses } from "@/content/courses";
 import { getPhoto } from "@/content/photos";
 import { getArticlesByCategory } from "@/lib/articles";
-import { courseStats, ROUTE_KIND_LABEL } from "@/lib/course-stats";
+import { courseStats, courseSummary, ROUTE_KIND_LABEL } from "@/lib/course-stats";
+import { MOOD_RULES, MOODS, RELIABILITY, moodsOf, reliabilityOf } from "@/lib/course-moods";
+import { CourseFilter, type FilterMeta } from "@/components/CourseFilter";
 import { buildMetadata } from "@/lib/seo";
 
 const cat = categories.hiroshima;
@@ -23,6 +25,9 @@ export default function CoursesPage() {
   const list = publicCourses();
   const articles = getArticlesByCategory("hiroshima");
   const cover = getPhoto(COVER);
+  const summaries = list.map((c) => courseSummary(c));
+  const meta: FilterMeta[] = summaries.map((m) => ({ slug: m.slug, moods: moodsOf(m), km: m.km, wards: m.wards, reliability: reliabilityOf(m.status) }));
+  const wards = [...new Set(summaries.flatMap((m) => m.wards))];
   return (
     <div className="cx">
       <header className="cg-cover cx-cover">
@@ -48,15 +53,15 @@ export default function CoursesPage() {
       <div className="wrap">
         <Breadcrumbs items={[{ name: cat.name, path: cat.path }]} />
         <p className="cg-lede cx-lede">
-          距離と高低差は、OpenStreetMap の道路データと国土地理院の標高データから作った想定ルートで計算しています。トイレや駅の情報も地図データにもとづくもので、現地での確認が必要です。運営者が実際に走ったコースから、感想を書き足していきます。
+          運営者が実際に走った「実走済み」、地図データから作った「想定ルート」、場所だけを紹介している「調査中」を分けて載せています。距離と高低差は、地図データ（OpenStreetMap・国土地理院）から計算した値です。
         </p>
 
-        <ul role="list" className="cx-list">
-          {list.map((c) => {
+        <CourseFilter meta={meta} wards={wards}>
+          {list.map((c, i) => {
             const s = courseStats(c);
+            const rel = reliabilityOf(c.status);
             return (
-              <li key={c.slug}>
-                <Link href={`/courses/${c.slug}`} className="cx-item">
+                <Link key={c.slug} href={`/courses/${c.slug}`} className="cx-item">
                   <div className="cx-item__media">
                     {c.photo ? (
                       <Photo id={c.photo} ratio="4/3" sizes="(min-width: 960px) 40vw, 100vw" caption={false} />
@@ -76,7 +81,10 @@ export default function CoursesPage() {
                     )}
                   </div>
                   <div className="cx-item__text">
-                    <p className="cx-item__area">{c.area}</p>
+                    <p className="cx-item__area">
+                      <span className={`cx-trust cx-trust--${rel}`}>{RELIABILITY[rel].label}</span>
+                      {c.area}
+                    </p>
                     <h2 className="cx-item__name">{c.name}</h2>
                     <p className="cx-item__catch">{c.catch}</p>
                     {s && c.route ? (
@@ -91,12 +99,19 @@ export default function CoursesPage() {
                     ) : (
                       <p className="cx-item__nums cx-item__nums--muted">{c.itinerary ? "片道・経由地と登山口の案内" : "ルートを調査中"}</p>
                     )}
+                    {MOODS.map((m) => {
+                      const why = MOOD_RULES[m.id](summaries[i]!);
+                      return why ? (
+                        <p key={m.id} className="cx-why" data-mood={m.id}>
+                          {why}
+                        </p>
+                      ) : null;
+                    })}
                   </div>
                 </Link>
-              </li>
             );
           })}
-        </ul>
+        </CourseFilter>
 
         {articles.length ? (
           <section className="cg-section" aria-labelledby="read">

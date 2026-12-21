@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getSeriesInfo } from "@/content/series";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Photo } from "@/components/Photo";
@@ -47,6 +48,7 @@ export default async function ArticlePage({ params }: Params) {
   const { segments, toc } = renderArticleBody(article.body);
   const isEssay = article.category === "essay";
   const series = article.series ? getSeries(article.series.id) : [];
+  const seriesInfo = article.series ? getSeriesInfo(article.series.id) : undefined;
   const idx = series.findIndex((s) => s.slug === article.slug);
   const prev = idx > 0 ? series[idx - 1] : undefined;
   const next = idx >= 0 && idx < series.length - 1 ? series[idx + 1] : undefined;
@@ -67,7 +69,14 @@ export default async function ArticlePage({ params }: Params) {
       <header className="article__head wrap">
         <p className="article__cat">
           <Link href={cat.path}>{cat.name}</Link>
-          {article.series && idx >= 0 ? <span className="article__step num">　{idx + 1} / {series.length}</span> : null}
+          {seriesInfo ? (
+            <span className="article__step">
+              　<Link href={seriesInfo.path}>{seriesInfo.title}</Link>
+              <span className="num">　第{idx + 1}回</span>
+            </span>
+          ) : article.series && idx >= 0 ? (
+            <span className="article__step num">　{idx + 1} / {series.length}</span>
+          ) : null}
         </p>
         <h1 className="article__title">{article.title}</h1>
         {article.lede ? <p className="article__lede">{article.lede}</p> : null}
