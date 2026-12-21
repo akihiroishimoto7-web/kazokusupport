@@ -4,6 +4,7 @@ import L from "leaflet";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CourseMapItem } from "@/lib/course-stats";
+import { formatMinutes, minutesFor } from "@/lib/course-plan";
 
 const KIND = { loop: "周回", "out-and-back": "往復", "one-way": "片道" } as const;
 const TRUST = { surveyed: "実走済み", routed: "想定ルート", guide: "調査中", outline: "調査中", draft: "" } as const;
@@ -152,7 +153,9 @@ export default function CourseMap({ items }: { items: CourseMapItem[] }) {
               <p className="cm__nums num">
                 {it.km.toFixed(1)}km{it.kind ? `・${KIND[it.kind]}` : ""}
                 {it.gainM != null ? `・上り${it.gainM}m` : ""}
-                <span>ゆっくり走って約{Math.round(it.km * 7.5)}分</span>
+                <span>
+                  ゆっくり走って約{formatMinutes(minutesFor(it.km, 7, it.gainM ?? 0))}〜{formatMinutes(minutesFor(it.km, 8, it.gainM ?? 0))}
+                </span>
               </p>
             ) : (
               <p className="cm__nums">{it.atLabel ? `印の位置：${it.atLabel}` : "ルートは調査中"}</p>
