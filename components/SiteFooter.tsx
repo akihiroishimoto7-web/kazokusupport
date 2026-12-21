@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { mainNav, subNav } from "@/lib/nav";
+import { pillars, subNav, toolsNav } from "@/lib/nav";
 import { channels, site } from "@/content/site";
 import { amebloUrl, instagramUrl, social } from "@/content/social";
 import { affiliateActive } from "@/lib/shop";
@@ -19,15 +19,30 @@ export function SiteFooter() {
             {affiliateActive ? "一部のリンクはアフィリエイト広告を利用しています。" : null}
           </p>
         </div>
-        <nav className="site-footer__nav" aria-label="フッター" data-placement="footer">
-          <ul role="list">
-            {mainNav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href}>{n.label}</Link>
-              </li>
-            ))}
-          </ul>
-          <ul role="list">
+        <nav className="site-footer__nav site-footer__pillars" aria-label="フッター" data-placement="footer">
+          {pillars.map((p) => (
+            <div key={p.id} className="site-footer__pillar">
+              <p className="site-footer__en latin">{p.en}</p>
+              <ul role="list">
+                {p.items.map((n) => (
+                  <li key={n.href}>
+                    <Link href={n.href}>{n.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="site-footer__pillar">
+            <p className="site-footer__en latin">TOOLS</p>
+            <ul role="list">
+              {toolsNav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href}>{n.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul role="list" className="site-footer__sub">
             {subNav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href}>{n.label}</Link>

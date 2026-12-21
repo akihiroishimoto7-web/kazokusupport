@@ -342,6 +342,22 @@ export type Course = {
     mode?: "run" | "walk" | "went";
     text: string;
     distanceKm?: number;
+    /** かかった時間（記録の表示どおり。例：1時間1分43秒） */
+    duration?: string;
+    /** 記録した機器・アプリ（例：Apple Watch） */
+    device?: string;
+    /** 履いたシューズ（content/shoes.ts の slug。なければ名前） */
+    shoes?: string;
+    /** 運営者の感想としての、おすすめの季節・時間帯 */
+    season?: string;
+    /** 途中で短くできる地点 */
+    shortcuts?: string[];
+    /** 走ったあとに立ち寄りたい場所 */
+    after?: string[];
+    /** 運営者が撮った写真（content/photos.ts の ID） */
+    photos?: string[];
+    /** 短いエッセイ（段落は空行で区切る） */
+    essay?: string;
   };
   tags: string[];
   relatedArticles: string[];

@@ -53,3 +53,20 @@ export function routeOnMap(c: Course): RoutePoint[] | null {
     return { x: +(((x - left) / W) * 100).toFixed(2), y: +(((y - top) / H) * 100).toFixed(2), km: +km.toFixed(3), ele: p.ele };
   });
 }
+
+/** 絞り込み・提案に使う、コースの要約（クライアントへ渡せる形） */
+export function courseSummary(c: Course): import("./course-moods").CourseSummary {
+  const s = courseStats(c);
+  return {
+    slug: c.slug,
+    name: c.name,
+    catch: c.catch,
+    area: c.area,
+    wards: c.area.split("・").map((w) => w.trim()),
+    status: c.status,
+    kind: c.route?.kind ?? (c.itinerary ? "one-way" : null),
+    km: s ? +s.distanceKm.toFixed(1) : null,
+    gainM: s?.elevationGainM ?? null,
+    tags: c.tags,
+  };
+}

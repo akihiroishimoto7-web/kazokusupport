@@ -5,7 +5,8 @@ import { ArticleIndex } from "@/components/ArticleList";
 import { ShoeList } from "@/components/ShoeList";
 import { categories } from "@/content/categories";
 import { brands, shoePurposes } from "@/content/brands";
-import { modelsInResearch, publicShoes } from "@/content/shoes";
+import { getShoe, modelsInResearch, publicShoes } from "@/content/shoes";
+import { formatYen } from "@/lib/format";
 import { sales } from "@/content/sales";
 import { labPromises } from "@/content/lab";
 import { AmebloList } from "@/components/SocialSections";
@@ -80,6 +81,34 @@ export default async function ShoesPage() {
           <AmebloList entries={amebloEntries} blogUrl={amebloUrl()} blogTitle={social.ameblo.title} heading="レビューと比較の新しい記事" placement="shoes-hub" />
         </section>
       ) : null}
+
+      {/* 定価の一覧（以前はトップページにあったもの。研究所に集約） */}
+      <section className="wrap hub__section" aria-labelledby="prices">
+        <h2 className="hub__h2" id="prices">
+          数値を確認したモデルの定価
+        </h2>
+        <table className="at-ledger hub-ledger">
+          <caption className="sr-only">数値を確認したモデルと、税込の定価</caption>
+          <tbody>
+            {modelsInResearch
+              .filter((m) => m.status === "confirmed")
+              .map((m) => {
+                const s = getShoe(m.shoe);
+                return (
+                  <tr key={m.name}>
+                    <th scope="row">
+                      <Link href={`/shoes/${m.shoe}`} className="latin">
+                        {m.name}
+                      </Link>
+                    </th>
+                    <td className="num">{s?.specs.priceJpy.value ? formatYen(s.specs.priceJpy.value) : "—"}</td>
+                  </tr>
+                );
+              })}
+          </tbody>
+        </table>
+        <p className="hub__note">価格は税込の定価。確認日と出典は、各シューズのページに載せています。</p>
+      </section>
 
       <section className="wrap hub__section" aria-labelledby="research">
         <h2 className="hub__h2" id="research">

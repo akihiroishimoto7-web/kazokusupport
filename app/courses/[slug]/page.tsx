@@ -14,6 +14,8 @@ import { CourseExplorer } from "@/components/CourseExplorer";
 import { formatDate } from "@/lib/format";
 import { buildMetadata, placeJsonLd } from "@/lib/seo";
 import type { Course } from "@/lib/types";
+import { RELIABILITY, reliabilityOf } from "@/lib/course-moods";
+import { getShoe } from "@/content/shoes";
 
 type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -48,6 +50,9 @@ const FACT_ROWS: { key: keyof Course["facts"]; label: string }[] = [
   { key: "bestTime", label: "おすすめの時間帯" },
 ];
 
+/** 未確認でも必ず表示する、安全に関わる項目 */
+const SAFETY_KEYS: (keyof Course["facts"])[] = ["signals", "nightSafety"];
+
 export default async function CoursePage({ params }: Params) {
   const { slug } = await params;
   const c = getCourse(slug);
@@ -70,6 +75,10 @@ export default async function CoursePage({ params }: Params) {
           <p className="cg-cover__area">広島市{c.area}</p>
           <h1 className="cg-cover__name">{c.name}</h1>
           <p className="cg-cover__catch">{c.catch}</p>
+          <p className={`cg-trust cg-trust--${reliabilityOf(c.status)}`}>
+            <span className="cg-trust__label">{RELIABILITY[reliabilityOf(c.status)].label}</span>
+            <span className="cg-trust__note">{RELIABILITY[reliabilityOf(c.status)].note}</span>
+          </p>
           {c.itinerary ? (
             <dl className="cg-journey">
               <div>
@@ -131,10 +140,13 @@ export default async function CoursePage({ params }: Params) {
                 <small>分</small>
               </dd>
             </div>
-            <div>
-              <dt>初心者へのおすすめ</dt>
-              <dd className="cg-stats__dots">{c.beginnerScore.value ? dots(c.beginnerScore.value) : "—"}</dd>
-            </div>
+            {/* おすすめ度は、運営者が走ったコースだけに出す（未走のルートに根拠のない評価をつけない） */}
+            {c.status === "surveyed" && c.beginnerScore.value ? (
+              <div>
+                <dt>初心者へのおすすめ（運営者の目安）</dt>
+                <dd className="cg-stats__dots">{dots(c.beginnerScore.value)}</dd>
+              </div>
+            ) : null}
           </dl>
         ) : null}
         {stats ? (
@@ -278,30 +290,42 @@ export default async function CoursePage({ params }: Params) {
             アクセスと設備
           </h2>
           <p className="cg-stats__note cg-facts-note">
-            「要確認」は地図データや一般的な目安にもとづく情報、「未確認」はまだ調べられていない項目です。どちらも現地での確認が必要です。情報源はページの最後にまとめています。
+            地図データや一般的な目安にもとづく値には「要確認」をつけています。情報源はページの最後にまとめています。
           </p>
           <dl className="spec-table">
-            <div>
-              <dt>坂道</dt>
-              <dd>
-                <FactValue fact={c.facts.hills} compact />
-              </dd>
-            </div>
-            <div>
-              <dt>難易度（目安）</dt>
-              <dd>
-                <FactValue fact={c.difficulty} format={(v) => dots(v)} compact />
-              </dd>
-            </div>
-            {FACT_ROWS.map((r) => (
+            {c.facts.hills.value != null ? (
+              <div>
+                <dt>坂道</dt>
+                <dd>
+                  <FactValue fact={c.facts.hills} compact />
+                </dd>
+              </div>
+            ) : null}
+            {c.status === "surveyed" && c.difficulty.value ? (
+              <div>
+                <dt>難易度（運営者の目安）</dt>
+                <dd>
+                  <FactValue fact={c.difficulty} format={(v) => dots(v)} compact />
+                </dd>
+              </div>
+            ) : null}
+            {FACT_ROWS.filter((r) => c.facts[r.key].value != null || SAFETY_KEYS.includes(r.key)).map((r) => (
               <div key={r.key}>
                 <dt>{r.label}</dt>
                 <dd>
-                  <FactValue fact={c.facts[r.key] as never} compact />
+                  {c.facts[r.key].value != null ? (
+                    <FactValue fact={c.facts[r.key] as never} compact />
+                  ) : (
+                    <span className="cg-unknown">未確認。安全に関わるため、明るい時間に現地で確かめてください</span>
+                  )}
                 </dd>
               </div>
             ))}
           </dl>
+          {(() => {
+            const unknown = FACT_ROWS.filter((r) => c.facts[r.key].value == null && !SAFETY_KEYS.includes(r.key)).map((r) => r.label);
+            return unknown.length ? <p className="cg-unknown-list">まだ確かめていないこと：{unknown.join("・")}</p> : null;
+          })()}
         </section>
 
         {c.cautions.length ? (
@@ -340,6 +364,7 @@ export default async function CoursePage({ params }: Params) {
                 {c.runReport.mode === "walk" ? "歩きました" : c.runReport.mode === "went" ? "通った道です" : "走りました"}
               </p>
               <p>{c.runReport.text}</p>
+              <RecordDetails r={c.runReport} />
             </div>
           ) : (
             <p className="muted">運営者はまだこのコースを走っていません。走ったら、ここに書きます。</p>
@@ -403,5 +428,41 @@ export default async function CoursePage({ params }: Params) {
 
       <JsonLd data={placeJsonLd({ name: c.name, description: c.description, path: `/courses/${c.slug}`, photo: c.photo })} />
     </article>
+  );
+}
+
+/** 実走の記録：登録された項目だけを出す（空欄や「未確認」を並べない） */
+function RecordDetails({ r }: { r: NonNullable<Course["runReport"]> }) {
+  const shoe = r.shoes ? getShoe(r.shoes) : undefined;
+  const rows: [string, React.ReactNode][] = [];
+  if (r.distanceKm) rows.push(["記録の距離", `${r.distanceKm}km`]);
+  if (r.duration) rows.push(["かかった時間", r.duration]);
+  if (r.device) rows.push(["記録", r.device]);
+  if (shoe) rows.push(["履いたシューズ", <Link key="s" href={`/shoes/${shoe.slug}`}>{shoe.series}</Link>]);
+  else if (r.shoes) rows.push(["履いたシューズ", r.shoes]);
+  if (r.season) rows.push(["おすすめの季節・時間帯（感想）", r.season]);
+  if (r.shortcuts?.length) rows.push(["短くするなら", r.shortcuts.join("／")]);
+  if (r.after?.length) rows.push(["走ったあとに", r.after.join("／")]);
+  return (
+    <>
+      {rows.length ? (
+        <dl className="cg-record">
+          {rows.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {r.photos?.length ? (
+        <div className="cg-record__photos">
+          {r.photos.map((id) => (
+            <Photo key={id} id={id} ratio="4/3" sizes="(min-width: 960px) 40vw, 100vw" />
+          ))}
+        </div>
+      ) : null}
+      {r.essay ? <div className="cg-record__essay">{r.essay.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}</div> : null}
+    </>
   );
 }
