@@ -121,6 +121,9 @@ for (const c of courses) {
   if (c.status === "routed" && !c.route) err(`${where}: routed なのに route がありません`);
   for (const s of c.shoes) if (s.purpose && !purposeIds.includes(s.purpose)) err(`${where}: shoes の用途 "${s.purpose}" がありません`);
   if (c.status === "surveyed" && !c.runReport) warn(`${where}: 走って確認済みなのに runReport が空です`);
+  // 実走の記録から作ったルートは、自宅や生活圏が分からないことを確かめてから公開する（docs/ops/course-privacy.md）
+  if (c.status === "surveyed" && c.route && !c.route.privacyChecked) err(`${where}: 実走ルートの公開前確認（route.privacyChecked）がありません。docs/ops/course-privacy.md`);
+  if (c.story && (c.story.headline.length > 24 || c.story.text.length > 160)) warn(`${where}: story は短く（見出し24字・本文160字まで）`);
   for (const a of c.relatedArticles) if (!articles.has(a)) err(`${where}: 記事 "${a}" がありません`);
 }
 

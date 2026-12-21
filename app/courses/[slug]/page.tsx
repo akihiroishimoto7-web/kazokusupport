@@ -8,13 +8,16 @@ import { JsonLd } from "@/components/JsonLd";
 import { courses, getCourse, indexableCourse, publicCourses } from "@/content/courses";
 import { getPurpose } from "@/content/brands";
 import { getPhoto } from "@/content/photos";
-import { getArticle } from "@/lib/articles";
-import { courseStats, hikeMinutes, jogMinutes, routeOnMap, ROUTE_KIND_LABEL } from "@/lib/course-stats";
+import { getArticle, getArticlesByCategory } from "@/lib/articles";
+import { courseStats, courseSummary, hikeMinutes, jogMinutes, routeOnMap, ROUTE_KIND_LABEL } from "@/lib/course-stats";
 import { CourseExplorer } from "@/components/CourseExplorer";
 import { formatDate } from "@/lib/format";
 import { buildMetadata, placeJsonLd } from "@/lib/seo";
 import type { Course } from "@/lib/types";
 import { RELIABILITY, reliabilityOf } from "@/lib/course-moods";
+import { shoeTypeFor } from "@/lib/course-shoes";
+import { CourseSave } from "@/components/CourseSave";
+import { PaceTimes } from "@/components/PaceTimes";
 import { getShoe } from "@/content/shoes";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -61,7 +64,8 @@ export default async function CoursePage({ params }: Params) {
   const points = routeOnMap(c);
   const photo = getPhoto(c.photo);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery)}`;
-  const related = c.relatedArticles.map((s) => getArticle(s)).filter(Boolean);
+  // 関連記事：指定がなければ、「広島で走る前に」の記事から自動で
+  const related = (c.relatedArticles.length ? c.relatedArticles.map((s) => getArticle(s)) : getArticlesByCategory("hiroshima").slice(0, 3)).filter(Boolean);
   const others = courses.filter((x) => x.slug !== c.slug && x.status !== "draft");
   const hilly = Boolean(stats && (stats.elevationGainM ?? 0) >= 100);
   const [minA, minB] = stats ? (hilly ? hikeMinutes(stats.distanceKm, stats.elevationGainM ?? 0) : jogMinutes(stats.distanceKm)) : [0, 0];
@@ -156,7 +160,58 @@ export default async function CoursePage({ params }: Params) {
           </p>
         ) : null}
 
+        {c.story ? (
+          <section className="cg-story" aria-label="編集者から">
+            <p className="cg-story__headline">{c.story.headline}</p>
+            <p className="cg-story__text">{c.story.text}</p>
+          </section>
+        ) : null}
+
         <p className="cg-lede">{c.description}</p>
+
+        <CourseSave slug={c.slug} />
+
+        {c.route && stats ? (
+          <section className="cg-section" aria-labelledby="time">
+            <p className="eyebrow">走る前に</p>
+            <h2 className="cg-h2" id="time">
+              出発・ゴールと、時間の目安
+            </h2>
+            <dl className="cg-points">
+              <div>
+                <dt>出発</dt>
+                <dd>{c.facts.start.value ?? "未確認"}</dd>
+              </div>
+              {c.route.kind === "one-way" ? (
+                <div>
+                  <dt>ゴール</dt>
+                  <dd>{c.route.goal ?? "未確認"}（片道）</dd>
+                </div>
+              ) : c.route.kind === "out-and-back" ? (
+                <>
+                  <div>
+                    <dt>折り返し</dt>
+                    <dd>{c.route.turn ?? "未確認"}</dd>
+                  </div>
+                  <div>
+                    <dt>ゴール</dt>
+                    <dd>出発地点に戻る（往復）</dd>
+                  </div>
+                </>
+              ) : (
+                <div>
+                  <dt>ゴール</dt>
+                  <dd>出発地点に戻る（周回）</dd>
+                </div>
+              )}
+              <div>
+                <dt>ルート</dt>
+                <dd>{c.route.summary}</dd>
+              </div>
+            </dl>
+            <PaceTimes km={stats.distanceKm} gainM={stats.elevationGainM ?? 0} kind={c.route.kind} />
+          </section>
+        ) : null}
 
         {c.status === "outline" ? (
           <aside className="state-note">
@@ -263,26 +318,49 @@ export default async function CoursePage({ params }: Params) {
           </section>
         ) : null}
 
-        {c.shoes.length ? (
-          <section className="cg-section" aria-labelledby="shoes">
-            <p className="eyebrow">足もと</p>
-            <h2 className="cg-h2" id="shoes">
-              おすすめのシューズ
-            </h2>
-            <ul role="list" className="cg-shoes">
-              {c.shoes.map((s) => (
-                <li key={s.text}>
-                  <p>{s.text}</p>
-                  {s.purpose ? (
-                    <Link href={`/shoes/purpose/${s.purpose}`} className="more__link">
-                      「{getPurpose(s.purpose).title}」のシューズを見る <Arrow />
-                    </Link>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+        {(() => {
+          const t = shoeTypeFor(courseSummary(c));
+          const worn = c.runReport?.shoes ? getShoe(c.runReport.shoes) : undefined;
+          return (
+            <section className="cg-section" aria-labelledby="shoes">
+              <p className="eyebrow">足もと</p>
+              <h2 className="cg-h2" id="shoes">
+                このコースに合うシューズ
+              </h2>
+              {worn || c.runReport?.shoes ? (
+                <div className="cg-worn">
+                  <p className="cg-worn__label">運営者が実際に履いて走ったシューズ</p>
+                  <p className="cg-worn__name">{worn ? <Link href={`/shoes/${worn.slug}`}>{worn.series}</Link> : c.runReport!.shoes}</p>
+                </div>
+              ) : null}
+              <div className="cg-type">
+                <p className="cg-type__label">コースの特徴から（タイプの目安）</p>
+                <p className="cg-type__name">{t.type}</p>
+                <p className="cg-type__why">{t.why}</p>
+                {t.purpose ? (
+                  <Link href={`/shoes/purpose/${t.purpose}`} className="more__link">
+                    「{getPurpose(t.purpose).title}」のシューズを見る <Arrow />
+                  </Link>
+                ) : null}
+              </div>
+              {c.shoes.length ? (
+                <ul role="list" className="cg-shoes">
+                  {c.shoes.map((s) => (
+                    <li key={s.text}>
+                      <p>{s.text}</p>
+                      {s.purpose && s.purpose !== t.purpose ? (
+                        <Link href={`/shoes/purpose/${s.purpose}`} className="more__link">
+                          「{getPurpose(s.purpose).title}」のシューズを見る <Arrow />
+                        </Link>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="cg-type__note">いまのシューズで走れるなら、それで十分です。買い替えは、すり減りや痛みが気になってからで。</p>
+            </section>
+          );
+        })()}
 
         <section className="cg-section" aria-labelledby="facts">
           <p className="eyebrow">出かける前に</p>
@@ -290,7 +368,7 @@ export default async function CoursePage({ params }: Params) {
             アクセスと設備
           </h2>
           <p className="cg-stats__note cg-facts-note">
-            地図データや一般的な目安にもとづく値には「要確認」をつけています。情報源はページの最後にまとめています。
+            公式の案内などの出典で確かめた値には印をつけず、地図データや一般的な目安にもとづく推定には「要確認」をつけています。現地での確認は、確かめた日とともに書き足していきます。情報源はページの最後にまとめています。
           </p>
           <dl className="spec-table">
             {c.facts.hills.value != null ? (

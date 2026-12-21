@@ -21,9 +21,10 @@
 | `photos` | 写真の ID（`content/photos.ts`） |
 | `essay` | 短いエッセイ（段落は空行で区切る） |
 
+- 新しいコースは `content/courses.ts` に1件足すだけで、一覧・地図・詳細・今日の一本・関連記事・季節・サイトマップに反映されます（テンプレート：`docs/templates/course.md`）
 - 新しいコースのルート線は、記録の画面から起こせます（手順：`scripts/README-routes.md`）
+- 公開前に、自宅や生活圏が分からないことを確かめる（`docs/ops/course-privacy.md`。確認日を `route.privacyChecked` に。ないと `npm run check` で止まる）
 - 実走したコースは `status: "surveyed"` に。トップの「今日、どこを走ろう。」に、日替わりで出るようになります
-- 出発点は公共の場所に。自宅の近くが写る記録は、そのまま公開しない
 
 ## 2. 写真を足す
 
