@@ -1,6 +1,11 @@
 "use client";
 import { Children, useMemo, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { DISTANCE_BANDS, MOODS, RELIABILITY, type MoodId, type Reliability } from "@/lib/course-moods";
+import type { CourseMapItem } from "@/lib/course-stats";
+
+// 地図は「地図」を選んだときだけ読み込む（一覧だけ見る人に、地図の重さを負わせない）
+const CourseMap = dynamic(() => import("./CourseMap"), { ssr: false, loading: () => <div className="cm__map cm__map--loading">地図を読み込んでいます…</div> });
 
 export type FilterMeta = { slug: string; moods: MoodId[]; km: number | null; wards: string[]; reliability: Reliability };
 
@@ -9,7 +14,8 @@ export type FilterMeta = { slug: string; moods: MoodId[]; km: number | null; war
  * 何も選ばなければ全件（検索エンジンにも全件が見える）。
  * 気分を選ぶと、各コースの「この気分に合う理由」が表示される（理由は各項目の中に data-mood つきで入っている）。
  */
-export function CourseFilter({ meta, wards, children }: { meta: FilterMeta[]; wards: string[]; children: ReactNode }) {
+export function CourseFilter({ meta, wards, mapItems, children }: { meta: FilterMeta[]; wards: string[]; mapItems: CourseMapItem[]; children: ReactNode }) {
+  const [view, setView] = useState<"list" | "map">("list");
   const [mood, setMood] = useState<MoodId | null>(null);
   const [band, setBand] = useState<string | null>(null);
   const [ward, setWard] = useState<string | null>(null);
@@ -75,7 +81,15 @@ export function CourseFilter({ meta, wards, children }: { meta: FilterMeta[]; wa
           )}
         </p>
       </div>
-      <ul role="list" className="cx-list">
+      <div className="cf__views" role="group" aria-label="表示の切り替え">
+        {(["list", "map"] as const).map((v) => (
+          <button key={v} type="button" className="cf__view" aria-pressed={view === v} onClick={() => setView(v)}>
+            {v === "list" ? "一覧" : "地図"}
+          </button>
+        ))}
+      </div>
+      {view === "map" ? <CourseMap items={mapItems.filter((_, i) => visible[i])} /> : null}
+      <ul role="list" className="cx-list" hidden={view === "map"}>
         {items.map((child, i) => (visible[i] ? <li key={meta[i]!.slug}>{child}</li> : null))}
       </ul>
       {count === 0 ? <p className="cf__empty">この条件に合うコースは、まだありません。条件をひとつ外してみてください。</p> : null}

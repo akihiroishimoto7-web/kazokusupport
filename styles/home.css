@@ -535,3 +535,536 @@
   font-family: var(--font-serif);
   line-height: 2.1;
 }
+
+/* ==================================================================
+   コース図鑑の地図（地理院タイルを落ち着いた色に）
+   ================================================================== */
+.cf__views {
+  display: inline-flex;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cf__view {
+  min-height: 40px;
+  min-width: 5.5rem;
+  padding: 0 1.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.cf__view[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cm {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+.cm__map {
+  height: min(72svh, 640px);
+  min-height: 380px;
+  margin-inline: calc(-1 * var(--space-4, 20px));
+  background: #ece8de;
+  touch-action: pan-x pan-y;
+}
+@media (min-width: 720px) {
+  .cm__map {
+    margin-inline: 0;
+  }
+}
+.cm__map--loading {
+  display: grid;
+  place-items: center;
+  color: var(--ink-mute);
+  font-size: 0.875rem;
+}
+/* 地図は背景に退いて、ルートが主役になるように */
+.cm .leaflet-tile-pane {
+  filter: grayscale(0.85) sepia(0.12) contrast(0.82) brightness(1.08);
+  opacity: 0.62;
+}
+.cm .leaflet-container {
+  font-family: inherit;
+  background: #f3f0e8;
+}
+.cm .leaflet-control-attribution {
+  font-size: 0.6875rem;
+  background: rgb(247 245 240 / 0.85);
+}
+.cm .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  color: var(--ink);
+}
+.cm__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.9rem;
+}
+.cm__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+.cm__key {
+  display: inline-block;
+  width: 1.5rem;
+  height: 0;
+  border-top: 3px solid var(--ink);
+  margin-left: 0.4rem;
+}
+.cm__key--dash {
+  border-top-style: dashed;
+  opacity: 0.7;
+}
+.cm__key--dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px dashed var(--ink);
+  border-radius: 50%;
+  background: #d9d4c9;
+}
+.cm__locate {
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.cm__geo,
+.cm__hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+.cm__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+.cm__visual {
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  background: var(--paper-deep);
+}
+.cm__body > p {
+  margin: 0;
+}
+.cm__meta {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+.cm__name {
+  margin-top: 0.2rem !important;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.cm__headline {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.cm__nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+  margin: 0.4rem 0 0.7rem !important;
+  font-size: 0.8125rem;
+}
+.cm__nums span {
+  color: var(--ink-mute);
+}
+.cm__close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--ink-mute);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* ==================================================================
+   今日の一本
+   ================================================================== */
+.cp-page__head {
+  padding-block: clamp(1rem, 4vw, 3rem) 1rem;
+}
+.cp-page__kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+}
+.cp-page__title {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.cp {
+  max-width: 46rem;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.cp__step {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.cp__step legend {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+}
+.cp__no {
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-mute);
+}
+.cp .cf__chip small {
+  margin-left: 0.4em;
+  font-size: 0.6875rem;
+  opacity: 0.75;
+}
+.cp__custom {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.cp__custom input {
+  width: 5.5rem;
+  min-height: 40px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.cp__err {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  color: var(--enji);
+}
+.cp__result {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ink);
+}
+.cp__h {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+.cp__list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cp__list > li {
+  border-top: 1px solid var(--rule);
+}
+.cp__item {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.25rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.cp__name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.cp__nums {
+  font-size: 0.875rem;
+}
+.cp__why {
+  margin-top: 0.5rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+.cp__reasons {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.cp__none {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+.cp__rule {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--ink-mute);
+}
+
+/* ==================================================================
+   自分だけのコース図鑑
+   ================================================================== */
+.cs {
+  margin-top: 1.5rem;
+}
+.cs__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cs__note {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+.cs__note a {
+  margin-left: 0.5em;
+  color: var(--ink);
+}
+.mc {
+  max-width: 46rem;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.mc__list {
+  margin-top: 2rem;
+}
+.mc__h {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.mc__list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mc__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.mc__item a {
+  display: grid;
+  flex: 1;
+  padding: 0.9rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.mc__name {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+}
+.mc__meta {
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+.mc__remove {
+  min-height: 40px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--ink-mute);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.mc__empty {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  line-height: 2;
+}
+.mc__data {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.mc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.mc__msg {
+  margin-top: 0.75rem;
+  color: var(--ink);
+}
+
+/* ==================================================================
+   コース詳細：編集者の視点・出発とゴール・ペース別の時間・シューズ
+   ================================================================== */
+.cg-story {
+  margin: clamp(2rem, 5vw, 3rem) 0 1.5rem;
+}
+.cg-story__headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.cg-story__text {
+  margin: 1rem 0 0;
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 2.05;
+  color: var(--ink-soft);
+}
+.cg-points {
+  display: grid;
+  gap: 0;
+  margin: 0 0 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.cg-points > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.cg-points dt {
+  color: var(--ink-mute);
+}
+.cg-points dd {
+  margin: 0;
+}
+.pt__what {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.pt__table {
+  width: 100%;
+  max-width: 28rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.pt__table th,
+.pt__table td {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-weight: 400;
+}
+.pt__table td {
+  text-align: right;
+}
+.pt__custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+.pt__custom input {
+  width: 5.5rem;
+  min-height: 40px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.pt__custom output {
+  font-weight: 600;
+}
+.pt__help {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--ink-mute);
+}
+.cg-worn,
+.cg-type {
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+}
+.cg-worn {
+  border-color: var(--ink);
+}
+.cg-worn__label,
+.cg-type__label {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+.cg-worn__name,
+.cg-type__name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+}
+.cg-type__why {
+  margin: 0.4rem 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.cg-type__note {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-mute);
+}
+.cx-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 1.5rem 0 0;
+}
+.cs-season__lede {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  line-height: 2;
+  color: var(--ink-soft);
+}
+.cs-season__note {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-mute);
+}

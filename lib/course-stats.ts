@@ -70,3 +70,46 @@ export function courseSummary(c: Course): import("./course-moods").CourseSummary
     tags: c.tags,
   };
 }
+
+export type CourseMapItem = {
+  slug: string;
+  name: string;
+  headline: string;
+  km: number | null;
+  gainM: number | null;
+  kind: "loop" | "out-and-back" | "one-way" | null;
+  status: Course["status"];
+  /** ルートの線（間引いたもの。[緯度, 経度]） */
+  line: [number, number][];
+  /** 線がないコースの位置 */
+  at: [number, number] | null;
+  atLabel: string | null;
+  visual: { src: string; kind: "photo" | "map" } | null;
+};
+
+/** 全コースの地図に使うデータ。線は120点ほどに間引く（地図の上で見分けられれば十分） */
+export function courseMapItem(c: Course, photoSrc?: string): CourseMapItem {
+  const s = courseStats(c);
+  let line: [number, number][] = [];
+  if (c.route) {
+    const file = path.join(process.cwd(), "public", "gpx", path.basename(c.route.gpx));
+    if (fs.existsSync(file)) {
+      const pts = parseGpx(fs.readFileSync(file, "utf8"));
+      const step = Math.max(1, Math.ceil(pts.length / 120));
+      line = pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map((p) => [+p.lat.toFixed(5), +p.lon.toFixed(5)]);
+    }
+  }
+  return {
+    slug: c.slug,
+    name: c.name,
+    headline: c.story?.headline ?? c.catch,
+    km: s ? +s.distanceKm.toFixed(1) : null,
+    gainM: s?.elevationGainM ?? null,
+    kind: c.route?.kind ?? (c.itinerary ? "one-way" : null),
+    status: c.status,
+    line,
+    at: line.length ? null : c.location?.at ?? null,
+    atLabel: line.length ? null : c.location?.label ?? null,
+    visual: photoSrc ? { src: photoSrc, kind: "photo" } : c.route ? { src: c.route.map.src, kind: "map" } : null,
+  };
+}

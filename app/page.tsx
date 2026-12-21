@@ -92,6 +92,9 @@ export default async function HomePage() {
                 <Link href={`/courses/${route.slug}`} className="at-link">
                   この道を見る <Arrow />
                 </Link>
+                <Link href="/courses/today" className="at-link">
+                  時間と気分から選ぶ <Arrow />
+                </Link>
                 <Link href="/courses" className="at-link">
                   広島ランニングコース図鑑（{courseCount}コース） <Arrow />
                 </Link>

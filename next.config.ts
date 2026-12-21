@@ -8,13 +8,13 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), interest-cohort=()" },
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
       // GA4（content/analytics.ts）の計測ビーコン用に Google のドメインだけを許可
-      "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
+      "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://cyberjapandata.gsi.go.jp",
       "font-src 'self'",
       "style-src 'self' 'unsafe-inline'",
       // Next.js のインラインスクリプトのため 'unsafe-inline' を許可。外部スクリプトは GA4（gtag.js）だけ
@@ -47,6 +47,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  // 掲載をやめたページは、行き止まりにせずコース図鑑へ（2026-12-21 運営者の判断で瀬野川を削除）
+  async redirects() {
+    return [{ source: "/courses/senogawa", destination: "/courses", permanent: true }];
   },
 };
 

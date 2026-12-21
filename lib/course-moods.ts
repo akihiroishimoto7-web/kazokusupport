@@ -1,4 +1,4 @@
-import type { Course } from "./types";
+import type { Course } from "./types.ts";
 
 /**
  * コースの「気分」と「信頼性」

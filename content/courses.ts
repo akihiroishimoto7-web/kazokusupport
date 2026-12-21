@@ -171,6 +171,7 @@ export const courses: Course[] = [
     description:
       "広島の中心部を流れる太田川（本川）の東岸、基町の川沿いをたどるルートです。原爆ドームのそばの相生橋から、空鞘橋の先、三篠橋までを往復します。地図上ではほとんど高低差がなく、街なかにいながら長く信号を気にせず走れる区間があるのが魅力です。",
     status: "routed",
+    story: { headline: "考えごとを、川に流す。", text: "街の真ん中で、川と同じ向きに走る。橋から橋へ、信号を気にせず進める区間があるので、ペースのことも、考えごとも、少しずつ川に預けていけます。" },
     photo: "motomachi-riverside-path",
     route: {
       gpx: "otagawa-riverside.gpx",
@@ -178,6 +179,7 @@ export const courses: Course[] = [
       kind: "out-and-back",
       summary: "相生橋 → 空鞘橋 → 三篠橋で折り返し",
       note: ROUTE_NOTE,
+      turn: "三篠橋",
     },
     features: [
       "川を左右に見ながら走れる、ほぼ平らなルート",
@@ -268,6 +270,8 @@ export const courses: Course[] = [
     description:
       "牛田総合公園の奥から山に入り、見立山、神田山、牛田山、尾長山と尾根をたどります。尾長山からは山根口へ下り、街の道を少し歩いて天神峠西口から二葉山へ。広島東照宮の横に下りれば、広島駅の新幹線口はすぐそこです。山を越えて駅に着く、片道のトレイルです。",
     status: "guide",
+    location: { at: [34.42274, 132.48552], label: "牛田山の山頂（OpenStreetMap）" },
+    story: { headline: "街のすぐそばにある、静けさ。", text: "広島駅から近い住宅地の奥に、尾根の道が続いています。五つの山をつなぎ、最後は駅へ下りてくる。街と山の近さが、この街らしさです。" },
     photo: "ushitayama-view",
     itinerary: {
       from: { name: "東区スポーツセンター口", note: "アストラムライン 牛田駅から" },
@@ -423,6 +427,7 @@ export const courses: Course[] = [
     description:
       "元安川と本川にはさまれた平和記念公園のまわりを、川沿いと平和大通りでつなぐ約2kmの周回です。ここは慰霊の場でもあります。公園内では周囲の方への配慮を忘れず、式典や行事のある日は走るのを控えるなど、場所への敬意を大切にしてください。",
     status: "routed",
+    story: { headline: "朝の街を、ゆっくりと。", text: "人の少ない早朝に、二つの川のあいだを一周。ここは祈りの場所でもあります。速さを忘れて、ゆっくり走るのが似合う道です。" },
     photo: "own-dome-night",
     route: {
       gpx: "peace-park.gpx",
@@ -479,6 +484,7 @@ export const courses: Course[] = [
       kind: "one-way",
       summary: "JR可部駅 → 寺山公園（片道）",
       note: ROUTE_NOTE,
+      goal: "寺山公園",
     },
     features: ["駅から近い、短い上り坂", "坂道に慣れるための練習に", "可部の街並みを見下ろせる位置へ"],
     cautions: ["上り坂を含みます。最初は歩いて上ってもかまいません。", "暗くなる前に下りましょう。", SUMMER],
@@ -517,6 +523,7 @@ export const courses: Course[] = [
     description:
       "比治山下電停から比治山公園に上り、公園の中を巡って戻る約2.2kmの周回です。地図データ上の上りは約66m。市街地のすぐそばで、ほどよい坂道と緑を楽しめます。公園内には広島市現代美術館があります。",
     status: "routed",
+    story: { headline: "少しだけ、坂に挑む日。", text: "街なかの小さな山で、約2kmの周回。上りは約66m（地図データから）。坂道の練習を、無理のない距離で始められます。" },
     route: {
       gpx: "hijiyama.gpx",
       map: map("hijiyama"),
@@ -554,43 +561,6 @@ export const courses: Course[] = [
     sources: ROUTE_SOURCES,
     updatedAt: CHECKED,
   },
-  /* ------------------------------------------------------------ 8. 瀬野川 */
-  {
-    slug: "senogawa",
-    name: "瀬野川河川敷",
-    kana: "せのがわ かせんじき",
-    area: "安芸区",
-    catch: "東部の川沿いを、のびやかに",
-    description:
-      "市の東部、安芸区を流れる瀬野川の川沿いです。地図データで想定ルートを作りましたが、道が川沿いをたどっているかを確認できなかったため、ルートの掲載を見送っています。実際に走って確かめてから掲載します。",
-    status: "outline",
-    features: [],
-    cautions: [SUMMER],
-    shoes: [],
-    nearby: [],
-    facts: {
-      start: onSite(),
-      distanceKm: unknown(),
-      elevationGainM: unknown(),
-      hills: unknown(),
-      surface: onSite(),
-      signals: onSite(),
-      toilets: onSite(),
-      water: onSite(),
-      shade: onSite(),
-      access: fromOsm("JR山陽本線「中野東」駅・「瀬野」駅が流域の近くにあります"),
-      nightSafety: onSite(),
-      bestTime: unknown(),
-    },
-    difficulty: unknown(),
-    beginnerScore: unknown(),
-    mapQuery: "瀬野川 広島市安芸区",
-    runReport: null,
-    tags: ["川沿い", "調査中"],
-    relatedArticles: [],
-    sources: [OSM],
-    updatedAt: CHECKED,
-  },
   /* ------------------------------------------------------------ そのほか */
   {
     slug: "peace-wing",
@@ -601,6 +571,7 @@ export const courses: Course[] = [
     description:
       "中央公園の一角にあるサッカースタジアムの周辺です。すぐそばを川が流れ、川沿いの道とあわせて走ることができます。広島城・中央公園の周回や、太田川の川沿いのルートと組み合わせるのもおすすめです。試合やイベントのある日は人が多くなります。",
     status: "outline",
+    location: { at: [34.4015, 132.45458], label: "エディオンピースウイング広島（OpenStreetMap）" },
     photo: "own-stadium-lawn",
     features: ["広島城・中央公園、太田川の川沿いのルートと組み合わせやすい"],
     cautions: ["試合・イベント開催日は混雑します。開催日程は公式情報で確認してください。"],
@@ -639,12 +610,15 @@ export const courses: Course[] = [
     description:
       "原爆ドームのそばから、元安川に沿って南へ。南千田橋で向こう岸へ渡り、宇品の街を抜けて広島港へ出ます。最後は元宇品の島をたどって、先端の宇品灯台まで。川が少しずつ海に変わっていく、片道のコースです。帰りは広島港から路面電車で街へ戻れます。",
     status: "surveyed",
+    story: { headline: "海が見えるところまで。", text: "原爆ドームのそばから、川の流れと同じ向きに南へ。街の音が少しずつ遠のいて、最後に島の先の灯台に着きます。行き先が決まっている片道は、それだけで小さな旅になります。" },
     route: {
       gpx: "motoyasu-ujina.gpx",
       map: map("motoyasu-ujina"),
       kind: "one-way",
       summary: "相生橋 → 元安川（西岸）→ 南千田橋 → 元安川（東岸）→ 広島港 → 元宇品 → 宇品灯台",
       note: TRACED_NOTE,
+      goal: "宇品灯台（元宇品）",
+      privacyChecked: "2026-12-20",
     },
     features: [
       "街の真ん中から、海の灯台まで。景色の変わり方を味わえる片道",
@@ -704,6 +678,8 @@ export const courses: Course[] = [
       kind: "one-way",
       summary: "御幸橋 → 元安川（東岸）→ 原爆ドーム → 基町の川沿い → 三篠橋 → 白島・牛田の川沿い → 大芝水門",
       note: TRACED_NOTE,
+      goal: "大芝水門（国道54号）",
+      privacyChecked: "2026-12-20",
     },
     features: [
       "元安川、本川、旧太田川と、川をつないで上流へ",
@@ -761,6 +737,7 @@ export const courses: Course[] = [
       kind: "loop",
       summary: "中央公園 → 本川 → 三篠橋 → 白島 → 京橋川（西岸）→ 御幸橋 → 元安川（東岸）→ 原爆ドーム → 中央公園",
       note: TRACED_NOTE,
+      privacyChecked: "2026-12-20",
     },
     features: [
       "本川・京橋川・元安川。三つの川をつないで、街をひとまわり",

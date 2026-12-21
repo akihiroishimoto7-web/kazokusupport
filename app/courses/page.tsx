@@ -5,10 +5,12 @@ import { categories } from "@/content/categories";
 import { publicCourses } from "@/content/courses";
 import { getPhoto } from "@/content/photos";
 import { getArticlesByCategory } from "@/lib/articles";
-import { courseStats, courseSummary, ROUTE_KIND_LABEL } from "@/lib/course-stats";
+import { courseMapItem, courseStats, courseSummary, ROUTE_KIND_LABEL } from "@/lib/course-stats";
 import { MOOD_RULES, MOODS, RELIABILITY, moodsOf, reliabilityOf } from "@/lib/course-moods";
 import { CourseFilter, type FilterMeta } from "@/components/CourseFilter";
 import { buildMetadata } from "@/lib/seo";
+import { SEASONS, SEASON_MIN_ITEMS, seasonOf } from "@/content/seasons";
+import { getArticles } from "@/lib/articles";
 
 const cat = categories.hiroshima;
 export const metadata = buildMetadata({
@@ -21,6 +23,9 @@ export const metadata = buildMetadata({
 
 const COVER = "own-river-evening";
 
+// 季節の表示を切り替えるため、1日ごとにつくり直す
+export const revalidate = 86400;
+
 export default function CoursesPage() {
   const list = publicCourses();
   const articles = getArticlesByCategory("hiroshima");
@@ -28,6 +33,7 @@ export default function CoursesPage() {
   const summaries = list.map((c) => courseSummary(c));
   const meta: FilterMeta[] = summaries.map((m) => ({ slug: m.slug, moods: moodsOf(m), km: m.km, wards: m.wards, reliability: reliabilityOf(m.status) }));
   const wards = [...new Set(summaries.flatMap((m) => m.wards))];
+  const mapItems = list.map((c) => courseMapItem(c, c.photo ? getPhoto(c.photo)?.src : undefined));
   return (
     <div className="cx">
       <header className="cg-cover cx-cover">
@@ -56,7 +62,16 @@ export default function CoursesPage() {
           運営者が実際に走った「実走済み」、地図データから作った「想定ルート」、場所だけを紹介している「調査中」を分けて載せています。距離と高低差は、地図データ（OpenStreetMap・国土地理院）から計算した値です。
         </p>
 
-        <CourseFilter meta={meta} wards={wards}>
+        <p className="cx-entry">
+          <Link href="/courses/today" className="at-link">
+            時間と気分から「今日の一本」を選ぶ
+          </Link>
+          <Link href="/courses/mine" className="at-link">
+            自分だけのコース図鑑
+          </Link>
+        </p>
+
+        <CourseFilter meta={meta} wards={wards} mapItems={mapItems}>
           {list.map((c, i) => {
             const s = courseStats(c);
             const rel = reliabilityOf(c.status);
@@ -112,6 +127,40 @@ export default function CoursesPage() {
             );
           })}
         </CourseFilter>
+
+        {(() => {
+          const season = seasonOf(new Date());
+          const info = SEASONS[season];
+          const seasonCourses = list.filter((c) => c.seasonNotes?.[season]);
+          const seasonReads = getArticles().filter((a) => a.seasons.includes(season) && a.seasons.length < 4);
+          if (seasonCourses.length + seasonReads.length < SEASON_MIN_ITEMS) return null;
+          return (
+            <section className="cg-section cs-season" aria-labelledby="season">
+              <p className="eyebrow">季節を走る。</p>
+              <h2 className="cg-h2" id="season">
+                {info.title}
+              </h2>
+              <p className="cs-season__lede">{info.lede}</p>
+              <ul role="list" className="reads">
+                {seasonCourses.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/courses/${c.slug}`} className="read">
+                      <span className="read__title">{c.name}</span>
+                      <span className="cs-season__note">{c.seasonNotes![season]}</span>
+                    </Link>
+                  </li>
+                ))}
+                {seasonReads.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/articles/${a.slug}`} className="read">
+                      <span className="read__title">{a.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })()}
 
         {articles.length ? (
           <section className="cg-section" aria-labelledby="read">

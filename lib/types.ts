@@ -274,6 +274,15 @@ export type CourseRoute = {
   summary: string;
   /** ルートの作り方の注記 */
   note: string;
+  /** ゴール地点の名前（片道のとき。周回・往復は出発地点と同じ） */
+  goal?: string;
+  /** 折り返し地点の名前（往復のとき） */
+  turn?: string;
+  /**
+   * 運営者の実走記録から作ったルートで、自宅や生活圏が分からないことを確かめた日。
+   * 出発・到着を公共の場所にそろえる（docs/ops/course-privacy.md）。実走済みのコースでは必須
+   */
+  privacyChecked?: ISODate;
 };
 
 export type Course = {
@@ -334,6 +343,12 @@ export type Course = {
   beginnerScore: Fact<1 | 2 | 3 | 4 | 5>;
   /** 地図検索に使う語（Googleマップで開く） */
   mapQuery: string;
+  /** 地図に置く位置（ルートのないコース用。[緯度, 経度]）と、その位置の説明 */
+  location?: { at: [number, number]; label: string };
+  /** 編集者の視点：見出しのひとことと、短い文章（体験を書かない。体験は runReport に） */
+  story?: { headline: string; text: string };
+  /** 季節ごとの楽しみ方（確かめられる事実だけ。開花や紅葉の状況を断定しない） */
+  seasonNotes?: Partial<Record<Season, string>>;
   /** 実際に走った感想（まだ走っていなければ null） */
   runReport: null | {
     /** 日付が分からない記録（画面に日付が写っていない）は省く */
