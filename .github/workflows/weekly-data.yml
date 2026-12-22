@@ -44,7 +44,9 @@ jobs:
       - run: npm run weekly:report
       # 関門：ここを通らなければ反映しない
       - run: npm run check
-      - run: npx next build
+      # Google Fonts の応答が一時的に崩れてビルドが落ちることがある（2026-12-22）。40秒おいて1回だけやり直す。2回落ちたら止まる
+      - name: Build
+        run: npx next build || (sleep 40 && npx next build)
       - name: Smoke before shipping
         run: |
           (npx next start -p 3100 > server.log 2>&1 &) && npx --yes wait-on@8.0.1 http://localhost:3100 --timeout 60000
