@@ -918,49 +918,6 @@ a.scene:hover .scene__q {
   line-height: 1.5;
 }
 
-/* 暮らし：唯一の暗い面。明朝で静かに */
-.life {
-  background: var(--moss-deep);
-  color: var(--on-dark);
-  padding-block: var(--section);
-}
-.life__inner {
-  display: grid;
-  gap: 2.5rem;
-}
-@media (min-width: 960px) {
-  .life__inner {
-    grid-template-columns: 5fr 6fr;
-    gap: 5rem;
-    align-items: center;
-  }
-}
-.life__photo .photo__frame {
-  border-radius: var(--radius);
-}
-.life__photo .photo__caption,
-.life__photo .photo__caption a {
-  color: var(--on-dark-soft);
-}
-.life__title {
-  margin-top: 0.75rem;
-  font-family: var(--font-serif);
-  font-size: var(--t-headline);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #fff;
-}
-.life__quote {
-  margin: 1.5rem 0 2rem;
-}
-.life__quote p {
-  font-family: var(--font-serif);
-  font-size: clamp(1.1875rem, 1.05rem + 0.7vw, 1.5rem);
-  font-weight: 500;
-  line-height: 2.05;
-  letter-spacing: 0.06em;
-}
-
 .about-note {
   max-width: 44rem;
 }
@@ -1489,17 +1446,6 @@ a.scene:hover .scene__q {
 .place__nums {
   margin-top: 0.2rem;
   font-size: 0.75rem;
-  color: var(--ink-mute);
-}
-.research-list .read {
-  grid-template-columns: 1fr;
-}
-.research-list__ok {
-  font-size: 0.8125rem;
-  color: var(--moss);
-}
-.research-list__wait {
-  font-size: 0.8125rem;
   color: var(--ink-mute);
 }
 .cg-facts-note {

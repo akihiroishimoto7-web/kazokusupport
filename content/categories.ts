@@ -3,7 +3,7 @@ import type { CategoryId, CategoryInfo } from "@/lib/types";
 /**
  * カテゴリーの説明と「扱うテーマ」の一覧。
  * topics の article に記事のslugを書くと、その記事が公開されている場合にリンクになります。
- * まだ記事がないテーマは「準備中」と表示されます（リンクは作りません）。
+ * まだ記事がないテーマは画面に出しません（ここには、これから書くテーマの控えとして残します）。
  */
 export const categories: Record<CategoryId, CategoryInfo> = {
   start: {

@@ -27,6 +27,8 @@ for (const r of rows) byMonth.set(r[0], (byMonth.get(r[0]) ?? 0) + (Number(r[2])
 const queue = read("docs/agent/QUEUE.md").split("\n").filter((l) => l.startsWith("- [ ] P1") || l.startsWith("- [ ] P2")).slice(0, 8);
 const seoHead = read("docs/seo/report.md").split("\n").filter((l) => l.startsWith("- ")).slice(0, 4);
 
+const calendar = read("docs/agent/CALENDAR.md").split("\n").filter((l) => /^- (これから|画面で|最後に|\[ \])/.test(l)).slice(0, 10);
+
 const md = [
   `# 週次レポート ${today}`,
   "",
@@ -51,6 +53,10 @@ const md = [
   "## SEO 点検の要約（docs/seo/report.md）",
   "",
   ...(seoHead.length ? seoHead : ["- 未実行（npm run seo:audit -- --write）"]),
+  "",
+  "## 走る暦（docs/agent/CALENDAR.md）",
+  "",
+  ...(calendar.length ? calendar : ["- 未実行（npm run events:check -- --write）"]),
   "",
   "## 次にやること（docs/agent/QUEUE.md の上位）",
   "",

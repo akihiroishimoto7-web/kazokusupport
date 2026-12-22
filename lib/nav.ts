@@ -12,7 +12,10 @@ export const pillars: Pillar[] = [
     label: "広島を走る。",
     short: "コース",
     href: "/courses",
-    items: [{ href: "/courses", label: "広島ランニングコース図鑑", note: "川沿い、海辺、公園、山" }],
+    items: [
+      { href: "/courses", label: "広島ランニングコース図鑑", note: "川沿い、海辺、公園、山" },
+      { href: "/race#calendar", label: "走る暦", note: "広島の大会と、交通規制" },
+    ],
   },
   {
     id: "shoes",

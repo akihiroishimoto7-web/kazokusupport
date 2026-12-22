@@ -1,6 +1,6 @@
 /**
  * 診断・ツールの一覧。
- * status が "live" のものだけリンクになります。"planned" は「準備中」と表示し、リンクは作りません。
+ * status が "live" のものだけリンクになります。"planned" は画面に出しません（これから作るものの控え）。
  */
 export type ToolInfo = {
   id: string;

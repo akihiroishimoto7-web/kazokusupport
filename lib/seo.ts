@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { RunEvent } from "./events";
 import { site, author } from "@/content/site";
 import { getPhoto } from "@/content/photos";
 
@@ -117,5 +118,24 @@ export function placeJsonLd(c: { name: string; description: string; path: string
     url: absUrl(c.path),
     address: { "@type": "PostalAddress", addressRegion: "広島県", addressCountry: "JP" },
     ...(photo ? { photo: absUrl(photo.src) } : {}),
+  };
+}
+
+/** 走る暦の大会（公式ページで確かめた項目だけ） */
+export function eventJsonLd(e: RunEvent) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: e.name,
+    startDate: e.start,
+    endDate: e.end ?? e.start,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    url: e.url,
+    location: {
+      "@type": "Place",
+      name: e.place,
+      address: { "@type": "PostalAddress", addressLocality: e.city, addressRegion: "広島県", addressCountry: "JP" },
+    },
   };
 }

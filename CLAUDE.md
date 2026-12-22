@@ -57,6 +57,7 @@ npx next build                   # 本番ビルド
 npm run shoes:collect            # 公式サイトから仕様・価格を収集（Playwright 必要）
 npm run shoes:audit -- --write   # データの点検 → docs/agent/QUEUE.md
 npm run ameblo:archive           # アメブロの記事一覧を記録 → data/ameblo/entries.json、点検 → docs/agent/AMEBLO.md
+npm run events:check -- --write  # 走る暦を公式ページの原文と照合 → docs/agent/CALENDAR.md
 npm run ameblo:drafts            # アメブロ記事の下書き → drafts/ameblo/
 npm run seo:audit -- --write     # SEO の点検 → docs/seo/report.md
 npm run weekly:report            # 週次レポート → docs/reports/
@@ -68,6 +69,7 @@ npm run weekly:report            # 週次レポート → docs/reports/
 - モデル世代の公式仕様：`data/shoes/models/*.json`（収集対象は `data/shoes/targets.json`）
 - 価格の記録：`data/prices/*.json`（追記のみ）
 - サイトが読むまとめ：`data/shoes/db.ts`（自動生成。`npm run shoes:db`）
+- 走る暦（大会・交通規制）：`content/events.ts`（手順 `docs/ops/calendar.md`）、照合の結果 `data/events/checks.json`（自動）
 - 記事：`content/articles/*.md`
 - 収益の記録：`data/revenue/log.csv`（実績のみ）
 - 計測イベント：`lib/track.ts`（診断）、`components/Analytics.tsx`（外部リンク）

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { Badge } from "@/components/Badge";
 import { Arrow } from "@/components/Arrow";
 import { tools } from "@/content/tools";
 import { buildMetadata } from "@/lib/seo";
@@ -28,26 +27,16 @@ export default function ToolsPage() {
       </header>
       <section className="wrap hub__section">
         <ul role="list" className="tool-index">
-          {tools.map((t) => (
+          {tools.filter((t) => t.status === "live").map((t) => (
             <li key={t.id}>
-              {t.status === "live" ? (
-                <Link href={t.href} className="tool-row">
-                  <span className="tool-row__body">
-                    <span className="tool-row__t">{t.title}</span>
-                    <span className="tool-row__d">{t.description}</span>
-                    {t.meta ? <span className="tool-row__m">{t.meta}</span> : null}
-                  </span>
-                  <Arrow className="tool-row__arrow" />
-                </Link>
-              ) : (
-                <div className="tool-row tool-row--soon">
-                  <span className="tool-row__body">
-                    <span className="tool-row__t">{t.title}</span>
-                    <span className="tool-row__d">{t.description}</span>
-                  </span>
-                  <Badge tone="planned">準備中</Badge>
-                </div>
-              )}
+              <Link href={t.href} className="tool-row">
+                <span className="tool-row__body">
+                  <span className="tool-row__t">{t.title}</span>
+                  <span className="tool-row__d">{t.description}</span>
+                  {t.meta ? <span className="tool-row__m">{t.meta}</span> : null}
+                </span>
+                <Arrow className="tool-row__arrow" />
+              </Link>
             </li>
           ))}
         </ul>
