@@ -7,35 +7,35 @@
   "generation": 5,
   "lifecycle": "previous",
   "officialUrl": "https://saucony.jp/products/mens-endorphin-speed-5-n02",
-  "pageTitle": "ENDORPHIN SPEED 5 | エンドルフィンスピード5 – SAUCONY（サッカニー）公式オンラインストア",
+  "pageTitle": "ENDORPHIN SPEED 5 | エンドルフィンスピード5 | ランニングシューズ – SAUCONY（サッカニー）公式オンラインストア",
   "specs": {
     "weightG": {
       "value": 237,
       "size": null,
       "evidence": "重量: / 237g",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     },
     "dropMm": {
       "value": 8,
       "evidence": "オフセット: / 8mm（36mm/28mm)",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     },
     "stackHeelMm": {
       "value": 36,
       "evidence": "オフセット: / 8mm（36mm/28mm)",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     },
     "stackForefootMm": {
       "value": 28,
       "evidence": "オフセット: / 8mm（36mm/28mm)",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     }
   },
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-22",
   "officialPrice": {
     "priceJpy": 17820,
     "regularPriceJpy": 29700,
     "onSale": true,
-    "checkedAt": "2026-12-15"
+    "checkedAt": "2026-12-22"
   }
 }

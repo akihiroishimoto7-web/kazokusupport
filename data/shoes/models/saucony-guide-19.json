@@ -7,35 +7,35 @@
   "generation": 19,
   "lifecycle": "current",
   "officialUrl": "https://saucony.jp/products/mens-guide-19",
-  "pageTitle": "GUIDE 19 | ガイド19 – SAUCONY（サッカニー）公式オンラインストア",
+  "pageTitle": "GUIDE 19 | ガイド 19 | ランニングシューズ – SAUCONY（サッカニー）公式オンラインストア",
   "specs": {
     "weightG": {
       "value": 275,
       "size": null,
       "evidence": "重量: / 275g",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     },
     "dropMm": {
       "value": 6,
       "evidence": "オフセット: / 6mm（35mm/29mm)",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     },
     "stackHeelMm": {
       "value": 35,
       "evidence": "オフセット: / 6mm（35mm/29mm)",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     },
     "stackForefootMm": {
       "value": 29,
       "evidence": "オフセット: / 6mm（35mm/29mm)",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-22"
     }
   },
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-22",
   "officialPrice": {
-    "priceJpy": 20900,
+    "priceJpy": 14630,
     "regularPriceJpy": 20900,
-    "onSale": false,
-    "checkedAt": "2026-12-15"
+    "onSale": true,
+    "checkedAt": "2026-12-22"
   }
 }
