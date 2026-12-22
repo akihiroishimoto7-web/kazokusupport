@@ -13,7 +13,9 @@
 
 ## やること（優先度順。P1 が最優先）
 
-- [ ] P1［収集］brooks-ghost-18: 前回の収集が失敗（shopify 401）。URLが変わっていないか確認
+- [ ] P1［収集］brooks-ghost-18: 前回の収集が失敗（HTTP 403）。URLが変わっていないか確認
+- [ ] P1［収集］saucony-ride-18: 前回の収集が失敗（HTTP 403）。URLが変わっていないか確認
+- [ ] P1［収集］saucony-ride-19: 前回の収集が失敗（HTTP 403）。URLが変わっていないか確認
 - [ ] P2［収集］asics-jolt: 現行モデル未登録（asics は自動取得が拒否される: www.asics.com が 403（ボット対策））。公式ページを手作業で確認して data/shoes/models に追加するか、取得方法を見直す
 - [ ] P2［収集］brooks-adrenaline-gts-24: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。公式に残っていなければ、targets.json から外すか検討
 - [ ] P2［収集］brooks-adrenaline-gts-25: 公式ストアに商品ページがない（2026-12-05 から）。サイトでは「掲載なし」と表示中。後継モデルの発売を確認し、あれば targets.json に current で追加、これは previous に
