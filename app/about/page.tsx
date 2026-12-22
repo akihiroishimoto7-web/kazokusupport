@@ -20,7 +20,6 @@ const VALUES = [
 
 export default function AboutPage() {
   const live = channels.filter((c) => c.url);
-  const planned = channels.filter((c) => !c.url);
   return (
     <div className="about">
       <div className="wrap">
@@ -93,7 +92,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      {live.length || planned.length ? (
+      {live.length ? (
         <section className="wrap hub__section" aria-labelledby="channels">
           <h2 className="hub__h2" id="channels">
             ほかの場所でも
@@ -108,16 +107,6 @@ export default function AboutPage() {
                   </span>
                   <Arrow dir="up-right" className="index-item__arrow" />
                 </a>
-              </li>
-            ))}
-            {planned.map((c) => (
-              <li key={c.id}>
-                <div className="index-item index-item--soon">
-                  <span className="index-item__body">
-                    <span className="index-item__title">{c.name}</span>
-                    <span className="index-item__desc">{c.description}（リンクは準備中）</span>
-                  </span>
-                </div>
               </li>
             ))}
           </ul>

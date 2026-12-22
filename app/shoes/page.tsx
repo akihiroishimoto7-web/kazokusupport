@@ -5,8 +5,7 @@ import { ArticleIndex } from "@/components/ArticleList";
 import { ShoeList } from "@/components/ShoeList";
 import { categories } from "@/content/categories";
 import { brands, shoePurposes } from "@/content/brands";
-import { getShoe, modelsInResearch, publicShoes } from "@/content/shoes";
-import { formatYen } from "@/lib/format";
+import { getShoe, publicShoes } from "@/content/shoes";
 import { sales } from "@/content/sales";
 import { activeSales } from "@/lib/sales";
 import { labPromises } from "@/content/lab";
@@ -118,53 +117,6 @@ export default async function ShoesPage() {
         </section>
       ) : null}
 
-      {/* 定価の一覧（以前はトップページにあったもの。研究所に集約） */}
-      <section className="wrap hub__section" aria-labelledby="prices">
-        <h2 className="hub__h2" id="prices">
-          数値を確認したモデルの定価
-        </h2>
-        <table className="at-ledger hub-ledger">
-          <caption className="sr-only">数値を確認したモデルと、税込の定価</caption>
-          <tbody>
-            {modelsInResearch
-              .filter((m) => m.status === "confirmed")
-              .map((m) => {
-                const s = getShoe(m.shoe);
-                return (
-                  <tr key={m.name}>
-                    <th scope="row">
-                      <Link href={`/shoes/${m.shoe}`} className="latin">
-                        {m.name}
-                      </Link>
-                    </th>
-                    <td className="num">{s?.specs.priceJpy.value ? formatYen(s.specs.priceJpy.value) : "—"}</td>
-                  </tr>
-                );
-              })}
-          </tbody>
-        </table>
-        <p className="hub__note">価格は税込の定価。確認日と出典は、各シューズのページに載せています。</p>
-      </section>
-
-      <section className="wrap hub__section" aria-labelledby="research">
-        <h2 className="hub__h2" id="research">
-          いま調べているモデル
-        </h2>
-        <p className="hub__note">
-          メーカー公式サイトの仕様を確認できたものから掲載しています。運営者が実際に履いたものは、レビューとして別に書きます。
-        </p>
-        <ul role="list" className="reads research-list">
-          {modelsInResearch.map((m) => (
-            <li key={m.name}>
-              <Link href={`/shoes/${m.shoe}`} className="read">
-                <span className="read__title latin">{m.name}</span>
-                <span className={m.status === "confirmed" ? "research-list__ok" : "research-list__wait"}>{m.note}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="wrap hub__section" aria-labelledby="by-worry">
         <h2 className="hub__h2" id="by-worry">
           悩みや用途から探す
@@ -255,13 +207,11 @@ export default async function ShoesPage() {
 
       <section className="wrap hub__section" aria-labelledby="all">
         <h2 className="hub__h2" id="all">
-          登録しているシューズ
+          載せているシューズと、定価
         </h2>
         <p className="hub__note">
-          {reviews.length
-            ? `レビュー公開中 ${reviews.length}足。`
-            : "現在は、各メーカーの主要シリーズの位置づけをまとめた「シリーズ概要」のみを掲載しています。"}
-          価格・重量・厚さなどのスペックは、メーカー公式で確認できたものから順に掲載します。実際に履いたものは、レビューとして公開します。
+          金額は税込の定価。確認日と出典は、各シューズのページにあります。
+          {reviews.length ? `運営者が履いたレビューは${reviews.length}足。` : "運営者が実際に履いたものは、レビューとして別に書きます。"}
         </p>
         <ShoeList shoes={all} />
       </section>

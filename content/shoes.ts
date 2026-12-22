@@ -1,6 +1,5 @@
 import type { BrandId, Fact, Rating, Shoe, ShoePurposeId, ShoeTrait, ShopLinks } from "@/lib/types";
-import { currentModel, usesNonOfficial, withModelData } from "../lib/shoe-db.ts";
-import { brands } from "./brands.ts";
+import { withModelData } from "../lib/shoe-db.ts";
 
 /**
  * シューズ台帳
@@ -512,36 +511,6 @@ applyOfficial("nike-vomero", {
 /* ------------------------------------------------------------ 公式データベースを重ねる */
 // data/shoes/（npm run shoes:collect で更新）の現行モデルの公式仕様・価格を、シリーズの情報に重ねます。
 for (let i = 0; i < shoes.length; i++) shoes[i] = withModelData(shoes[i]!);
-
-/** 自動取得が公式サイト側で拒否されているメーカー（data/shoes/targets.json の blocked と同じ） */
-const BLOCKED_BRANDS = new Set(["asics", "adidas", "hoka", "newbalance"]);
-
-/**
- * 公式仕様の確認状況（シューズ研究所のページに表示）。
- * status: confirmed … 公式ページで仕様・価格を確認済み / pending … まだ確認できていない
- */
-export const modelsInResearch: { name: string; shoe: string; status: "confirmed" | "pending"; note: string }[] = shoes
-  .filter((s) => s.status !== "draft")
-  .map((s) => {
-    const m = currentModel(s.slug);
-    const brandName = brands.find((b) => b.id === s.brand)?.name ?? s.brand;
-    if (m) {
-      const missing = (["weightG", "dropMm"] as const).filter((k) => !m.specs[k]).map((k) => (k === "weightG" ? "重量" : "ドロップ"));
-      return {
-        name: `${brandName} ${m.name}`,
-        shoe: s.slug,
-        status: "confirmed" as const,
-        note: `${usesNonOfficial(m) ? "販売店・メディアの記載で仕様・価格を確認" : "公式の仕様・価格を確認"}（${m.checkedAt.replaceAll("-", ".")}）${missing.length ? `。${missing.join("・")}は未確認` : ""}`,
-      };
-    }
-    return {
-      name: `${brandName} ${s.series}`,
-      shoe: s.slug,
-      status: "pending" as const,
-      note: BLOCKED_BRANDS.has(s.brand) ? "公式サイトの自動確認ができず、手作業での確認待ち" : "現行モデルの公式仕様を確認中",
-    };
-  })
-  .sort((a, b) => (a.status === b.status ? a.name.localeCompare(b.name) : a.status === "confirmed" ? -1 : 1));
 
 export const publicShoes = () => shoes.filter((s) => s.status !== "draft");
 export const getShoe = (slug: string) => shoes.find((s) => s.slug === slug);

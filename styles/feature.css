@@ -6,7 +6,7 @@
   --fx-paper: #f3efe6; /* 生成り */
   --fx-ink: #23211d; /* 墨 */
   --fx-ink-soft: #57534b;
-  --fx-ink-mute: #8a8579;
+  --fx-ink-mute: #6b665b;
   --fx-rule: #dcd6c8;
   --fx-accent: #a8893a; /* 差し色は線だけに */
   background: var(--fx-paper);
@@ -350,7 +350,7 @@
 .fx-invite__label {
   font-size: var(--fs-xs);
   letter-spacing: 0.08em;
-  color: #8a8579;
+  color: #6b665b;
 }
 .fx-invite__title {
   font-family: var(--font-serif);

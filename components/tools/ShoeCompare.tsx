@@ -35,7 +35,7 @@ const RATING: { key: keyof Shoe["ratings"]; label: string; criterion: string }[]
   { key: "response", label: "反発性", criterion: "蹴り出しの弾み" },
   { key: "fit", label: "フィット感", criterion: "かかと・甲・幅の収まり" },
 ];
-const COLORS = ["var(--navy)", "#c2662d", "#3f7d6a"];
+const COLORS = ["var(--navy)", "var(--sc-2)", "var(--sc-3)"];
 
 type Props = { shoes: Lite[]; brandNames: Record<string, string> };
 

@@ -71,8 +71,7 @@ body {
 .list-caption,
 .read__cat,
 .feature__cat,
-.cx-item__area,
-.cg-cover__area {
+.cx-item__area {
   color: var(--ink-mute);
 }
 .wordmark__place {
@@ -751,7 +750,6 @@ h3,
   border-color: #fff;
   color: #1b1b1a;
 }
-.life,
 .site-footer {
   background: #161616;
 }

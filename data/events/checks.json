@@ -1,0 +1,66 @@
+{
+  "ranAt": "2026-12-22",
+  "events": {
+    "challenge-race-hiroshima-1": {
+      "okAt": "2026-12-22"
+    },
+    "challenge-race-hiroshima-2": {
+      "okAt": "2026-12-22"
+    },
+    "fukutomi-dam-7": {
+      "okAt": "2026-12-22"
+    },
+    "fukuyama-shinshun-2027": {
+      "okAt": "2026-12-22"
+    },
+    "ggr-ishikiriba-2027": {
+      "okAt": "2026-12-22"
+    },
+    "hiroshima-ekiden-32": {
+      "okAt": "2026-12-22"
+    },
+    "hiroshima-ultra-trail-2027": {
+      "okAt": "2026-12-22"
+    },
+    "idaten-hiroshima-10": {
+      "okAt": "2026-12-22"
+    },
+    "miyajima-9": {
+      "okAt": "2026-12-22"
+    },
+    "setoda-lemon-2027": {
+      "okAt": "2026-12-22"
+    },
+    "shimanami-surround-2027": {
+      "okAt": "2026-12-22"
+    },
+    "takehara-roadrace-49": {
+      "okAt": "2026-12-22"
+    }
+  },
+  "notices": {
+    "https://f-one-project.com/shinsyun_fukuyama_marathon": [],
+    "https://ggrsolo.themedia.jp/": [],
+    "https://hiroshima.utmb.world/overview": [],
+    "https://hiroshima.utmb.world/runners/entry-info": [],
+    "https://i1jsr.hp.peraichi.com/": [],
+    "https://lemon-marathon.jp/gaiyou/": [],
+    "https://miyajima-marathon.com/": [],
+    "https://moshicom.com/150113": [],
+    "https://moshicom.com/150402": [
+      "大会中止"
+    ],
+    "https://moshicom.com/150403": [
+      "大会中止"
+    ],
+    "https://moshicom.com/154270": [],
+    "https://moshicom.com/154734": [
+      "延期となりました",
+      "開催中止"
+    ],
+    "https://shimanami-surround.com/about/": [],
+    "https://www.city.hiroshima.lg.jp/tourism-culture/sports/1021480/1032229.html": [],
+    "https://www.city.takehara.lg.jp/soshikikarasagasu/bunkashogaigakushuka/gyomuannai/1/2/5271.html": [],
+    "https://www.pref.hiroshima.lg.jp/site/police/ekiden2027.html": []
+  }
+}

@@ -251,6 +251,16 @@
     gap: 0.15rem;
   }
 }
+:root {
+  --sc-2: #95491b;
+  --sc-3: #2c6353;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sc-2: #e09a6c;
+    --sc-3: #7dbba7;
+  }
+}
 .sc-who {
   font-size: 0.75rem;
   font-weight: 700;

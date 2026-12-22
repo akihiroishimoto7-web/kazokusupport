@@ -20,6 +20,7 @@ import { courses } from "../content/courses.ts";
 import { roadTests } from "../content/road-tests.ts";
 import { sales } from "../content/sales.ts";
 import { isStandardWidthNB } from "../lib/sales.ts";
+import { events } from "../content/events.ts";
 import { tools } from "../content/tools.ts";
 import { categories } from "../content/categories.ts";
 import { startQuestions, featuredEssay } from "../content/home.ts";
@@ -153,6 +154,35 @@ for (const sale of sales) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(i.verifyBy)) err(`${where}: verifyBy（確認期限）がありません`);
     if (!i.source || !i.url) err(`${where}: 出典・販売ページがありません`);
     if (shoe && !isStandardWidthNB(i, shoe.brand)) err(`${where}: New Balance のメンズは標準幅（D）だけを掲載します（幅：${i.width}）`);
+  }
+}
+
+/* 走る暦：公式ページの原文で裏づけられたものだけ */
+{
+  const seen = new Set();
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  for (const e of events) {
+    const where = `events: ${e.id}`;
+    if (seen.has(e.id)) err(`${where}: id が重複しています`);
+    seen.add(e.id);
+    for (const [k, v] of Object.entries({ start: e.start, end: e.end, checkedAt: e.checkedAt, closesOn: e.entry?.closesOn }))
+      if (v !== undefined && (!day.test(v) || Number.isNaN(Date.parse(v)))) err(`${where}: ${k} は YYYY-MM-DD で書いてください`);
+    if (e.end && e.end < e.start) err(`${where}: end が start より前です`);
+    if (e.entry?.closesOn && e.entry.closesOn > e.start) err(`${where}: 申込の締切が開催日より後です`);
+    if (!e.sources.length) err(`${where}: 出典がありません`);
+    for (const s of e.sources) {
+      if (!s.url.startsWith("https://")) err(`${where}: 出典の URL は https で`);
+      if (!s.evidence.length) err(`${where}: ${s.name} の evidence（原文の言葉）がありません`);
+      if (/47run|sports-shirabe|marathon-kouryaku|runningstreet/.test(s.url)) err(`${where}: まとめサイトは出典にできません`);
+    }
+    // 日付（年を含む）と締切の日が、根拠の言葉に出てくること
+    const ev = e.sources.flatMap((s) => s.evidence).join(" ");
+    const has = (iso) => {
+      const [y, m, d] = iso.split("-").map(Number);
+      return [`${y}年${m}月${d}日`, `${y}/${m}/${d}(`, `令和${y - 2018}年${m}月${d}日`].some((x) => ev.includes(x)) || new RegExp(`\\b${d}(-\\d+)? ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} ${y}`).test(ev);
+    };
+    if (!has(e.start)) err(`${where}: 開催日 ${e.start} が evidence にありません`);
+    if (e.entry?.closesOn && !has(e.entry.closesOn)) err(`${where}: 締切 ${e.entry.closesOn} が evidence にありません`);
   }
 }
 

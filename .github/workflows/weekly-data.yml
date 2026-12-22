@@ -37,6 +37,10 @@ jobs:
         run: npm run ameblo:archive
         continue-on-error: true
       - run: npm run ameblo:drafts
+      # 走る暦：公式ページの記載が変わっていないかを照合（変わっていれば、画面に「要確認」と出る）
+      - name: Check race calendar against official pages
+        run: npm run events:check -- --write
+        continue-on-error: true
       - run: npm run weekly:report
       # 関門：ここを通らなければ反映しない
       - run: npm run check

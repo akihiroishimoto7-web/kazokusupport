@@ -503,14 +503,6 @@ a.worry-item:hover .worry-item__q {
 a.topic:hover .topic__title {
   color: var(--moss);
 }
-.topic--soon .topic__title {
-  color: var(--ink-mute);
-}
-.topic__soon {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.01em;
-  color: var(--ink-mute);
-}
 
 .promise {
   padding: 1.5rem 1.25rem;
@@ -744,7 +736,12 @@ a.purpose-item:hover .purpose-item__q {
   line-height: 1.7;
 }
 .shoe-row__state {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-top: 0.35rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 .shoe-row__arrow {
   grid-column: 2;

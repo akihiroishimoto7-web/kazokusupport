@@ -2,7 +2,7 @@
 /**
  * 表示の点検（スマートフォンとデスクトップ）。本番の前に、実際のブラウザで主要ページを開いて確かめます。
  *   node scripts/qa/smoke.mjs --base=http://localhost:3100 [--shots=dir]
- * 確かめること：HTTP 200、title、h1 がちょうど1つ、横スクロールなし、alt のない画像なし、コンソールエラーなし
+ * 確かめること：HTTP 200、title、h1 がちょうど1つ、横スクロールなし、alt のない画像なし、コンソールエラーなし、文字のコントラスト（スマートフォン）
  * Playwright が必要（CI では npm i --no-save playwright@1.56.1 で入れる）
  */
 import { createRequire } from "node:module";
@@ -11,7 +11,10 @@ import fs from "node:fs";
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")).map(([k, v]) => [k, v ?? true]));
 const base = String(args.base ?? "http://localhost:3100").replace(/\/$/, "");
 const shots = typeof args.shots === "string" ? args.shots : null;
-const { chromium } = createRequire(import.meta.url)("playwright");
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+// 文字の読みやすさ（WCAG AA のコントラスト）を axe-core で測る
+const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 export const PAGES = [
   "/",
@@ -27,6 +30,11 @@ export const PAGES = [
   "/articles/column-osako-style",
   "/courses",
   "/courses/riverside-run",
+  "/race",
+  "/life",
+  "/run-beautifully",
+  "/essays",
+  "/tools",
   "/features/gyakusou",
   "/gear",
   "/deals",
@@ -72,6 +80,15 @@ for (const vp of VIEWPORTS) {
     const realErrors = errors.filter((e) => !e.includes("React error #418"));
     if (hydration.length) warnings.push(`[${vp.name}] ${path}: React #418（ハイドレーションの不一致）`);
     if (realErrors.length) problems.push(`コンソールエラー: ${realErrors.join(" | ")}`);
+    if (vp.isMobile) {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.evaluate(axe);
+      const low = await page.evaluate(async () => {
+        const run = await window.axe.run({ exclude: [[".site-footer__giant"]] }, { runOnly: ["color-contrast"], resultTypes: ["violations"] });
+        return run.violations.flatMap((v) => v.nodes.map((n) => `${n.target[0]}（${n.any[0]?.data?.contrastRatio ?? "?"}）`));
+      });
+      if (low.length) problems.push(`文字が読みにくい ${low.length}か所: ${low.slice(0, 4).join("、")}`);
+    }
     if (problems.length) failures.push(`[${vp.name}] ${path}: ${problems.join("、")}`);
     if (shots) {
       fs.mkdirSync(shots, { recursive: true });

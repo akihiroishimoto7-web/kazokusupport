@@ -47,7 +47,7 @@ export default function EssaysPage() {
           </li>
         ))}
       </ol>
-      {!essays.length ? <p className="wrap">エッセイは準備中です。</p> : null}
+      {!essays.length ? <p className="wrap">エッセイは、まだありません。</p> : null}
     </div>
   );
 }

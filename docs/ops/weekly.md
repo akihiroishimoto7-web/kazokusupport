@@ -5,9 +5,10 @@
 1. `npm run shoes:collect`：公式の仕様・価格を収集（価格の記録が増える）
 2. `npm run shoes:audit -- --write`：作業キュー `docs/agent/QUEUE.md`
 3. `npm run seo:audit -- --write`：`docs/seo/report.md`
-4. `npm run ameblo:drafts`：値下がりまとめ・モデル記事の下書き
-5. `npm run weekly:report`：`docs/reports/weekly-YYYY-MM-DD.md`
-6. 確認（check・build）が通れば PR を作成（自動マージは任意）
+4. `npm run events:check -- --write`：走る暦を公式ページと照合 → `docs/agent/CALENDAR.md`
+5. `npm run ameblo:drafts`：値下がりまとめ・モデル記事の下書き
+6. `npm run weekly:report`：`docs/reports/weekly-YYYY-MM-DD.md`
+7. 確認（check・build）が通れば PR を作成（自動マージは任意）
 
 ## エージェント（週1回、または運営者に頼まれたとき）
 
