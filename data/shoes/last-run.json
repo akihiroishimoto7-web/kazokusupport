@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-15T15:32:05.173Z",
+  "ranAt": "2026-12-22T02:46:49.580Z",
   "results": [
     {
       "id": "nike-pegasus-42",
@@ -83,7 +83,7 @@
       "ok": true,
       "missing": [],
       "notes": [],
-      "summary": "255g / drop 8mm / ¥20900"
+      "summary": "255g / drop 8mm / ¥14630（セール）"
     },
     {
       "id": "saucony-ride-18",
@@ -97,7 +97,7 @@
       "ok": true,
       "missing": [],
       "notes": [],
-      "summary": "275g / drop 6mm / ¥20900"
+      "summary": "275g / drop 6mm / ¥14630（セール）"
     },
     {
       "id": "saucony-guide-18",
@@ -122,48 +122,45 @@
     },
     {
       "id": "brooks-ghost-18",
-      "ok": true,
-      "missing": [
-        "stackHeelMm",
-        "stackForefootMm"
-      ],
+      "ok": false,
+      "missing": [],
       "notes": [],
-      "summary": "290g / drop 10mm / ¥19800"
+      "error": "shopify 401"
     },
     {
       "id": "brooks-ghost-17",
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "HTTP 404"
+      "error": "shopify 401"
     },
     {
       "id": "brooks-adrenaline-gts-25",
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "HTTP 404"
+      "error": "shopify 401"
     },
     {
       "id": "brooks-adrenaline-gts-24",
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "HTTP 404"
+      "error": "shopify 401"
     },
     {
       "id": "brooks-glycerin-23",
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "HTTP 404"
+      "error": "shopify 401"
     },
     {
       "id": "brooks-glycerin-22",
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "HTTP 404"
+      "error": "shopify 401"
     }
   ]
 }

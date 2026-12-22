@@ -40,6 +40,14 @@
       "priceJpy": 27500,
       "regularPriceJpy": 27500,
       "onSale": false
+    },
+    {
+      "date": "2026-12-22",
+      "store": "official",
+      "url": "https://saucony.jp/products/mens-endorphin-speed-6",
+      "priceJpy": 27500,
+      "regularPriceJpy": 27500,
+      "onSale": false
     }
   ]
 }
