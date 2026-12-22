@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-22T02:46:49.580Z",
+  "ranAt": "2026-12-22T10:52:39.186Z",
   "results": [
     {
       "id": "nike-pegasus-42",
@@ -49,11 +49,14 @@
       "id": "mizuno-wave-rider-30",
       "ok": true,
       "missing": [
+        "weightG",
         "dropMm",
         "stackHeelMm",
         "stackForefootMm"
       ],
-      "notes": [],
+      "notes": [
+        "weightG: 今回は取れず、2026-12-22 の値を維持"
+      ],
       "summary": "265g / drop -mm / ¥18700"
     },
     {
@@ -80,17 +83,17 @@
     },
     {
       "id": "saucony-ride-19",
-      "ok": true,
+      "ok": false,
       "missing": [],
       "notes": [],
-      "summary": "255g / drop 8mm / ¥14630（セール）"
+      "error": "HTTP 403"
     },
     {
       "id": "saucony-ride-18",
-      "ok": true,
+      "ok": false,
       "missing": [],
       "notes": [],
-      "summary": "259g / drop 8mm / ¥13200（セール）"
+      "error": "HTTP 403"
     },
     {
       "id": "saucony-guide-19",
@@ -125,14 +128,14 @@
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "shopify 401"
+      "error": "HTTP 403"
     },
     {
       "id": "brooks-ghost-17",
       "ok": false,
       "missing": [],
       "notes": [],
-      "error": "shopify 401"
+      "error": "HTTP 403"
     },
     {
       "id": "brooks-adrenaline-gts-25",
