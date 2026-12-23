@@ -21,8 +21,17 @@ export const previousModels = (series: string) => modelsOf(series).filter((m) =>
 export const getModel = (id: string) => db.models.find((m) => m.id === id) ?? null;
 export const priceHistory = (id: string): PriceObservation[] => db.prices[id] ?? [];
 
-/** 公式ストアの商品ページが見つからなくなったモデル（価格は過去の記録としてだけ扱う） */
-export const isOffStore = (m: ShoeModel): boolean => m.officialListing?.status === "gone";
+/** 公式ストアで買えないモデル（商品ページがなくなった、またはストアが休止中）。価格は過去の記録としてだけ扱う */
+export const isOffStore = (m: ShoeModel): boolean => m.officialListing?.status === "gone" || m.officialListing?.status === "closed";
+
+/** 公式ストアで買えない理由を一文で（確認日つき） */
+export function offStoreText(m: ShoeModel): string {
+  const l = m.officialListing;
+  if (!l) return "";
+  const d = l.checkedAt.replaceAll("-", ".");
+  if (l.status === "closed") return `${d}の確認では、メーカー公式オンラインストアが休止中です${l.notice.reopen ? `（再開予定：${l.notice.reopen}、公式の告知）` : ""}`;
+  return `${d}の確認では、公式ストアにこの商品ページが見つかりません`;
+}
 
 /** 公式ストアでの割引率（%）。通常価格が分からない、または公式ストアに掲載がなければ null */
 export function discountRate(m: ShoeModel): number | null {
@@ -53,7 +62,7 @@ const BRAND_STORE: Record<string, string> = {
 export function modelSource(m: ShoeModel): Source {
   const publisher = BRAND_STORE[m.brand] ?? "メーカー公式サイト";
   // 商品ページが見つからなくなったら、出典名と確認日は残し、行き先のないリンクは出さない
-  if (isOffStore(m)) return { title: `${m.pageTitle}（現在は公式ストアに掲載なし）`, publisher, checkedAt: m.checkedAt };
+  if (isOffStore(m)) return { title: `${m.pageTitle}（現在は${m.officialListing!.status === "closed" ? "公式ストア休止中" : "公式ストアに掲載なし"}）`, publisher, checkedAt: m.checkedAt };
   return { title: `${m.pageTitle}`, url: m.officialUrl, publisher, checkedAt: m.checkedAt };
 }
 
@@ -91,7 +100,7 @@ export function withModelData(shoe: Shoe): Shoe {
             m.officialPrice!.kind === "msrp"
               ? `メーカー希望小売価格（税込）。${SOURCE_TYPE_LABEL[m.officialPrice!.sourceType ?? "official"]}「${m.officialPrice!.evidence ?? ""}」`
               : isOffStore(m)
-                ? `メーカー公式オンラインストアの通常価格（税込、${formatDot(m.officialPrice!.checkedAt)}の記録）。${formatDot(m.officialListing!.checkedAt)}の確認では、公式ストアに商品ページが見つかりません`
+                ? `メーカー公式オンラインストアの通常価格（税込、${formatDot(m.officialPrice!.checkedAt)}の記録）。${offStoreText(m)}`
                 : "メーカー公式オンラインストアの通常価格（税込）。セール時は変わります",
         }
       : shoe.specs.priceJpy;

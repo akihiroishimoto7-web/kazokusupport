@@ -70,7 +70,7 @@ export function profileOf(shoe: Shoe, model?: ModelLike | null): ShoeProfile {
     name: m?.name ?? shoe.model ?? shoe.series,
     generation: m?.generation ?? null,
     lifecycle: m?.lifecycle ?? null,
-    offStore: m?.officialListing?.status === "gone",
+    offStore: m?.officialListing?.status === "gone" || m?.officialListing?.status === "closed",
     priceJpy: m ? (m.officialPrice?.regularPriceJpy ?? null) : (shoe.specs.priceJpy.value ?? null),
     weight: w,
     dropMm: m ? (m.specs.dropMm?.value ?? null) : (shoe.specs.dropMm.value ?? null),

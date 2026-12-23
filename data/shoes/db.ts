@@ -580,6 +580,16 @@ export const db: ShoeDb = {
         "regularPriceJpy": 19800,
         "onSale": false,
         "checkedAt": "2026-12-15"
+      },
+      "officialListing": {
+        "status": "closed",
+        "since": "2026-12-23",
+        "checkedAt": "2026-12-23",
+        "notice": {
+          "text": "BROOKS公式オンラインストアは、現在リニューアル準備のため一時クローズしております。 2027年2月上旬頃の再オープンを予定しております。",
+          "url": "https://brooksrunning.co.jp/password",
+          "reopen": "2027年2月上旬頃"
+        }
       }
     },
     {

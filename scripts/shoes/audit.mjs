@@ -36,7 +36,7 @@ for (const s of shoes.filter((x) => x.status !== "draft")) {
   if (!cur.officialPrice) add(1, "価格", `${cur.id}: 公式価格が取れていない`);
   if (days(cur.checkedAt) > 90) add(2, "仕様", `${cur.id}: 仕様の確認から${days(cur.checkedAt)}日。再確認（新モデルが出ていないかも）`);
   // 公式ストアに掲載のないモデルは、価格の確認が古くなるのが当然なので知らせない（後継の確認は「収集」で）
-  const priceAge = cur.officialPrice && cur.officialListing?.status !== "gone" ? days(cur.officialPrice.checkedAt) : 0;
+  const priceAge = cur.officialPrice && !cur.officialListing ? days(cur.officialPrice.checkedAt) : 0;
   // 自動取得が拒否されるメーカーは、収集を何度動かしても取れない。手作業での確認として、60日ごとに知らせる
   if (blocked[s.brand]) {
     if (priceAge > 60) add(2, "価格", `${cur.id}: 価格の確認から${priceAge}日。自動では取れないメーカーなので、公式ページかプレスリリースを読んで確かめる`);
@@ -49,7 +49,13 @@ const lastRunPath = path.join(ROOT, "data/shoes/last-run.json");
 if (fs.existsSync(lastRunPath)) {
   const last = JSON.parse(fs.readFileSync(lastRunPath, "utf8"));
   const gone = new Map(db.models.filter((m) => m.officialListing?.status === "gone").map((m) => [m.id, m]));
+  const closed = new Map(db.models.filter((m) => m.officialListing?.status === "closed").map((m) => [m.id, m]));
   for (const r of last.results.filter((x) => !x.ok)) {
+    const c = closed.get(r.id);
+    if (c) {
+      add(3, "収集", `${r.id}: 公式オンラインストアが休止中（${c.officialListing.since} から。告知の再開予定：${c.officialListing.notice.reopen ?? "記載なし"}）。サイトでは「休止中」と表示し、価格は記録として扱う。再開したら収集が自動で戻る`);
+      continue;
+    }
     const m = gone.get(r.id);
     if (m)
       add(

@@ -49,7 +49,13 @@ export type ShoeModel = {
    * since: 最初に見つからなかった収集日／checkedAt: 最後に見つからないことを確かめた日。
    * 仕様と価格は、ページがあったときの記録（各値の確認日つき）として残す
    */
-  officialListing?: { status: "gone"; since: string; checkedAt: string };
+  officialListing?:
+    | { status: "gone"; since: string; checkedAt: string }
+    /**
+     * 公式オンラインストアそのものが休止中（例：リニューアルのための一時クローズ。商品ページがパスワード画面に転送される）。
+     * notice は休止を告げる公式の原文。reopen は告知どおりの再開予定（推測で書かない）
+     */
+    | { status: "closed"; since: string; checkedAt: string; notice: { text: string; url: string; reopen?: string } };
 };
 
 export type PriceObservationCore = {

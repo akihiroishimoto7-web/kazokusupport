@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { extractSpecs, extractChanges, priceFromJsonLd, looksOnSale, regularFromSaleText, shopifyYen, markGone } from "./extract.mjs";
+import { extractSpecs, extractChanges, priceFromJsonLd, looksOnSale, regularFromSaleText, shopifyYen, markGone, markClosed, closureNotice } from "./extract.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")).map(([k, v]) => [k, v ?? true]));
@@ -81,6 +81,14 @@ async function main() {
         const file = path.join(ROOT, "data/shoes/models", `${t.id}.json`);
         const prev = readJson(file, null);
         if (prev) writeJson(file, markGone(prev, today));
+      }
+      // ストアそのものが休止中（Shopify などのパスワード画面に転送される）。商品ページと取り違えない
+      if (/\/password(\b|$)/.test(new URL(page.url()).pathname)) {
+        const notice = closureNotice(await page.evaluate(() => document.body.innerText), page.url());
+        const file = path.join(ROOT, "data/shoes/models", `${t.id}.json`);
+        const prev = readJson(file, null);
+        if (prev && notice) writeJson(file, markClosed(prev, today, notice));
+        throw new Error(notice ? "store closed" : "password page");
       }
       if (status >= 400) throw new Error(`HTTP ${status}`);
       const title = await page.title();
