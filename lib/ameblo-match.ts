@@ -37,7 +37,8 @@ export function pickForResult(linked: LinkedEntry[], shoeSlugs: string[], purpos
 }
 
 /** 価格・値下げを伝える記事か（タイトルで判断） */
-export const isDealTitle = (title: string) => /OFF|半額|円[!！]|値下げ|お買い得|実質|セール/i.test(title.normalize("NFKC"));
+// 価格を伝える記事。「◯◯が11,400円｜…」のように金額だけを書いた題名も含める（古い価格を、いまの価格のように見せないため）
+export const isDealTitle = (title: string) => /OFF|半額|円[!！]|値下げ|お買い得|実質|セール|SALE|\d{1,3}(?:,\d{3})+円|\d{4,}円/i.test(title.normalize("NFKC"));
 
 /**
  * 古いセール記事か。価格は変わるので、価格を伝える記事は一定の日数を過ぎたら出さない

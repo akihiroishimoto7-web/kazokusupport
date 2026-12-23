@@ -66,7 +66,7 @@ function srcLabel(m: ShoeModel): string {
 
 /** 公式ストアの商品ページが見つからなくなったモデルの出典は、リンクにせず名前と確認日だけを残す */
 const goneUrls = new Set(allModels().filter(isOffStore).map((m) => m.officialUrl));
-const offTitle = (m: ShoeModel) => (isOffStore(m) ? `${m.pageTitle}（現在は公式ストアに掲載なし）` : m.pageTitle);
+const offTitle = (m: ShoeModel) => (isOffStore(m) ? `${m.pageTitle}（現在は${m.officialListing!.status === "closed" ? "公式ストア休止中" : "公式ストアに掲載なし"}）` : m.pageTitle);
 
 const rows: { label: string; get: (m: ShoeModel) => string | null }[] = [
   { label: "定価（税込）", get: (m) => (m.officialPrice?.regularPriceJpy ? formatYen(m.officialPrice.regularPriceJpy) : null) },
@@ -74,7 +74,7 @@ const rows: { label: string; get: (m: ShoeModel) => string | null }[] = [
     label: "公式ストアの価格",
     get: (m) =>
       isOffStore(m)
-        ? `掲載なし・${formatDate(m.officialListing!.checkedAt)}確認`
+        ? `${m.officialListing!.status === "closed" ? "ストア休止中" : "掲載なし"}・${formatDate(m.officialListing!.checkedAt)}確認`
         : m.officialPrice && m.officialPrice.kind !== "msrp"
         ? `${formatYen(m.officialPrice.priceJpy)}${m.officialPrice.onSale ? "（セール）" : ""}・${formatDate(m.officialPrice.checkedAt)}確認`
         : null,

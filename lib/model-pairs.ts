@@ -48,7 +48,9 @@ export function generationNotes(older: ShoeModel, newer: ShoeModel): string[] {
         : `定価（税込）は${p0.regularPriceJpy.toLocaleString("ja-JP")}円から${p1.regularPriceJpy.toLocaleString("ja-JP")}円へ（${diff > 0 ? "+" : ""}${diff.toLocaleString("ja-JP")}円）。`,
     );
   }
-  if (older.officialListing?.status === "gone") {
+  if (older.officialListing?.status === "closed") {
+    out.push(`${older.name}は、${older.officialListing.checkedAt.replaceAll("-", ".")}の確認で、メーカー公式オンラインストアが休止中です。`);
+  } else if (older.officialListing?.status === "gone") {
     out.push(`${older.name}は、${older.officialListing.checkedAt.replaceAll("-", ".")}の確認で、公式ストアに商品ページが見つかりません。`);
   } else if (p0?.onSale && p0.regularPriceJpy) {
     const off = Math.round((1 - p0.priceJpy / p0.regularPriceJpy) * 100);

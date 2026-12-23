@@ -120,3 +120,10 @@ test("セール：在庫切れ・確認期限切れ・終了は出さない。NB
   const s = activeSales([{ id: "s", title: "", shop: "", url: "", checkedAt: today, endsAt: "2026-12-31", items: [item(), item({ inStock: false })] }], () => "asics", today);
   assert.equal(s[0].items.length, 1);
 });
+
+test("アメブロ：金額だけを書いた題名も、価格を伝える記事として扱う（45日で出さない）", () => {
+  assert.equal(entryKind("アシックス GT-2000 15が11,400円｜安定感のあるジョグ用を探している人へ"), "sale");
+  assert.equal(entryKind("FuelCell Rebel v5が9,514円｜楽天スーパーSALE"), "sale");
+  assert.equal(entryKind("ゲルニンバス28はどんな人に向く？ ペースを上げない日のジョグシューズ"), "other");
+  assert.equal(entryKind("アディゼロ ボストン13はどんな練習に向く？"), "other");
+});

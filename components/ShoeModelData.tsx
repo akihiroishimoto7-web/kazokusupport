@@ -18,7 +18,9 @@ export function PriceHistory({ model, history, sub = false }: { model: ShoeModel
         {model.name}
         （メンズ）の、メーカー公式オンラインストアでの販売価格（税込）を、確認した日ごとに記録しています。確認していない日の価格はわかりません。
         {isOffStore(model)
-          ? `${formatDate(model.officialListing!.since)}の確認から、公式ストアに商品ページが見つかりません（最後の確認：${formatDate(model.officialListing!.checkedAt)}）。在庫がなくなったのか、販売を終えたのかはわかりません。`
+          ? model.officialListing!.status === "closed"
+            ? `${formatDate(model.officialListing!.since)}の確認から、メーカー公式オンラインストアが休止中です（最後の確認：${formatDate(model.officialListing!.checkedAt)}）。公式の告知：「${model.officialListing!.notice.text}」`
+            : `${formatDate(model.officialListing!.since)}の確認から、公式ストアに商品ページが見つかりません（最後の確認：${formatDate(model.officialListing!.checkedAt)}）。在庫がなくなったのか、販売を終えたのかはわかりません。`
           : null}
       </p>
       {points.length >= 2 ? <Sparkline points={points} /> : null}
@@ -116,7 +118,7 @@ export function PreviousModels({
                   <td data-label="公式ストア" className="compare__price">
                     {isOffStore(m) ? (
                       <>
-                        <span className="muted">掲載なし</span>
+                        <span className="muted">{m.officialListing!.status === "closed" ? "ストア休止中" : "掲載なし"}</span>
                         <span className="muted compare__date">{formatDate(m.officialListing!.checkedAt)}確認</span>
                       </>
                     ) : m.officialPrice ? (

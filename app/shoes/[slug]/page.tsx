@@ -18,7 +18,7 @@ import { roadTestFor, type RoadTest } from "@/content/road-tests";
 import { getCourse } from "@/content/courses";
 import { amebloUrl, social } from "@/content/social";
 import type { Rating, Shoe } from "@/lib/types";
-import { currentModel, hasVerifiedSpecs, isIndexableShoe, isOffStore, previousModels, priceHistory, usesNonOfficial } from "@/lib/shoe-db";
+import { currentModel, hasVerifiedSpecs, isIndexableShoe, isOffStore, offStoreText, previousModels, priceHistory, usesNonOfficial } from "@/lib/shoe-db";
 import { PriceHistory, PreviousModels } from "@/components/ShoeModelData";
 import { comparablePairs, pairSlug } from "@/lib/shoe-pairs";
 import { generationPairs, modelPairSlug } from "@/lib/model-pairs";
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Params) {
         : hasVerifiedSpecs(s)
           ? // 検索結果で切れないよう、長い名前のときは「と向いている人」を省く
             `${fullName(s)}の重量・ドロップ・価格${fullName(s).length > 22 ? "" : "と向いている人"}`
-          : `${getBrand(s.brand).name} ${s.series}シリーズの特徴と向いている人`,
+          : `${getBrand(s.brand).name} ${s.series}シリーズの特徴${`${getBrand(s.brand).name} ${s.series}`.length > 22 ? "" : "と向いている人"}`,
     description: `${s.catch}。${s.positioning}`,
     path: `/shoes/${s.slug}`,
     photo: s.photo,
@@ -230,9 +230,15 @@ export default async function ShoePage({ params }: Params) {
   const sourceRows = [
     ...shoe.sources.map((s) => ({
       ...s,
-      kind: sourceKind(s.url, brand.officialUrl),
+      // 公式ストアで買えないモデルの公式ページは、リンクを外した記録として残る（modelSource）。分類はもとのページで判断する
+      kind: sourceKind(
+        s.url ?? (current && s.title.startsWith(current.pageTitle) ? current.officialUrl : undefined),
+        brand.officialUrl,
+        current && !s.url && s.title.startsWith(current.pageTitle) && usesNonOfficial(current) ? "retailer" : undefined,
+      ),
     })),
-    ...(current && !shoe.sources.some((s) => s.url === current.officialUrl)
+    // 現行モデルの公式ページが出典にないときだけ足す。公式ストアで買えない（ページがない・ストア休止中）ときは、消えたページへリンクしない
+    ...(current && !isOffStore(current) && !shoe.sources.some((s) => s.url === current.officialUrl)
       ? [
           {
             title: current.pageTitle,
@@ -391,8 +397,8 @@ export default async function ShoePage({ params }: Params) {
                   {isOffStore(current) ? (
                     <>
                       {current.pageTitle}（{formatDate(current.checkedAt)}
-                      確認）。{formatDate(current.officialListing!.checkedAt)}
-                      の確認では、公式ストアにこの商品ページが見つかりません。仕様と価格は、ページがあったときの記録です。
+                      確認）。{offStoreText(current)}。仕様と価格は、
+                      {current.officialListing!.status === "closed" ? "ストアが開いていたとき" : "ページがあったとき"}の記録です。
                     </>
                   ) : (
                     <>
@@ -589,8 +595,7 @@ export default async function ShoePage({ params }: Params) {
               ))}
               {current && isOffStore(current) ? (
                 <li>
-                  {formatDate(current.officialListing!.checkedAt)}
-                  の確認では、メーカー公式ストアに商品ページがありません。販売店の在庫とサイズを確かめてください。
+                  {offStoreText(current)}。販売店の在庫とサイズを確かめてください。
                 </li>
               ) : null}
             </ul>

@@ -146,6 +146,26 @@ export function regularFromSaleText(rawText, price) {
   return regular > price ? regular : null;
 }
 
+/**
+ * 公式オンラインストアが休止中（パスワード画面に転送される）ことを記録する（最初の日は残す）。
+ * notice：休止を告げる公式の原文（ページから抜き出した一文）と URL
+ */
+export function markClosed(model, today, notice) {
+  const since = model.officialListing?.status === "closed" ? model.officialListing.since : today;
+  return { ...model, officialListing: { status: "closed", since, checkedAt: today, notice } };
+}
+
+/** 休止の告知文から、原文の一文と再開予定を抜き出す（書かれていなければ reopen は付けない） */
+export function closureNotice(text, url) {
+  // 改行と、見出しのような短い区切り（2つ以上の空白）を文の境目として扱う
+  const t = text.replace(/[ \t\u3000]*\n[\s]*|[ \t\u3000]{2,}/g, "\n");
+  const m = t.match(/[^。\n]*(一時クローズ|一時休止|休止して|クローズしております|メンテナンス)[^。\n]*。(?:[ \t\n]*[^。\n]*(再オープン|再開)[^。\n]*。)?/);
+  if (!m) return null;
+  const sentence = m[0].replace(/\s+/g, " ").trim();
+  const reopen = sentence.match(/(\d{4}年\d{1,2}月(?:上旬|中旬|下旬|\d{1,2}日)?頃?)の?(?:再オープン|再開)/)?.[1];
+  return { text: sentence, url, ...(reopen ? { reopen } : {}) };
+}
+
 /** 公式ストアの商品ページが見つからなかったことを記録する（最初の日は残す） */
 export function markGone(model, today) {
   const since = model.officialListing?.status === "gone" ? model.officialListing.since : today;

@@ -170,3 +170,29 @@ test("掲載なし: 割引率を出さず、予算の判定に使わない", () 
     assert.ok(m.officialListing.since <= m.officialListing.checkedAt);
   }
 });
+
+/* ---------------------------------------------------------------- 公式ストアそのものが休止中 */
+
+import { closureNotice, markClosed } from "../scripts/shoes/extract.mjs";
+import { offStoreText } from "../lib/shoe-db.ts";
+
+test("休止中: 告知の原文と、書かれているときだけ再開予定を抜き出す", () => {
+  const t = "BROOKS公式オンラインショップ\n2027年2月上旬 再開予定\nBROOKS公式オンラインストアは、現在リニューアル準備のため一時クローズしております。 2027年2月上旬頃の再オープンを予定しております。 メールアドレスを";
+  const n = closureNotice(t, "https://example.com/password");
+  assert.match(n.text, /^BROOKS公式オンラインストアは、現在リニューアル準備のため一時クローズしております。/);
+  assert.equal(n.reopen, "2027年2月上旬頃");
+  const noDate = closureNotice("当ストアは一時休止しております。", "u");
+  assert.equal(noDate.reopen, undefined, "再開予定は推測しない");
+  assert.equal(closureNotice("ストアにアクセスするにはパスワードを入力してください", "u"), null, "告知がなければ記録しない");
+});
+
+test("休止中: 最初の日を残し、公式ストアで買えないモデルとして扱う", () => {
+  const notice = { text: "一時クローズしております。", url: "u", reopen: "2027年2月上旬頃" };
+  const m = { id: "x", officialPrice: { priceJpy: 100, regularPriceJpy: 200, onSale: true, checkedAt: "2026-12-15" } };
+  const a = markClosed(markClosed(m, "2026-12-23", notice), "2026-12-30", notice);
+  assert.equal(a.officialListing.since, "2026-12-23");
+  assert.equal(a.officialListing.checkedAt, "2026-12-30");
+  assert.equal(isOffStore(a), true);
+  assert.equal(discountRate(a), null);
+  assert.match(offStoreText(a), /休止中です（再開予定：2027年2月上旬頃、公式の告知）/);
+});
