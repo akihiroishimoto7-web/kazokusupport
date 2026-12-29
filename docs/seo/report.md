@@ -1,6 +1,6 @@
 # SEO 点検レポート（自動生成）
 
-> `npm run seo:audit -- --write` で作り直します。対象: https://kazokusupport-u8zk.vercel.app／実行日: 2026-12-23
+> `npm run seo:audit -- --write` で作り直します。対象: https://kazokusupport-u8zk.vercel.app／実行日: 2026-12-29
 
 - たどったページ: 219（index 対象 213）／sitemap: 213
 - 構造化データ: WebSite 219、BreadcrumbList 319、SportsEvent 12、Place 12、Article 30

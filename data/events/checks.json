@@ -1,41 +1,44 @@
 {
-  "ranAt": "2026-12-22",
+  "ranAt": "2026-12-29",
   "events": {
     "challenge-race-hiroshima-1": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-22",
+      "changed": [
+        "申込ページ（e-moshicom）：「2027/1/18(月)23:59」が見つからない"
+      ]
     },
     "challenge-race-hiroshima-2": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "fukutomi-dam-7": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "fukuyama-shinshun-2027": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "ggr-ishikiriba-2027": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "hiroshima-ekiden-32": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "hiroshima-ultra-trail-2027": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "idaten-hiroshima-10": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "miyajima-9": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "setoda-lemon-2027": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "shimanami-surround-2027": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     },
     "takehara-roadrace-49": {
-      "okAt": "2026-12-22"
+      "okAt": "2026-12-29"
     }
   },
   "notices": {
