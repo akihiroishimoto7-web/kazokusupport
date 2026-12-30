@@ -47,10 +47,11 @@ export const events: RunEvent[] = [
     place: "芦田川かわまち広場",
     distances: ["フルマラソン", "30km", "ハーフマラソン", "10km", "5km", "1マイル"],
     url: "https://moshicom.com/150402",
-    entry: { closesOn: "2027-01-18" },
+    // 申込ページの受付期間は「～2027/1/18(月)00:00」（2026-12-30 確認。以前は 23:59）。18日になった時点で締め切りなので、申し込めるのは17日まで
+    entry: { closesOn: "2027-01-18", atMidnight: true },
     note: "日本陸連公認。定員に達すると、締切の前に終わります。",
-    sources: [{ url: "https://moshicom.com/150402", name: "申込ページ（e-moshicom）", evidence: ["2027/1/23(土)", "2027/1/18(月)23:59", "芦田川かわまち広場"] }],
-    checkedAt: "2026-12-22",
+    sources: [{ url: "https://moshicom.com/150402", name: "申込ページ（e-moshicom）", evidence: ["2027/1/23(土)", "2027/1/18(月)00:00", "芦田川かわまち広場"] }],
+    checkedAt: "2026-12-30",
   },
   {
     id: "hiroshima-ekiden-32",

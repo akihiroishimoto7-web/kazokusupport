@@ -343,6 +343,17 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000315.000020802.html"
     },
     {
+      "id": "asics-novablast-5",
+      "series": "asics-novablast",
+      "brand": "asics",
+      "name": "NOVABLAST 5",
+      "nameJa": "ノヴァブラスト5",
+      "generation": 5,
+      "lifecycle": "previous",
+      "adapter": "manual",
+      "url": "https://prtimes.jp/main/html/rd/p/000000228.000020802.html"
+    },
+    {
       "id": "asics-gt-2000-15",
       "series": "asics-gt-2000",
       "brand": "asics",

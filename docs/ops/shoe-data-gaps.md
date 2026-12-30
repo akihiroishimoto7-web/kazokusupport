@@ -1,4 +1,4 @@
-# シューズのデータの不足（2026-12-21 時点）
+# シューズのデータの不足（2026-12-21 時点。12-30 に NOVABLAST 5 を追加）
 
 研究所の機能（次の一足・ポジショニングマップ・新旧比較・履き分け診断）は、ここにある値がそろうほど精度が上がる。どれも「未確認」のまま推測で埋めない。調べたら `data/shoes/models/*.json`（出典つき）に足し、`npm run shoes:db`。
 
@@ -6,7 +6,7 @@
 
 ## 優先度 高（機能の答えが変わる）
 
-- **前の世代が未登録**（新旧比較に出せない）：ADIZERO BOSTON 13、ADIZERO EVO SL、ADIZERO DURAMO SL 2、GEL-NIMBUS 28、GT-2000 15、NOVABLAST 6、ARAHI 9、BONDI 9、WAVE INSPIRE 22、FuelCell Rebel v5、Revolution 8、Vomero 18、Cloudmonster 3
+- **前の世代が未登録**（新旧比較に出せない）：ADIZERO BOSTON 13、ADIZERO EVO SL、ADIZERO DURAMO SL 2、GEL-NIMBUS 28、GT-2000 15、ARAHI 9、BONDI 9、WAVE INSPIRE 22、FuelCell Rebel v5、Revolution 8、Vomero 18、Cloudmonster 3
 - **重量が未確認**（マップ・「軽く」に出ない）：JOLT、Fresh Foam X 880、ADIZERO DURAMO SL 2
 - **重量の計測サイズの記載なし**（ほかの靴と重さをくらべられない）：Cloudmonster 3、RIDE 19、GUIDE 19、ENDORPHIN SPEED 6
 - **定価が未確認**（マップ・「安く」・履き分けの候補に出ない）：JOLT、Vomero 18、Fresh Foam X 880、ARAHI 9

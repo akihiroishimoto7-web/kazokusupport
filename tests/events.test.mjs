@@ -58,3 +58,13 @@ test("アメブロの要約に &nbsp; が残らない", () => {
   const xml = "<item><title>題</title><link>https://ameblo.jp/x/entry-1.html</link><pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate><description><![CDATA[<p>走る&nbsp;&nbsp;前に</p>&amp;nbsp;次]]></description></item>";
   assert.equal(parseAmebloRss(xml, "x")[0].summary, "走る 前に 次");
 });
+
+test("暦：「◯日 00:00」締切は、申し込める最後の日を前の日として示す", () => {
+  const e = ev({ entry: { closesOn: "2027-01-18", atMidnight: true } });
+  assert.equal(entryState(e, "2026-12-30").label, "申込は1月17日まで（18日0時締切）");
+  assert.equal(entryState(e, "2027-01-10").label, "申込は1月17日まで（18日0時締切・あと7日）");
+  assert.equal(entryState(e, "2027-01-17").label, "申込は今日まで（18日0時締切）");
+  assert.equal(entryState(e, "2027-01-18").tone, "closed");
+  // 月をまたぐ
+  assert.equal(entryState(ev({ entry: { closesOn: "2027-02-01", atMidnight: true } }), "2027-01-01").label, "申込は1月31日まで（1日0時締切）");
+});

@@ -113,6 +113,8 @@ export default async function ModelPairPage({ params }: Params) {
   ];
   const sources = [...new Map([older, newer].flatMap((m) => [
     [m.officialUrl, { title: offTitle(m), url: m.officialUrl, checkedAt: m.checkedAt }],
+    // 重量・厚さ・ドロップを販売店やメディアで補ったときは、その出典も並べる
+    ...Object.values(m.specs).filter((v) => v.sourceUrl).map((v) => [v.sourceUrl!, { title: v.sourceTitle ?? v.sourceUrl!, url: v.sourceUrl!, checkedAt: v.checkedAt }]),
     ...(m.officialPrice?.sourceUrl ? [[m.officialPrice.sourceUrl, { title: m.officialPrice.sourceTitle ?? m.pageTitle, url: m.officialPrice.sourceUrl, checkedAt: m.officialPrice.checkedAt }]] : []),
     ...(m.changes ?? []).map((c) => [c.sourceUrl, { title: c.sourceTitle, url: c.sourceUrl, checkedAt: c.checkedAt }]),
   ] as [string, { title: string; url: string; checkedAt: string }][])).values()];
