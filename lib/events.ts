@@ -19,7 +19,11 @@ export type RunEvent = {
   place: string;
   distances: string[];
   url: string;
-  entry?: { closesOn?: string; full?: boolean; limited?: string };
+  /**
+   * closesOn：原文に書かれた締切の日。
+   * atMidnight：原文が「◯月◯日 00:00」のように、その日の0時に締め切る書き方のとき true（申し込めるのは前の日まで）
+   */
+  entry?: { closesOn?: string; atMidnight?: boolean; full?: boolean; limited?: string };
   traffic?: { text: string; url: string; name: string };
   note?: string;
   sources: EventSource[];
@@ -41,6 +45,7 @@ export const STALE_DAYS = 22;
 
 const DAY = 86400000;
 export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
+export const addDays = (iso: string, n: number) => new Date(Date.parse(iso) + n * DAY).toISOString().slice(0, 10);
 
 /** 日本時間の今日 */
 export const todayJst = (now = Date.now()) => new Date(now + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -68,11 +73,15 @@ export function entryState(e: RunEvent, today: string): EntryState | null {
   const en = e.entry;
   if (en?.full) return { tone: "closed", label: "定員に達しました" };
   if (!en?.closesOn) return { tone: "plain", label: "申込は公式サイトで確認" };
-  if (en.closesOn < today) return { tone: "closed", label: "申込は終わりました" };
-  const left = daysBetween(today, en.closesOn);
-  if (left === 0) return { tone: "soon", label: "申込は今日まで" };
-  if (left <= 14) return { tone: "soon", label: `申込は${md(en.closesOn)}まで（あと${left}日）` };
-  return { tone: "open", label: `申込は${md(en.closesOn)}まで` };
+  // 0時に締め切るときは、申し込める最後の日はその前の日
+  const last = en.atMidnight ? addDays(en.closesOn, -1) : en.closesOn;
+  const at = en.atMidnight ? `${Number(en.closesOn.slice(8, 10))}日0時締切` : "";
+  const paren = (...xs: string[]) => (xs.filter(Boolean).length ? `（${xs.filter(Boolean).join("・")}）` : "");
+  if (last < today) return { tone: "closed", label: "申込は終わりました" };
+  const left = daysBetween(today, last);
+  if (left === 0) return { tone: "soon", label: `申込は今日まで${paren(at)}` };
+  if (left <= 14) return { tone: "soon", label: `申込は${md(last)}まで${paren(at, `あと${left}日`)}` };
+  return { tone: "open", label: `申込は${md(last)}まで${paren(at)}` };
 }
 
 export function splitEvents(events: RunEvent[], today: string) {

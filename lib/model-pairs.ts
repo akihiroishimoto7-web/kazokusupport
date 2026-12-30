@@ -26,13 +26,16 @@ export function generationNotes(older: ShoeModel, newer: ShoeModel): string[] {
   const w0 = older.specs.weightG;
   const w1 = newer.specs.weightG;
   if (w0 && w1) {
+    // 販売店・メディアの記載が混じるときは「公式の」と書かない
+    const official = [w0, w1].every((w) => !w.sourceType || w.sourceType === "official");
+    const label = official ? "公式の重量" : "重量（販売店・メディアの記載）";
     const same = (w0.size ?? "").replace(/メンズ|サイズ|\.0/g, "") === (w1.size ?? "").replace(/メンズ|サイズ|\.0/g, "") && w0.size;
     out.push(
       same
         ? w1.value === w0.value
-          ? `公式の重量は同じ${w1.value}g（${w1.size}）。`
-          : `公式の重量は${w0.value}gから${w1.value}gへ（${w1.size}、${w1.value > w0.value ? "+" : ""}${w1.value - w0.value}g）。`
-        : `公式の重量は${older.name}が${w0.value}g、${newer.name}が${w1.value}g。計測サイズの記載が同じでないため、単純には比べられません。`,
+          ? `${label}は同じ${w1.value}g（${w1.size}）。`
+          : `${label}は${w0.value}gから${w1.value}gへ（${w1.size}、${w1.value > w0.value ? "+" : ""}${w1.value - w0.value}g）。`
+        : `${label}は${older.name}が${w0.value}g、${newer.name}が${w1.value}g。計測サイズの記載が同じでないため、単純には比べられません。`,
     );
   } else out.push("重量は、両方の公式資料で確認できていません（未確認）。");
   const d0 = older.specs.dropMm;

@@ -196,3 +196,15 @@ test("休止中: 最初の日を残し、公式ストアで買えないモデル
   assert.equal(discountRate(a), null);
   assert.match(offStoreText(a), /休止中です（再開予定：2027年2月上旬頃、公式の告知）/);
 });
+
+/* ---------------------------------------------------------------- 世代比較の重量の書き方 */
+
+import { generationNotes } from "../lib/model-pairs.ts";
+
+test("世代比較：販売店の記載の重量を「公式の重量」と書かない", () => {
+  const m = (name, w) => ({ name, specs: { weightG: w }, officialListing: undefined });
+  const retail = generationNotes(m("A 5", { value: 255, size: "27.0cm", sourceType: "retailer" }), m("A 6", { value: 253, size: "27.0cm", sourceType: "retailer" }));
+  assert.match(retail[0], /^重量（販売店・メディアの記載）は255gから253gへ（27.0cm、-2g）/);
+  const official = generationNotes(m("B 1", { value: 300, size: "27cm" }), m("B 2", { value: 290, size: "27cm" }));
+  assert.match(official[0], /^公式の重量は300gから290gへ/);
+});
